@@ -10,7 +10,7 @@ interface Props {
   side?: Side;
   /** Leader length in pixels. */
   leader?: number;
-  tone?: "ink" | "accent" | "muted" | "hot";
+  tone?: "ink" | "accent" | "muted" | "hot" | "danger";
   dim?: boolean;
   /** Horizontal offset (px) of an up/down chip relative to its leader. */
   shift?: number;
@@ -24,6 +24,7 @@ const TONE: Record<NonNullable<Props["tone"]>, string> = {
   accent: "bg-accent text-white dark:text-[#0f1114]",
   muted: "bg-surface text-text-2 ring-1 ring-border",
   hot: "bg-[var(--iso-hot-top)] text-[#3a2a00]",
+  danger: "bg-[var(--viz-swap)] text-white",
 };
 
 /**

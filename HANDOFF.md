@@ -5,8 +5,11 @@ _Checkpoint: 2026-12-03 · visual-first ανασχεδιασμός · branch `ma
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
 - Κεφάλαιο 1 (`big-o`) αναβαθμίστηκε πλήρως στο νέο πρότυπο.
-- **ΣΤΑΣΗ: περιμένουμε την έγκριση του χρήστη για τη νέα εμπειρία πριν εφαρμοστεί στα υπόλοιπα 85 μαθήματα.**
-- Μετά την έγκριση: **Κεφάλαιο 2 — `memory` (Memory & Pointers)**, reference `#/memory/1…N`.
+- Ο χρήστης **ενέκρινε** τη νέα εμπειρία (2026-12-03).
+- Κεφάλαιο 2 (`memory`) ολοκληρώθηκε και ελέγχθηκε (2026-12-03).
+- **Επόμενο: Κεφάλαιο 3 — `recursion` (Recursion)**, reference `#/recursion/1…N`. Θα χρειαστεί `CallStackView`
+  (frames ως ισομετρική στοίβα, ίδιο ύφος με `MemoryBoard`) και πιθανώς δέντρο κλήσεων.
+- Για Codex: δες `CODEX.md` (έτοιμο prompt).
 
 ## Πώς ξεκινάς (νέο session, Claude Code ή Codex)
 1. Διάβασε `CLAUDE.md` (κανόνες: visual-first + 12-βηματος κύκλος), αυτό το αρχείο, `PLAN.md`, `COVERAGE.md`.
@@ -14,7 +17,8 @@ _Checkpoint: 2026-12-03 · visual-first ανασχεδιασμός · branch `ma
 3. Εξερεύνηση **μόνο** του επόμενου μαθήματος με Playwright MCP, viewport 1440×900:
    `location.hash = '#/<id>/<n>'` για κάθε βήμα· screenshot ανά βήμα (`screenshots/ref-<id>-<n>.png`, εκτός git)·
    κατέγραψε γεωμετρία διαγράμματος, labels, τι αλλάζει ανά βήμα, ποιο στοιχείο τονίζεται.
-4. Υλοποίηση με το μοτίβο του `big-o`:
+4. Υλοποίηση με το μοτίβο του `big-o` / `memory` (το `memory` είναι το πιο καθαρό πρότυπο: μηχανή → trace → board →
+   `useMicroRun` + `RunControls` → workspace):
    - `src/lib/algorithms/<topic>/*.ts` — καθαρές συναρτήσεις + `trace*` (TraceRecorder) + καθαρό layout της σκηνής.
    - `src/components/viz/<topic>/<Scene>.tsx` — SVG σκηνή με `viz/iso` primitives, camera fit, HTML labels.
    - `src/components/viz/<topic>/<Topic>Workspace.tsx` — συνδέει `useLessonStep` + `LessonWorkspace` +
@@ -40,4 +44,4 @@ _Checkpoint: 2026-12-03 · visual-first ανασχεδιασμός · branch `ma
 - shadcn/ui δεν χρειάστηκε· Motion εγκατεστημένο αλλά οι μεταβάσεις είναι CSS (σέβονται reduced-motion).
 
 ## Ανοιχτά θέματα
-- Έγκριση της νέας εμπειρίας από τον χρήστη (blocking για τα επόμενα κεφάλαια).
+- Κανένα blocker.

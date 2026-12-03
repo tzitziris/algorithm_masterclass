@@ -199,6 +199,64 @@ test("search works offline with Greek (no accents) and English terms, across tab
   await expect(page.getByTestId("search-results")).toContainText("Βήμα 5");
 });
 
+test("memory: dereference run syncs board, code, table and result", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/memory/#step-4");
+  await expect(page.getByTestId("step-title")).toHaveText("Ακολούθησε τον δείκτη");
+  await expect(page.getByTestId("holds-p")).toContainText("→ 108");
+  await page.getByLabel("Ταχύτητα εκτέλεσης").selectOption("4");
+  await page.getByTestId("run-toggle").click();
+  await expect(page.getByTestId("result-chip")).toContainText("τιμή = 42", { timeout: 6000 });
+  await expect(page.locator(".code-block .line.is-active")).toContainText("p[0]");
+  await expect(page.getByTestId("run-state")).toContainText("Άλματα: 1");
+  // Next step: write through the pointer changes x.
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByTestId("holds-x")).toContainText("7");
+  expect(errors).toEqual([]);
+});
+
+test("memory: a[i] address arithmetic, out of bounds and NullPointerException", async ({
+  page,
+}) => {
+  await page.goto("/learn/memory/#step-8");
+  await expect(page.getByTestId("i-value")).toHaveText("a[2]");
+  await page.getByLabel("Ταχύτητα εκτέλεσης").selectOption("4");
+  await page.getByTestId("run-toggle").click();
+  await expect(page.getByTestId("result-chip")).toContainText("τιμή = 1", { timeout: 8000 });
+  await page.getByTestId("i-inc").click();
+  await page.getByTestId("i-inc").click();
+  await expect(page.getByTestId("step-panel")).toContainText("ArrayIndexOutOfBoundsException");
+  await page.getByTestId("run-toggle").click();
+  await expect(page.getByTestId("error-chip")).toContainText("ArrayIndexOutOfBoundsException", {
+    timeout: 8000,
+  });
+  await page.getByTestId("step-next").click();
+  await page.getByTestId("run-toggle").click();
+  await expect(page.getByTestId("error-chip")).toHaveText("NullPointerException", {
+    timeout: 12000,
+  });
+  await expect(page.getByTestId("holds-b")).toContainText("→ 128");
+});
+
+test("memory playground: pointer lab follows the same rules", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/memory/playground/");
+  const lab = page.getByTestId("pointer-lab");
+  await expect(lab.getByTestId("op-pX")).toBeDisabled();
+  await lab.getByTestId("op-setX").click();
+  await lab.getByTestId("op-pX").click();
+  await lab.getByLabel("Τιμή για εγγραφή").fill("21");
+  await lab.getByTestId("op-writeP").click();
+  await expect(lab.getByTestId("lab-message")).toContainText("21");
+  await lab.getByTestId("op-pNull").click();
+  await lab.getByTestId("op-readP").click();
+  await expect(lab.getByTestId("lab-message")).toContainText("NullPointerException");
+  await expect(lab.getByTestId("op-setX")).toBeDisabled();
+  await lab.getByRole("button", { name: "Αναίρεση" }).click();
+  await expect(lab.getByTestId("op-setX")).toBeEnabled();
+  expect(errors).toEqual([]);
+});
+
 test("theme toggle persists across reloads", async ({ page }) => {
   await page.goto("/");
   const toggle = page.getByTestId("theme-toggle");
@@ -215,7 +273,7 @@ test("progress, favorites, notes persist; export/import/reset", async ({ page })
   await page.getByTestId("fav-toggle").click();
   await page.getByTestId("notes").fill("Η δυαδική αναζήτηση θέλει ταξινόμηση.");
   await page.getByTestId("complete-toggle").click();
-  await expect(page.getByTestId("overall-progress")).toHaveText("1/1");
+  await expect(page.getByTestId("overall-progress")).toHaveText("1/2");
   await page.reload();
   await expect(page.getByTestId("notes")).toHaveValue("Η δυαδική αναζήτηση θέλει ταξινόμηση.");
   await expect(page.getByTestId("complete-toggle")).toHaveText(/Ολοκληρώθηκε/);
@@ -229,11 +287,11 @@ test("progress, favorites, notes persist; export/import/reset", async ({ page })
 
   await page.getByRole("button", { name: "Reset προόδου" }).click();
   await page.getByRole("button", { name: "Ναι, διαγραφή" }).click();
-  await expect(page.getByTestId("overall-progress")).toHaveText("0/1");
+  await expect(page.getByTestId("overall-progress")).toHaveText("0/2");
 
   await page.getByTestId("import-input").setInputFiles(path);
   await expect(page.getByRole("status")).toContainText("εισήχθη");
-  await expect(page.getByTestId("overall-progress")).toHaveText("1/1");
+  await expect(page.getByTestId("overall-progress")).toHaveText("1/2");
 });
 
 test("keyboard: skip link, shortcuts dialog, sidebar toggle", async ({ page }) => {

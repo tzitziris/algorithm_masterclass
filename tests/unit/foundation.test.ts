@@ -31,7 +31,7 @@ describe("curriculum", () => {
       "utf8",
     );
     for (const l of READY_LESSONS) {
-      expect(registry, `${l.id} has no visual workspace`).toContain(`"${l.id}":`);
+      expect(registry, `${l.id} has no visual workspace`).toMatch(new RegExp(`\\s"?${l.id}"?: `));
       expect(VISUAL_SEARCH[l.id], `${l.id} visual steps are not searchable`).toBeTypeOf("function");
       for (const tab of CONTENT_TABS) {
         const file = path.join(process.cwd(), "src/content/lessons", l.id, `${tab}.mdx`);

@@ -6,6 +6,7 @@ export const COUNTER_LABEL: Record<string, string> = {
   ops: "Πράξεις",
   reads: "Αναγνώσεις",
   writes: "Εγγραφές",
+  hops: "Άλματα",
   calls: "Κλήσεις",
   steps: "Βήματα",
 };

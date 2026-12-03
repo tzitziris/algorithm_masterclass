@@ -9,25 +9,23 @@
 2. ✅ Σύντομη καταγραφή του curriculum (14 ενότητες, 86 μαθήματα) — μόνο τίτλοι/σειρά.
 3. ✅ Next.js foundation: static export, design system, shell (sidebar/topbar/TOC), αναζήτηση, πρόοδος,
    σημειώσεις, σελιδοδείκτες, export/import/reset, θέμα, συντομεύσεις, viz engine (trace + playback), tests.
-4. ✅ Visual-first ανασχεδιασμός (2026-12-03): Lesson Workspace (stage, step panel, synced code, live state,
-   timeline), study-mode tabs, ισομετρικά primitives, πλήρης αναβάθμιση του Big-O. **Αναμονή έγκρισης χρήστη.**
-5. ⏸ Κεφάλαια ένα-ένα με τον 12-βηματο κύκλο του CLAUDE.md — ξεκινά μετά την έγκριση της νέας εμπειρίας.
+4. ✅ Visual-first ανασχεδιασμός (2026-12-03): Lesson Workspace, study-mode tabs, ισομετρικά primitives, Big-O. Εγκρίθηκε από τον χρήστη.
+5. 🔄 Κεφάλαια ένα-ένα με τον 12-βηματο κύκλο του CLAUDE.md (2/86).
 6. ⏳ Τελικός έλεγχος ποιότητας: πλήρες validation, a11y, offline, οπτική επιθεώρηση.
 
 ## Επαναχρησιμοποιήσιμα components
-Υπάρχουν: `LessonWorkspace`, `VisualizationStage`, `LessonTimeline`, `StepExplanationPanel`, `LiveStatePanel`,
+Υπάρχουν: `LessonWorkspace`, `RunControls`, `useMicroRun`, `CubeIcon`, `MemoryBoard` (κελιά μνήμης + βέλη δεικτών), `VisualizationStage`, `LessonTimeline`, `StepExplanationPanel`, `LiveStatePanel`,
 `useLessonStep`, `CodeView` (focus range + active line), `IsoBlock`, `IsoSocket`, `IsoDefs`, `StageLabel`,
 `fitCamera`/`toScreen`, `ArrayView`, `VizPlayer` (Εργαστήριο), `InputBar`.
-Θα χρειαστούν (δημιουργούνται όταν τα ζητήσει ένα κεφάλαιο): `MemoryCell` row σε isometric (memory),
-`CallStackView` + `RecursionTree` (recursion), `AnimatedConnector`/βέλη δεικτών (linked lists), `BarsView` με swaps
+Θα χρειαστούν (δημιουργούνται όταν τα ζητήσει ένα κεφάλαιο): `CallStackView` + `RecursionTree` (recursion), `AnimatedConnector`/βέλη δεικτών (linked lists), `BarsView` με swaps
 (sorting), `TreeView`, `GraphView`, `DPTable`, `HashTableView`, `GridView`.
 
 ## Checklist κεφαλαίων
 
 ### Foundations (`foundations`)
 
-- [x] `big-o` — Big-O Notation — ✅ visual-first workspace (9 βήματα, ισομετρικά βάθρα, εκτέλεση traces) + θεωρία/εργαστήριο/εξάσκηση (2026-12-03) · αναμονή έγκρισης
-- [ ] `memory` — Memory & Pointers
+- [x] `big-o` — Big-O Notation — ✅ visual-first workspace (9 βήματα, ισομετρικά βάθρα, εκτέλεση traces) + θεωρία/εργαστήριο/εξάσκηση (2026-12-03) 
+- [x] `memory` — Memory & Pointers — ✅ μηχανή μνήμης (12 κελιά × 4 bytes), 9 βήματα, δείκτες/aliasing/null/a[i]/NPE, εργαστήριο δεικτών (2026-12-03)
 - [ ] `recursion` — Recursion
 - [ ] `divide-and-conquer` — Divide & Conquer
 
