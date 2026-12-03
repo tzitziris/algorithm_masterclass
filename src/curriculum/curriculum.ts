@@ -1,0 +1,230 @@
+import type { LessonMeta, LessonRef, SectionMeta } from "./types";
+
+/**
+ * The single source of truth for the course structure.
+ * Order of sections and lessons = recommended study order.
+ * A lesson becomes routable only when `status: "ready"` and its MDX exists
+ * in `src/content/lessons/<id>.mdx` (enforced by a unit test).
+ */
+const L = (
+  id: string,
+  title: string,
+  summary: string,
+  keywords: string[] = [],
+  status: LessonMeta["status"] = "planned",
+): LessonMeta => ({ id, title, summary, keywords, status });
+
+export const SECTIONS: SectionMeta[] = [
+  {
+    id: "foundations",
+    title: "Foundations",
+    subtitle: "Τα θεμέλια: κόστος, μνήμη, αναδρομή",
+    lessons: [
+      L(
+        "big-o",
+        "Big-O Notation",
+        "Πώς μετράμε πόσο «κλιμακώνεται» ένας αλγόριθμος καθώς μεγαλώνει η είσοδος.",
+        ["πολυπλοκότητα", "complexity", "time complexity", "space complexity", "ασυμπτωτική", "O(n)", "O(1)", "O(log n)"],
+        "ready",
+      ),
+      L("memory", "Memory & Pointers", "Πώς βρίσκονται τα δεδομένα στη μνήμη και τι είναι ένας pointer.", ["μνήμη", "δείκτης", "reference", "heap", "stack"]),
+      L("recursion", "Recursion", "Συναρτήσεις που καλούν τον εαυτό τους και το call stack.", ["αναδρομή", "call stack", "base case"]),
+      L("divide-and-conquer", "Divide & Conquer", "Σπάσε το πρόβλημα σε μικρότερα, λύσε τα και συνδύασε.", ["διαίρει και βασίλευε", "master theorem"]),
+    ],
+  },
+  {
+    id: "arrays-strings",
+    title: "Arrays & Strings",
+    subtitle: "Συνεχόμενη μνήμη και τεχνικές πάνω της",
+    lessons: [
+      L("arrays", "Arrays", "Στοιχεία σε συνεχόμενες θέσεις μνήμης με πρόσβαση O(1) μέσω index.", ["πίνακας", "πίνακες", "index"]),
+      L("dynamic-arrays", "Dynamic Arrays", "Πίνακες που μεγαλώνουν: ArrayList και amortized ανάλυση.", ["ArrayList", "amortized", "resize"]),
+      L("two-pointers", "Two Pointers", "Δύο δείκτες που κινούνται συντονισμένα για να αποφύγουν το O(n²).", ["δύο δείκτες"]),
+      L("sliding-window", "Sliding Window", "Ένα «παράθυρο» που γλιστρά πάνω στον πίνακα.", ["κυλιόμενο παράθυρο"]),
+      L("prefix-sums", "Prefix Sums", "Προϋπολογισμένα αθροίσματα για ερωτήματα εύρους σε O(1).", ["αθροίσματα προθέματος", "range sum"]),
+      L("maximum-subarray", "Maximum Subarray", "Ο αλγόριθμος του Kadane.", ["Kadane", "μέγιστο υποπίνακα"]),
+      L("merge-intervals", "Merge Intervals", "Ταξινόμηση και συγχώνευση επικαλυπτόμενων διαστημάτων.", ["διαστήματα", "intervals"]),
+      L("pattern-matching", "Pattern Matching", "Αναζήτηση μοτίβου σε κείμενο: naive και Rabin–Karp.", ["αναζήτηση συμβολοσειράς", "Rabin-Karp", "string search"]),
+      L("kmp", "KMP Search", "Αναζήτηση μοτίβου σε γραμμικό χρόνο με τον πίνακα αποτυχίας.", ["Knuth-Morris-Pratt", "failure function", "LPS"]),
+      L("matrices", "2D Arrays", "Πίνακες δύο διαστάσεων, διάσχιση και περιστροφή.", ["μήτρα", "matrix", "grid"]),
+    ],
+  },
+  {
+    id: "linked-lists",
+    title: "Linked Lists",
+    subtitle: "Κόμβοι συνδεδεμένοι με pointers",
+    lessons: [
+      L("linked-lists", "Singly Linked Lists", "Κόμβοι με τιμή και pointer στον επόμενο.", ["συνδεδεμένη λίστα", "LinkedList", "node"]),
+      L("doubly-linked-lists", "Doubly Linked Lists", "Κόμβοι με pointers και προς τις δύο κατευθύνσεις.", ["διπλά συνδεδεμένη"]),
+      L("fast-slow", "Fast & Slow Pointers", "Ο αλγόριθμος του Floyd για κύκλους και μέσο λίστας.", ["Floyd", "χελώνα και λαγός", "cycle"]),
+      L("reversing-a-list", "Reversing a List", "Αντιστροφή λίστας επί τόπου με τρεις pointers.", ["αντιστροφή"]),
+      L("merge-sorted-lists", "Merging Sorted Lists", "Συγχώνευση δύο ταξινομημένων λιστών.", ["συγχώνευση"]),
+      L("lru-cache", "LRU Cache", "Hash map + doubly linked list για O(1) cache.", ["cache", "LinkedHashMap", "eviction"]),
+    ],
+  },
+  {
+    id: "stacks-queues",
+    title: "Stacks & Queues",
+    subtitle: "LIFO, FIFO και οι παραλλαγές τους",
+    lessons: [
+      L("stacks", "Stacks", "Last-In-First-Out: push, pop, peek.", ["στοίβα", "LIFO", "Deque"]),
+      L("balanced-brackets", "Balanced Brackets", "Έλεγχος παρενθέσεων με stack.", ["παρενθέσεις", "brackets"]),
+      L("queues", "Queues", "First-In-First-Out: enqueue, dequeue.", ["ουρά", "FIFO"]),
+      L("circular-buffer", "Circular Buffer", "Ουρά σε πίνακα σταθερού μεγέθους που «τυλίγεται».", ["ring buffer", "κυκλικός"]),
+      L("deques", "Deques", "Εισαγωγή και αφαίρεση και από τα δύο άκρα.", ["ArrayDeque", "double-ended queue"]),
+      L("monotonic-stack", "Monotonic Stack", "Stack που διατηρεί μονότονη σειρά: next greater element.", ["μονότονη στοίβα", "next greater"]),
+      L("monotonic-queue", "Monotonic Queue", "Μέγιστο κυλιόμενου παραθύρου σε O(n).", ["μονότονη ουρά", "sliding window maximum"]),
+    ],
+  },
+  {
+    id: "hashing",
+    title: "Hashing",
+    subtitle: "Αναζήτηση σε σταθερό χρόνο",
+    lessons: [
+      L("hash-tables", "Hash Tables", "Hash functions και buckets για O(1) αναζήτηση κατά μέσο όρο.", ["πίνακας κατακερματισμού", "HashMap", "hash function"]),
+      L("collision-handling", "Collision Handling", "Chaining και open addressing.", ["συγκρούσεις", "chaining", "linear probing"]),
+      L("resizing", "Resizing & Rehashing", "Load factor και αναδιάταξη όταν γεμίζει ο πίνακας.", ["load factor", "rehash"]),
+      L("sets-and-maps", "Sets & Maps", "HashSet, HashMap, TreeMap στην πράξη.", ["σύνολο", "λεξικό", "TreeMap"]),
+      L("bloom-filters", "Bloom Filters", "Πιθανοτική δομή: «σίγουρα όχι» ή «ίσως».", ["πιθανοτική", "false positive"]),
+    ],
+  },
+  {
+    id: "trees",
+    title: "Trees",
+    subtitle: "Ιεραρχικές δομές",
+    lessons: [
+      L("binary-trees", "Binary Trees", "Κόμβοι με έως δύο παιδιά, ύψος και βάθος.", ["δυαδικό δέντρο", "δέντρα"]),
+      L("tree-traversals", "Tree Traversals", "Preorder, inorder, postorder, level-order.", ["διάσχιση", "BFS", "DFS"]),
+      L("lowest-common-ancestor", "Lowest Common Ancestor", "Ο χαμηλότερος κοινός πρόγονος δύο κόμβων.", ["LCA", "κοινός πρόγονος"]),
+      L("binary-search-trees", "Binary Search Trees", "Ταξινομημένα δέντρα: αναζήτηση, εισαγωγή.", ["BST", "δυαδικό δέντρο αναζήτησης"]),
+      L("bst-deletion", "BST Deletion", "Οι τρεις περιπτώσεις διαγραφής και ο inorder successor.", ["διαγραφή"]),
+      L("balanced-trees", "Balanced Trees", "AVL και Red-Black: περιστροφές για ύψος O(log n).", ["AVL", "red-black", "rotation", "ισορροπημένα"]),
+      L("tries", "Tries", "Prefix trees για λέξεις και autocomplete.", ["trie", "prefix tree", "autocomplete"]),
+      L("segment-trees", "Segment Trees", "Ερωτήματα και ενημερώσεις εύρους σε O(log n).", ["δέντρο τμημάτων", "range query"]),
+    ],
+  },
+  {
+    id: "heaps",
+    title: "Heaps",
+    subtitle: "Γρήγορη πρόσβαση στο ελάχιστο ή μέγιστο",
+    lessons: [
+      L("binary-heaps", "Binary Heaps", "Πλήρες δέντρο σε πίνακα με την ιδιότητα του heap.", ["σωρός", "min-heap", "max-heap"]),
+      L("building-a-heap", "Building a Heap", "Heapify σε O(n) — γιατί όχι O(n log n).", ["heapify"]),
+      L("priority-queues", "Priority Queues", "Ουρές προτεραιότητας και PriorityQueue της Java.", ["ουρά προτεραιότητας", "PriorityQueue"]),
+      L("top-k", "Top-K Problems", "Τα k μεγαλύτερα με heap μεγέθους k.", ["k μεγαλύτερα", "top k"]),
+      L("median-of-a-stream", "Median of a Stream", "Διάμεσος με δύο heaps.", ["διάμεσος", "median"]),
+      L("heap-sort", "Heap Sort", "Ταξινόμηση O(n log n) επί τόπου.", ["ταξινόμηση σωρού"]),
+    ],
+  },
+  {
+    id: "graphs",
+    title: "Graphs",
+    subtitle: "Κόμβοι, ακμές και διαδρομές",
+    lessons: [
+      L("graph-representation", "Graph Representation", "Adjacency list και adjacency matrix.", ["γράφος", "γράφοι", "λίστα γειτνίασης"]),
+      L("breadth-first-search", "Breadth-First Search", "Διάσχιση κατά επίπεδα με queue.", ["BFS", "κατά πλάτος"]),
+      L("depth-first-search", "Depth-First Search", "Διάσχιση σε βάθος με stack ή αναδρομή.", ["DFS", "κατά βάθος"]),
+      L("connected-components", "Connected Components", "Εύρεση των ανεξάρτητων «νησιών» ενός γράφου.", ["συνεκτικές συνιστώσες"]),
+      L("cycle-detection", "Cycle Detection", "Κύκλοι σε directed και undirected γράφους.", ["ανίχνευση κύκλων"]),
+      L("topological-sort", "Topological Sort", "Γραμμική διάταξη DAG: Kahn και DFS.", ["τοπολογική ταξινόμηση", "DAG", "Kahn"]),
+      L("strongly-connected-components", "Strongly Connected Components", "Αλγόριθμοι Kosaraju και Tarjan.", ["SCC", "Kosaraju", "Tarjan"]),
+      L("shortest-paths", "Shortest Paths", "Ο αλγόριθμος του Dijkstra.", ["συντομότερη διαδρομή", "Dijkstra"]),
+      L("bellman-ford", "Bellman–Ford", "Συντομότερες διαδρομές με αρνητικά βάρη.", ["αρνητικά βάρη", "Bellman Ford"]),
+      L("floyd-warshall", "Floyd–Warshall", "Συντομότερες διαδρομές για όλα τα ζεύγη.", ["all pairs", "Floyd Warshall"]),
+      L("union-find", "Union-Find", "Disjoint sets με path compression.", ["DSU", "disjoint set"]),
+      L("minimum-spanning-trees", "Minimum Spanning Trees", "Ο αλγόριθμος του Kruskal.", ["MST", "Kruskal", "ελάχιστο συνδετικό δέντρο"]),
+      L("prims-algorithm", "Prim’s Algorithm", "MST που μεγαλώνει από έναν κόμβο.", ["Prim"]),
+    ],
+  },
+  {
+    id: "searching-sorting",
+    title: "Searching & Sorting",
+    subtitle: "Αναζήτηση και ταξινόμηση",
+    lessons: [
+      L("binary-search", "Binary Search", "Υποδιπλασιασμός του χώρου αναζήτησης σε ταξινομημένα δεδομένα.", ["δυαδική αναζήτηση"]),
+      L("binary-search-on-answer", "Binary Search on the Answer", "Δυαδική αναζήτηση πάνω στο εύρος της απάντησης.", ["monotonic predicate"]),
+      L("simple-sorts", "Simple Sorts", "Bubble, selection και insertion sort.", ["bubble sort", "selection sort", "insertion sort", "ταξινόμηση"]),
+      L("merge-sort", "Merge Sort", "Ταξινόμηση divide & conquer σε O(n log n).", ["ταξινόμηση συγχώνευσης"]),
+      L("quick-sort", "Quick Sort", "Partitioning γύρω από ένα pivot.", ["γρήγορη ταξινόμηση", "partition", "pivot"]),
+      L("quickselect", "Quickselect", "Το k-οστό στοιχείο σε μέσο χρόνο O(n).", ["k-th element"]),
+      L("counting-radix-sort", "Counting & Radix Sort", "Ταξινόμηση χωρίς συγκρίσεις.", ["counting sort", "radix sort"]),
+      L("stability-and-limits", "Stability & the Sorting Limit", "Σταθερότητα και το κάτω φράγμα Ω(n log n).", ["σταθερότητα", "lower bound"]),
+    ],
+  },
+  {
+    id: "greedy",
+    title: "Greedy Algorithms",
+    subtitle: "Η τοπικά καλύτερη επιλογή",
+    lessons: [
+      L("interval-scheduling", "Interval Scheduling", "Μέγιστος αριθμός μη επικαλυπτόμενων διαστημάτων.", ["άπληστοι", "greedy", "χρονοπρογραμματισμός"]),
+      L("huffman-coding", "Huffman Coding", "Βέλτιστη συμπίεση προθεμάτων.", ["Huffman", "συμπίεση"]),
+      L("when-greedy-fails", "When Greedy Fails", "Πότε η άπληστη επιλογή δεν είναι βέλτιστη.", ["αντιπαράδειγμα"]),
+    ],
+  },
+  {
+    id: "backtracking",
+    title: "Backtracking",
+    subtitle: "Συστηματική εξερεύνηση επιλογών",
+    lessons: [
+      L("subsets", "Subsets", "Όλα τα υποσύνολα: επιλέγω ή όχι κάθε στοιχείο.", ["υποσύνολα", "power set", "οπισθοδρόμηση"]),
+      L("permutations", "Permutations", "Όλες οι διατάξεις με swap ή used-array.", ["μεταθέσεις"]),
+      L("n-queens", "N-Queens", "Τοποθέτηση βασιλισσών με pruning.", ["βασίλισσες", "pruning"]),
+      L("maze", "Solving a Maze", "Εύρεση διαδρομής σε λαβύρινθο.", ["λαβύρινθος"]),
+    ],
+  },
+  {
+    id: "dynamic-programming",
+    title: "Dynamic Programming",
+    subtitle: "Επαναχρησιμοποίηση υπο-λύσεων",
+    lessons: [
+      L("memoization", "Memoization", "Top-down DP: αναδρομή με cache.", ["δυναμικός προγραμματισμός", "DP", "top-down"]),
+      L("tabulation", "Tabulation", "Bottom-up DP: γεμίζοντας πίνακα.", ["bottom-up"]),
+      L("grid-paths", "Grid Paths", "Μετρώντας διαδρομές σε πλέγμα.", ["μονοπάτια πλέγματος"]),
+      L("knapsack", "Knapsack", "0/1 Knapsack και ανακατασκευή λύσης.", ["σακίδιο"]),
+      L("coin-change", "Coin Change", "Ελάχιστα κέρματα και πλήθος τρόπων.", ["κέρματα"]),
+      L("longest-increasing-subsequence", "Longest Increasing Subsequence", "LIS σε O(n²) και O(n log n).", ["LIS", "αύξουσα υπακολουθία"]),
+      L("sequences", "Sequences", "Longest Common Subsequence.", ["LCS", "κοινή υπακολουθία"]),
+      L("edit-distance", "Edit Distance", "Απόσταση Levenshtein.", ["Levenshtein", "απόσταση επεξεργασίας"]),
+    ],
+  },
+  {
+    id: "bit-manipulation",
+    title: "Bit Manipulation",
+    subtitle: "Δουλεύοντας με bits",
+    lessons: [
+      L("bits-and-masks", "Bits & Masks", "Δυαδική αναπαράσταση, AND, OR, XOR, shifts.", ["bits", "bitwise", "μάσκες"]),
+      L("bit-tricks", "Bit Tricks", "Κλασικά κόλπα: power of two, lowest set bit.", ["κόλπα"]),
+      L("bitsets", "Bitsets", "Σύνολα ως bits και DP με bitmasks.", ["BitSet", "bitmask DP"]),
+    ],
+  },
+  {
+    id: "complexity-theory",
+    title: "Complexity Theory",
+    subtitle: "Τα όρια του υπολογίσιμου σε λογικό χρόνο",
+    lessons: [L("p-vs-np", "P vs NP", "P, NP, NP-complete και τι σημαίνουν στην πράξη.", ["NP-complete", "NP-hard", "θεωρία πολυπλοκότητας"])],
+  },
+];
+
+/** Flattened lessons in study order, each with a back-reference to its section. */
+export const LESSONS: LessonRef[] = SECTIONS.flatMap((section) => section.lessons.map((l) => ({ ...l, section }))).map(
+  (l, index) => ({ ...l, index }),
+);
+
+const byId = new Map(LESSONS.map((l) => [l.id, l]));
+
+export function getLesson(id: string): LessonRef | undefined {
+  return byId.get(id);
+}
+
+export const READY_LESSONS = LESSONS.filter((l) => l.status === "ready");
+
+/** Previous / next *ready* lesson in study order. */
+export function getNeighbors(id: string): { prev?: LessonRef; next?: LessonRef } {
+  const i = READY_LESSONS.findIndex((l) => l.id === id);
+  if (i < 0) return {};
+  return { prev: READY_LESSONS[i - 1], next: READY_LESSONS[i + 1] };
+}
+
+export function lessonHref(id: string, hash?: string): string {
+  return `/learn/${id}/${hash ? `#${hash}` : ""}`;
+}

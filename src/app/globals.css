@@ -1,0 +1,350 @@
+@import "tailwindcss";
+
+/* Dark mode is class-based so the user's explicit choice wins over the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   Design tokens
+   Semantic colours are CSS variables so light/dark switch in one place.
+   --------------------------------------------------------------------------- */
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --surface-2: #f1f1ee;
+  --surface-3: #e8e8e4;
+  --border: #e2e2dc;
+  --border-strong: #cfcfc7;
+  --text: #1a1c21;
+  --text-2: #3b3f47;
+  --muted: #646872;
+  --accent: #2f54c8;
+  --accent-soft: #e9eefc;
+  --accent-text: #2445ad;
+  --ring: #2f54c8;
+
+  /* callouts */
+  --c-define: #2f54c8;
+  --c-note: #6741c9;
+  --c-tip: #0f7a6c;
+  --c-warn: #b4471a;
+  --c-mistake: #b42335;
+  --c-example: #2d7a3a;
+  --c-analogy: #8a6410;
+
+  /* visualisation semantics (consistent everywhere, always paired with a label/shape) */
+  --viz-default: #e4e6eb;
+  --viz-default-text: #1a1c21;
+  --viz-active: #3b6ef5;
+  --viz-compare: #e39a0e;
+  --viz-swap: #e0435c;
+  --viz-done: #2f9e55;
+  --viz-visited: #8457e0;
+  --viz-pointer: #0e8f84;
+  --viz-dim: #c4c7ce;
+  --viz-grid: #e7e7e2;
+  --viz-line-1: #3b6ef5;
+  --viz-line-2: #0e8f84;
+  --viz-line-3: #2f9e55;
+  --viz-line-4: #e39a0e;
+  --viz-line-5: #e0435c;
+  --viz-line-6: #8457e0;
+  --viz-line-7: #6b4f2a;
+
+  --code-bg: #f5f5f2;
+  --code-active: rgba(47, 84, 200, 0.12);
+  --code-active-bar: #2f54c8;
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0f1114;
+  --surface: #16191d;
+  --surface-2: #1c2025;
+  --surface-3: #252a31;
+  --border: #282d34;
+  --border-strong: #3a4049;
+  --text: #e6e7e9;
+  --text-2: #c7cad0;
+  --muted: #959aa4;
+  --accent: #89a3ff;
+  --accent-soft: #1d2540;
+  --accent-text: #a9bcff;
+  --ring: #89a3ff;
+
+  --c-define: #89a3ff;
+  --c-note: #b49cff;
+  --c-tip: #5fd0bf;
+  --c-warn: #f0a070;
+  --c-mistake: #ff8a9b;
+  --c-example: #7fd492;
+  --c-analogy: #e6c36a;
+
+  --viz-default: #2b3038;
+  --viz-default-text: #e6e7e9;
+  --viz-active: #6d93ff;
+  --viz-compare: #f2b23a;
+  --viz-swap: #ff6b82;
+  --viz-done: #4cc475;
+  --viz-visited: #a985ff;
+  --viz-pointer: #35c2b4;
+  --viz-dim: #454b55;
+  --viz-grid: #22272e;
+  --viz-line-1: #6d93ff;
+  --viz-line-2: #35c2b4;
+  --viz-line-3: #4cc475;
+  --viz-line-4: #f2b23a;
+  --viz-line-5: #ff6b82;
+  --viz-line-6: #a985ff;
+  --viz-line-7: #c9a77a;
+
+  --code-bg: #13161a;
+  --code-active: rgba(137, 163, 255, 0.14);
+  --code-active-bar: #89a3ff;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+  --color-ring: var(--ring);
+  --color-viz-active: var(--viz-active);
+  --color-viz-compare: var(--viz-compare);
+  --color-viz-swap: var(--viz-swap);
+  --color-viz-done: var(--viz-done);
+  --color-viz-visited: var(--viz-visited);
+  --color-viz-pointer: var(--viz-pointer);
+  --color-viz-default: var(--viz-default);
+  --color-viz-dim: var(--viz-dim);
+  --color-code-bg: var(--code-bg);
+
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Source Serif 4 Variable", Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+html {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 72px;
+}
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+}
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Lesson prose (MDX). Hand-written instead of a typography plugin so it
+   matches the design tokens exactly and reads well in Greek.
+   --------------------------------------------------------------------------- */
+.prose {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.72;
+  color: var(--text-2);
+}
+.prose > * + * {
+  margin-top: 1.05em;
+}
+.prose h2 {
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin-top: 2.6em;
+  padding-top: 1.2em;
+  border-top: 1px solid var(--border);
+}
+.prose h3 {
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 620;
+  color: var(--text);
+  margin-top: 1.9em;
+}
+.prose h4 {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 620;
+  color: var(--text);
+  margin-top: 1.5em;
+}
+.prose h2 + *,
+.prose h3 + *,
+.prose h4 + * {
+  margin-top: 0.6em;
+}
+.prose strong {
+  color: var(--text);
+  font-weight: 650;
+}
+.prose a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-underline-offset: 3px;
+}
+.prose a:hover {
+  text-decoration-color: var(--accent);
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li + li {
+  margin-top: 0.35em;
+}
+.prose li::marker {
+  color: var(--muted);
+}
+.prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 0.08em 0.36em;
+  color: var(--text);
+  white-space: nowrap;
+}
+.prose blockquote {
+  border-left: 3px solid var(--border-strong);
+  padding-left: 1em;
+  color: var(--muted);
+  font-style: italic;
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2.5em 0;
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  display: block;
+  overflow-x: auto;
+}
+.prose thead th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border-strong);
+}
+.prose th,
+.prose td {
+  padding: 0.55em 0.8em;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.prose tbody tr:hover {
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+}
+/* Components embedded in prose use the UI font. */
+.prose .not-prose {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------------------------
+   Code (Shiki dual-theme output). Colours live in --shiki-light / --shiki-dark.
+   --------------------------------------------------------------------------- */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+}
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark);
+}
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.65;
+  background: transparent !important;
+  margin: 0;
+  padding: 14px 0;
+  overflow-x: auto;
+  tab-size: 4;
+}
+.code-block code {
+  display: grid;
+  min-width: max-content;
+}
+.code-block .line {
+  display: block;
+  padding: 0 16px 0 12px;
+  border-left: 3px solid transparent;
+  min-height: 1.65em;
+}
+.code-block.numbered code {
+  counter-reset: line;
+}
+.code-block.numbered .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 2.2em;
+  margin-right: 0.9em;
+  text-align: right;
+  color: var(--muted);
+  opacity: 0.55;
+}
+.code-block .line.is-active {
+  background: var(--code-active);
+  border-left-color: var(--code-active-bar);
+}
+.code-block .line.is-active::before {
+  opacity: 1;
+  color: var(--accent-text);
+}
