@@ -32,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-dvh bg-bg text-text antialiased">
+      <body className="bg-bg text-text min-h-dvh antialiased">
         <AppShell>{children}</AppShell>
       </body>
     </html>

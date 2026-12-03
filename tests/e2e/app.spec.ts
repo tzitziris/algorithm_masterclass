@@ -19,33 +19,128 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-test("home loads, lists the curriculum and links to the first lesson", async ({ page }) => {
+test("home loads, lists the curriculum and opens the visual workspace", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Η ύλη" })).toBeVisible();
   await expect(page.getByText("14 ενότητες · 86 μαθήματα")).toBeVisible();
   await page.getByTestId("resume-link").click();
-  await expect(page).toHaveURL(/\/learn\/big-o\/$/);
+  await expect(page).toHaveURL(/\/learn\/big-o\/(#step-1)?$/);
   await expect(page.getByRole("heading", { level: 1, name: "Big-O Notation" })).toBeVisible();
+  await expect(page.getByTestId("tab-visual")).toHaveAttribute("aria-current", "page");
   expect(errors).toEqual([]);
 });
 
-test("walkthrough steps, deep link and restore of the last step", async ({ page }) => {
-  await page.goto("/learn/big-o/#step-4");
-  const walk = page.getByTestId("walkthrough");
-  await expect(walk.getByRole("heading", { name: "Κράτα μόνο το σχήμα" })).toBeVisible();
-  await page.getByTestId("walk-next").click();
-  await expect(walk.getByRole("heading", { name: "O(1): σταθερός χρόνος" })).toBeVisible();
-  await expect(page).toHaveURL(/#step-5$/);
-  // Leave and come back without the hash: step 5 is restored from storage.
-  await page.goto("/");
+test("laptop viewport: stage, timeline and explanation fit on one screen", async ({ page }) => {
   await page.goto("/learn/big-o/");
-  await expect(walk.getByRole("heading", { name: "O(1): σταθερός χρόνος" })).toBeVisible();
+  const vh = page.viewportSize()!.height;
+  for (const id of ["stage", "timeline", "step-panel"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y, id).toBeGreaterThanOrEqual(0);
+    expect(box.y + box.height, `${id} bottom`).toBeLessThanOrEqual(vh + 1);
+  }
+  const stage = (await page.getByTestId("stage").boundingBox())!;
+  expect(stage.height).toBeGreaterThan(480);
+  const scroll = await page.evaluate(
+    () => document.documentElement.scrollHeight - window.innerHeight,
+  );
+  expect(scroll).toBeLessThanOrEqual(1);
 });
 
-test("visualization: next/prev, play/pause, speed, custom input, reset", async ({ page }) => {
+test("timeline: deep link, next, keyboard arrows, restore of the last step", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/big-o/#step-4");
+  const title = page.getByTestId("step-title");
+  await expect(title).toHaveText("O(1): σταθερός χρόνος");
+  await expect(page.getByTestId("timeline-node-4")).toHaveAttribute("aria-current", "step");
+  await page.getByTestId("step-next").click();
+  await expect(title).toHaveText("O(log n): λογαριθμικός χρόνος");
+  await expect(page).toHaveURL(/#step-5$/);
+  await page.keyboard.press("ArrowRight");
+  await expect(title).toHaveText("O(n): γραμμικός χρόνος");
+  await expect(page.getByTestId("timeline-counter")).toHaveText("Βήμα 6 από 9");
+  await page.keyboard.press("ArrowLeft");
+  await expect(page).toHaveURL(/#step-5$/);
+  await page.getByTestId("timeline-node-2").click();
+  await expect(title).toHaveText("Διπλασίασε την είσοδο");
+  await expect(page.getByTestId("terraces")).toHaveAttribute("data-n", "4");
+  // Leave and come back without the hash: step 2 is restored from storage.
+  await page.goto("/");
+  await page.goto("/learn/big-o/");
+  await expect(title).toHaveText("Διπλασίασε την είσοδο");
+  await expect(page).toHaveURL(/#step-2$/);
+  expect(errors).toEqual([]);
+});
+
+test("one source of truth: diagram, counters, code and text stay in sync during a run", async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/big-o/#step-7");
+  await expect(page.getByTestId("chip-pairs")).toContainText("28");
+  await expect(page.getByTestId("ops-row-pairs")).toContainText("28");
+  // The focused function is spotlighted in the code panel.
+  await expect(page.locator(".code-block .line.is-focus").first()).toContainText(
+    "hasDuplicatePair",
+  );
+  await page.getByTestId("run-toggle").click();
+  await expect(page.locator(".code-block .line.is-active")).toContainText("a[i] == a[j]");
+  // Pause mid-run: the pointers on the input array and the counter show the same step.
+  await page.getByTestId("run-toggle").click();
+  await expect(page.getByTestId("run-toggle")).toHaveText(/Συνέχεια/);
+  await expect(page.getByTestId("ptr-i")).toBeAttached();
+  await expect(page.getByTestId("ptr-j")).toBeAttached();
+  await expect(page.getByTestId("ops-row-pairs")).toContainText("/28");
+  const shown = await page.getByTestId("ops-row-pairs").innerText();
+  const done = Number(shown.match(/(\d+)\/28/)![1]);
+  await expect(page.getByTestId("chip-pairs")).toContainText(`${done} / 28`);
+  await expect(page.getByTestId("run-state")).toContainText(`Συγκρίσεις: ${done}`);
+  // Resume at 4×: the run finishes on its own.
+  await page.getByLabel("Ταχύτητα εκτέλεσης").selectOption("4");
+  await page.getByTestId("run-toggle").click();
+  await expect(page.getByTestId("ops-row-pairs")).toContainText("28/28", { timeout: 15000 });
+  await expect(page.locator(".code-block .line.is-active")).toContainText("return false");
+  expect(errors).toEqual([]);
+});
+
+test("changing n updates cubes, labels, counters and the explanation together", async ({
+  page,
+}) => {
+  await page.goto("/learn/big-o/#step-3");
+  await expect(page.getByTestId("n-value")).toHaveText("n=8");
+  await page.getByTestId("n-double").click();
+  await expect(page.getByTestId("n-value")).toHaveText("n=16");
+  await expect(page.getByTestId("terraces")).toHaveAttribute("data-n", "16");
+  await expect(page.getByTestId("chip-pairs")).toContainText("120");
+  await expect(page.getByTestId("ops-row-sum")).toContainText("16");
+  await expect(page.getByTestId("step-panel")).toContainText("n = 16");
+  await page.keyboard.press("-");
+  await expect(page.getByTestId("n-value")).toHaveText("n=8");
+  await page.getByTestId("n-slider").fill("5");
+  await expect(page.getByTestId("chip-binary")).toContainText("3");
+  // Changing step restores that step's own n.
+  await page.getByTestId("step-next").click();
+  await expect(page.getByTestId("n-value")).toHaveText("n=8");
+});
+
+test("study tabs: theory, playground, practice and notes", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/learn/big-o/");
+  await page.getByTestId("tab-theory").click();
+  await expect(page).toHaveURL(/\/learn\/big-o\/theory\/$/);
+  await expect(page.getByRole("heading", { name: "Ο τυπικός ορισμός της Big O" })).toBeVisible();
+  await page.getByTestId("tab-playground").click();
+  await expect(page.getByTestId("viz-player").first()).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη εκτέλεσης" })).toBeVisible();
+  await page.getByTestId("tab-notes").click();
+  await expect(page.getByTestId("notes")).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("playground: operation counter controls, custom input, reset", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/big-o/playground/");
   const viz = page.getByTestId("viz-player").first();
   await viz.scrollIntoViewIfNeeded();
   const counter = viz.getByTestId("step-counter");
@@ -59,56 +154,49 @@ test("visualization: next/prev, play/pause, speed, custom input, reset", async (
   await viz.getByRole("button", { name: "Προηγούμενο βήμα" }).click();
   await expect(counter).toHaveText("Βήμα 2 / 7");
 
-  // Speed 4× then play: it should advance on its own and stop at the end.
   await viz.getByLabel("Ταχύτητα εκτέλεσης").selectOption("4");
   await viz.getByTestId("play-toggle").click();
   await expect(counter).toHaveText("Βήμα 7 / 7", { timeout: 5000 });
   await expect(viz.getByTestId("viz-result")).toHaveText("→ άθροισμα = 13");
 
-  // Custom input
   const input = viz.locator("form input");
   await input.fill("10, 20, 30");
   await viz.getByRole("button", { name: "Εφαρμογή" }).click();
   await expect(counter).toHaveText("Βήμα 1 / 5");
   await viz.getByRole("button", { name: "Τελευταίο βήμα" }).click();
   await expect(viz.getByTestId("viz-result")).toHaveText("→ άθροισμα = 60");
-  await expect(viz.getByTestId("counters")).toContainText("3");
 
-  // Invalid input is rejected with a message
   await input.fill("1, δύο, 3");
   await viz.getByRole("button", { name: "Εφαρμογή" }).click();
   await expect(viz.getByRole("alert")).toContainText("δεν είναι ακέραιος");
 
-  // Reset restores the default input
   await viz.getByRole("button", { name: "Reset", exact: true }).click();
   await expect(counter).toHaveText("Βήμα 1 / 7");
 
-  // Keyboard: focus the player and use arrows
-  await viz.getByTestId("viz-stage").click();
-  await page.keyboard.press("ArrowRight");
-  await expect(counter).toHaveText("Βήμα 2 / 7");
-  expect(errors).toEqual([]);
-});
-
-test("binary search trace finds the target in 3 comparisons", async ({ page }) => {
-  await page.goto("/learn/big-o/");
-  const viz = page.getByTestId("viz-player").first();
   await viz.getByRole("tab", { name: /binarySearch/ }).click();
   await viz.getByRole("button", { name: "Τελευταίο βήμα" }).click();
   await expect(viz.getByTestId("viz-result")).toHaveText("→ βρέθηκε στη θέση 5");
   await expect(viz.getByTestId("counters")).toContainText("3");
+  expect(errors).toEqual([]);
 });
 
-test("search works offline with Greek (no accents) and English terms", async ({ page }) => {
+test("search works offline with Greek (no accents) and English terms, across tabs and steps", async ({
+  page,
+}) => {
   await page.goto("/learn/big-o/");
   await page.keyboard.press("Control+k");
   const input = page.getByTestId("search-input");
   await expect(input).toBeVisible();
   await input.fill("χωρικη πολυπλοκοτητα");
-  await expect(page.getByTestId("search-results").getByRole("option").first()).toContainText("Space complexity");
+  await expect(page.getByTestId("search-results").getByRole("option").first()).toContainText(
+    "Space complexity",
+  );
   await input.fill("amortized");
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/#amortized-complexity$/);
+  await expect(page).toHaveURL(/\/theory\/#amortized-complexity$/);
+  await page.keyboard.press("Control+k");
+  await input.fill("λογαριθμικος χρονος");
+  await expect(page.getByTestId("search-results")).toContainText("Βήμα 5");
 });
 
 test("theme toggle persists across reloads", async ({ page }) => {
@@ -123,7 +211,7 @@ test("theme toggle persists across reloads", async ({ page }) => {
 });
 
 test("progress, favorites, notes persist; export/import/reset", async ({ page }) => {
-  await page.goto("/learn/big-o/");
+  await page.goto("/learn/big-o/notes/");
   await page.getByTestId("fav-toggle").click();
   await page.getByTestId("notes").fill("Η δυαδική αναζήτηση θέλει ταξινόμηση.");
   await page.getByTestId("complete-toggle").click();
@@ -148,12 +236,24 @@ test("progress, favorites, notes persist; export/import/reset", async ({ page })
   await expect(page.getByTestId("overall-progress")).toHaveText("1/1");
 });
 
-test("keyboard: skip link, shortcuts dialog and lesson navigation keys", async ({ page }) => {
+test("keyboard: skip link, shortcuts dialog, sidebar toggle", async ({ page }) => {
   await page.goto("/learn/big-o/");
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Μετάβαση στο περιεχόμενο" })).toBeFocused();
   await page.keyboard.press("Shift+Slash");
   await expect(page.getByRole("dialog", { name: "Συντομεύσεις πληκτρολογίου" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  const before = (await page.getByTestId("stage").boundingBox())!.width;
+  // The "\\" shortcut toggles the curriculum sidebar (same as the toolbar button).
+  await page.keyboard.press("Backslash");
+  await expect(page.getByTestId("sidebar")).toBeHidden();
+  await expect
+    .poll(async () => (await page.getByTestId("stage").boundingBox())!.width)
+    .toBeGreaterThan(before + 150);
+  await page.reload();
+  await expect(page.getByTestId("sidebar")).toBeHidden();
+  await page.getByTestId("sidebar-toggle").click();
+  await expect(page.getByTestId("sidebar")).toBeVisible();
 });
 
 test("no external network requests and no broken assets", async ({ page }) => {
@@ -161,12 +261,21 @@ test("no external network requests and no broken assets", async ({ page }) => {
   const failed: string[] = [];
   page.on("request", (r) => {
     const u = new URL(r.url());
-    if (!["localhost", "127.0.0.1"].includes(u.hostname) && u.protocol.startsWith("http")) external.push(r.url());
+    if (!["localhost", "127.0.0.1"].includes(u.hostname) && u.protocol.startsWith("http"))
+      external.push(r.url());
   });
   page.on("response", (r) => {
     if (r.status() >= 400) failed.push(`${r.status()} ${r.url()}`);
   });
-  for (const path of ["/", "/learn/big-o/", "/me/"]) {
+  for (const path of [
+    "/",
+    "/learn/big-o/",
+    "/learn/big-o/theory/",
+    "/learn/big-o/playground/",
+    "/learn/big-o/practice/",
+    "/learn/big-o/notes/",
+    "/me/",
+  ]) {
     await page.goto(path);
     await page.waitForLoadState("networkidle");
   }
@@ -178,19 +287,31 @@ test("works offline after the first load", async ({ page, context }) => {
   await page.goto("/learn/big-o/");
   await page.waitForLoadState("networkidle");
   await context.setOffline(true);
-  // Client-side navigation and interaction keep working without network.
-  const viz = page.getByTestId("viz-player").first();
-  await viz.getByRole("button", { name: "Επόμενο βήμα" }).click();
-  await expect(viz.getByTestId("step-counter")).toHaveText("Βήμα 2 / 7");
+  // Interaction keeps working without network.
+  await page.getByTestId("step-next").click();
+  await expect(page.getByTestId("timeline-counter")).toHaveText("Βήμα 2 από 9");
+  await page.getByTestId("n-double").click();
+  await expect(page.getByTestId("terraces")).toHaveAttribute("data-n", "8");
   await context.setOffline(false);
 });
 
-test("responsive: mobile layout has a drawer and no horizontal overflow @mobile", async ({ page }) => {
+test("responsive: mobile layout has a drawer and no horizontal overflow @mobile", async ({
+  page,
+}) => {
   await page.goto("/learn/big-o/");
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  await expect(page.getByTestId("stage")).toBeVisible();
+  await expect(page.getByTestId("timeline")).toBeAttached();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
   expect(overflow).toBeLessThanOrEqual(1);
+  await page.getByTestId("step-next").click();
+  await expect(page.getByTestId("step-title")).toHaveText("Διπλασίασε την είσοδο");
   await page.getByRole("button", { name: "Άνοιγμα ύλης" }).click();
   await expect(page.getByRole("dialog", { name: "Ύλη" })).toBeVisible();
-  await page.getByRole("dialog", { name: "Ύλη" }).getByRole("link", { name: "Big-O Notation" }).click();
+  await page
+    .getByRole("dialog", { name: "Ύλη" })
+    .getByRole("link", { name: "Big-O Notation" })
+    .click();
   await expect(page.getByRole("dialog", { name: "Ύλη" })).toBeHidden();
 });

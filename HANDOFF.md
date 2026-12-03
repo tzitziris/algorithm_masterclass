@@ -1,34 +1,43 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-03 · commit «Chapter 1: Big-O Notation» · branch `main`._
+_Checkpoint: 2026-12-03 · visual-first ανασχεδιασμός · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
-- Foundation πλήρες και ελεγμένο. Κεφάλαιο 1 (`big-o`) ολοκληρωμένο, ελεγμένο, committed.
-- **Επόμενη ενέργεια: Κεφάλαιο 2 — `memory` (Memory & Pointers)**, reference: `#/memory/1` του reference site.
+- Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
+- Κεφάλαιο 1 (`big-o`) αναβαθμίστηκε πλήρως στο νέο πρότυπο.
+- **ΣΤΑΣΗ: περιμένουμε την έγκριση του χρήστη για τη νέα εμπειρία πριν εφαρμοστεί στα υπόλοιπα 85 μαθήματα.**
+- Μετά την έγκριση: **Κεφάλαιο 2 — `memory` (Memory & Pointers)**, reference `#/memory/1…N`.
 
 ## Πώς ξεκινάς (νέο session, Claude Code ή Codex)
-1. Διάβασε `CLAUDE.md` (κανόνες), αυτό το αρχείο, `PLAN.md`, το entry του επόμενου μαθήματος στο `COVERAGE.md`.
-2. `npm install` (αν χρειάζεται) · `npm run dev -- -p 3100` (ή preview config «dev» στο `.claude/launch.json`).
-3. Εξερεύνησε **μόνο** το επόμενο κεφάλαιο στο reference site με Playwright MCP:
-   - `location.hash = '#/<id>/<n>'` για n = 1..N· διάβασε το δεξί panel (`document.body.innerText` από «STEP n»), κάνε screenshot για την οπτικοποίηση.
-4. Υλοποίησε με το ίδιο μοτίβο με το `big-o`:
-   - `src/lib/algorithms/<topic>/*.ts` — καθαρές συναρτήσεις + `trace*` με `TraceRecorder`.
-   - `src/content/code/<id>.ts` — `CodeSample` (java, python, typescript, pseudocode) με markers `//@label` που ταιριάζουν στα `step.line`.
-   - `src/components/viz/<topic>/X.tsx` (server wrapper: `highlightSample`) + `XClient.tsx` (`VizPlayer` + `InputBar` + view).
-   - `src/content/lessons/<id>.mdx` — `<Walkthrough>` με `<Step>` + ενότητες `##` (θεωρία, λειτουργία, complexity, engineering, λάθη, interview, εξάσκηση, ανακεφαλαίωση).
-   - `curriculum.ts`: άλλαξε `status` σε `"ready"`.
-   - Tests: `tests/unit/<id>.test.ts` (edge cases + randomized έναντι reference + trace ↔ υλοποίηση) και, αν υπάρχει νέα αλληλεπίδραση, e2e.
-5. QA: `npm run typecheck && npm run lint && npm test`, έλεγχος στον browser (desktop/mobile, light/dark, console), `npm run build && npx playwright test`.
-6. Checkpoint: PROGRESS, PLAN (τικ), HANDOFF (επόμενο κεφάλαιο), COVERAGE (νέο entry), QUALITY-AUDIT (ευρήματα) → `git commit`.
+1. Διάβασε `CLAUDE.md` (κανόνες: visual-first + 12-βηματος κύκλος), αυτό το αρχείο, `PLAN.md`, `COVERAGE.md`.
+2. `npm install` · `npm run dev -- -p 3100` (ή preview config «dev» στο `.claude/launch.json`).
+3. Εξερεύνηση **μόνο** του επόμενου μαθήματος με Playwright MCP, viewport 1440×900:
+   `location.hash = '#/<id>/<n>'` για κάθε βήμα· screenshot ανά βήμα (`screenshots/ref-<id>-<n>.png`, εκτός git)·
+   κατέγραψε γεωμετρία διαγράμματος, labels, τι αλλάζει ανά βήμα, ποιο στοιχείο τονίζεται.
+4. Υλοποίηση με το μοτίβο του `big-o`:
+   - `src/lib/algorithms/<topic>/*.ts` — καθαρές συναρτήσεις + `trace*` (TraceRecorder) + καθαρό layout της σκηνής.
+   - `src/components/viz/<topic>/<Scene>.tsx` — SVG σκηνή με `viz/iso` primitives, camera fit, HTML labels.
+   - `src/components/viz/<topic>/<Topic>Workspace.tsx` — συνδέει `useLessonStep` + `LessonWorkspace` +
+     `VisualizationStage` + `StepExplanationPanel` + `CodeView` + `LiveStatePanel` + `LessonTimeline`.
+   - `src/content/visual/<id>.ts` — βήματα (default input, focus, κείμενα ως συναρτήσεις του ctx) + search text.
+   - `src/content/visual/<Name>Visual.tsx` + εγγραφή σε `registry.tsx` και `search.ts`.
+   - `src/content/code/<id>.ts` — κώδικας 4 γλωσσών με markers ανά συνάρτηση (`fn-begin`, `fn-end`, `fn-<line>`).
+   - `src/content/lessons/<id>/{theory,playground,practice}.mdx`.
+   - `curriculum.ts`: `status: "ready"`.
+   - Tests: unit (διάγραμμα ↔ traces, markers σε όλες τις γλώσσες, κείμενα για κάθε input) + e2e.
+5. QA: `npm run validate`, `npm run e2e`, screenshots 1440×900 & mobile, light & dark, σύγκριση με reference.
+6. Checkpoint docs (PROGRESS, PLAN, HANDOFF, COVERAGE, QUALITY-AUDIT) → ενημέρωσε τον χρήστη για commit.
 
 ## Σημαντικές τεχνικές αποφάσεις
-- **Static export** (`output: "export"`, `trailingSlash: true`). Το Next 16 απαιτεί `cacheComponents`/`partialPrefetching` off.
-- **MDX** μέσω `@next/mdx` (remark-gfm ως string για Turbopack). Global components στο `src/mdx-components.tsx`.
-- **Shiki** μόνο server-side (build time). Ενεργή γραμμή: `.line[data-line=n].is-active` από `CodeView`.
-- **Κατάσταση** σε ένα external store (`useSyncExternalStore`), server snapshot = defaults → χωρίς hydration mismatch.
-- **Αναζήτηση**: route handler `force-static` που παράγει `/search-index.json` στο build.
-- **shadcn/ui δεν εγκαταστάθηκε**: τα λίγα primitives (Button, native `<dialog>`) γράφτηκαν στο ίδιο στυλ χωρίς Radix — δεν υπήρχε ουσιαστικό όφελος από επιπλέον dependencies. Αν ένα κεφάλαιο χρειαστεί σύνθετο widget (π.χ. popover/combobox), προτίμησε shadcn τότε.
-- **Motion** εγκατεστημένο αλλά δεν χρειάστηκε ακόμη (CSS transitions αρκούν, σέβονται reduced-motion). Χρησιμοποίησέ το για layout animations (π.χ. swaps στο sorting, κόμβοι δέντρων).
+- **Static export** με ξεχωριστά routes ανά καρτέλα (`/learn/<id>/`, `/theory/`, `/playground/`, `/practice/`, `/notes/`).
+- **Μία πηγή αλήθειας** για το βήμα: `useLessonStep` (store `lastStep` + `#step-N`). Μόνο η ρητή πλοήγηση γράφει το hash
+  (αποφυγή race με deep links σε Strict Mode).
+- **Ισομετρική σκηνή**: γεωμετρία σε world units μέσα σε `<g>` με CSS transform (camera)· labels ως HTML overlay
+  με την ίδια κάμερα και ίδιο transition (σταθερό μέγεθος γραμματοσειράς σε κάθε zoom). Hatch patterns
+  αντισταθμίζουν το scale. Οι κύβοι είναι `memo` ώστε σε κάθε βήμα εκτέλεσης να ξαναζωγραφίζονται μόνο όσοι αλλάζουν.
+- **Θεωρία ≠ μέτρηση**: οι κύβοι προκύπτουν από `STEP_COUNTERS` (αποδεδειγμένα ίσοι με τα traces)· το g(n) εμφανίζεται
+  μόνο ως ξεχωριστή στήλη/κείμενο.
+- shadcn/ui δεν χρειάστηκε· Motion εγκατεστημένο αλλά οι μεταβάσεις είναι CSS (σέβονται reduced-motion).
 
 ## Ανοιχτά θέματα
-- Κανένα blocker. Βλ. «Γνωστά προβλήματα» στο PROGRESS.md.
+- Έγκριση της νέας εμπειρίας από τον χρήστη (blocking για τα επόμενα κεφάλαια).

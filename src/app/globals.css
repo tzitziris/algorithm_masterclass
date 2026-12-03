@@ -54,6 +54,30 @@
   --code-active: rgba(47, 84, 200, 0.12);
   --code-active-bar: #2f54c8;
 
+  /* isometric scenes (2.5D blocks): light = paper slabs with ink sides */
+  --stage-bg: #fbfbf9;
+  --stage-grid: #e9e9e3;
+  --iso-slab-top: #f4f5f9;
+  --iso-slab-left: #1f2433;
+  --iso-slab-right: #e9edfb;
+  --iso-hatch: #5b78dc;
+  --iso-edge: #1f2433;
+  --iso-cube-top: #ffffff;
+  --iso-cube-left: #e7e9f0;
+  --iso-cube-right: #dfe5fb;
+  --iso-cube-hatch: #7c93e6;
+  --iso-done-top: #c9d5ff;
+  --iso-done-left: #8ea4f0;
+  --iso-done-right: #6f8ae6;
+  --iso-hot-top: #ffd36b;
+  --iso-hot-left: #e9a52a;
+  --iso-hot-right: #d48a12;
+  --iso-ghost: #a9aec0;
+  --iso-cell-top: #ffffff;
+  --iso-cell-side: #d9dce5;
+  --chip-bg: #1f2433;
+  --chip-text: #ffffff;
+
   color-scheme: light;
 }
 
@@ -102,6 +126,29 @@
   --code-active: rgba(137, 163, 255, 0.14);
   --code-active-bar: #89a3ff;
 
+  --stage-bg: #121418;
+  --stage-grid: #1e2228;
+  --iso-slab-top: #2a3040;
+  --iso-slab-left: #0b0d12;
+  --iso-slab-right: #1a2033;
+  --iso-hatch: #6d8cff;
+  --iso-edge: #0a0c10;
+  --iso-cube-top: #e9ecf5;
+  --iso-cube-left: #a9b0c2;
+  --iso-cube-right: #7f8ab0;
+  --iso-cube-hatch: #c4d0ff;
+  --iso-done-top: #a9bcff;
+  --iso-done-left: #5d76d6;
+  --iso-done-right: #4a62c2;
+  --iso-hot-top: #ffd36b;
+  --iso-hot-left: #d79b27;
+  --iso-hot-right: #b77d10;
+  --iso-ghost: #66708a;
+  --iso-cell-top: #434b60;
+  --iso-cell-side: #232836;
+  --chip-bg: #e9ecf5;
+  --chip-text: #12151c;
+
   color-scheme: dark;
 }
 
@@ -130,7 +177,8 @@
   --color-code-bg: var(--code-bg);
 
   --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Source Serif 4 Variable", "Iowan Old Style", "Times New Roman", "STIX Two Text", serif;
+  --font-serif:
+    "Source Serif 4 Variable", "Iowan Old Style", "Times New Roman", "STIX Two Text", serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
 }
 
@@ -356,4 +404,89 @@ body {
 .code-block .line.is-active::before {
   opacity: 1;
   color: var(--accent-text);
+}
+
+.code-block .line {
+  transition:
+    opacity 0.25s ease,
+    background-color 0.2s ease;
+}
+.code-block .line.is-dim {
+  opacity: 0.32;
+}
+.code-block .line.is-focus {
+  background: color-mix(in srgb, var(--code-active) 45%, transparent);
+}
+.code-block .line.is-focus.is-active,
+.code-block .line.is-active {
+  background: var(--code-active);
+}
+
+/* ---------------------------------------------------------------------------
+   Visualization stage & isometric primitives
+   --------------------------------------------------------------------------- */
+.stage-grid {
+  background-color: var(--stage-bg);
+  background-image:
+    linear-gradient(30deg, var(--stage-grid) 1px, transparent 1px),
+    linear-gradient(150deg, var(--stage-grid) 1px, transparent 1px);
+  background-size: 34.64px 20px;
+  background-position: center;
+}
+.iso-face {
+  transition:
+    fill 0.3s ease,
+    opacity 0.35s ease;
+}
+.iso-dim {
+  opacity: 0.22;
+  transition: opacity 0.4s ease;
+}
+.iso-undim {
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+.iso-cam {
+  transform-origin: 0 0;
+  transition: transform 0.65s cubic-bezier(0.22, 0.8, 0.26, 1);
+}
+.iso-follow {
+  transition:
+    transform 0.65s cubic-bezier(0.22, 0.8, 0.26, 1),
+    opacity 0.3s ease;
+}
+/* runs inside the camera group, so 1px = one world unit */
+@keyframes iso-drop {
+  from {
+    transform: translateY(-0.9px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.iso-enter {
+  animation: iso-drop 0.45s cubic-bezier(0.22, 0.8, 0.26, 1) both;
+}
+@keyframes fade-up {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.fade-up {
+  animation: fade-up 0.35s ease both;
+}
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+.prose > :first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }

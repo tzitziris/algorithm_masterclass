@@ -10,5 +10,7 @@ export async function OperationCounter({ initial, only }: { initial?: AlgoKey; o
     highlightSample(sumCode),
     highlightSample(duplicatePairCode),
   ]);
-  return <OperationCounterClient code={{ first, binary, sum, pairs }} initial={initial} only={only} />;
+  return (
+    <OperationCounterClient code={{ first, binary, sum, pairs }} initial={initial} only={only} />
+  );
 }

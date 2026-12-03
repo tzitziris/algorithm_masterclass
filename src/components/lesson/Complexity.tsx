@@ -24,16 +24,23 @@ const ROWS: { key: keyof Omit<ComplexityProps, "children">; label: string }[] = 
 export function Complexity(props: ComplexityProps) {
   const rows = ROWS.filter((r) => props[r.key]);
   return (
-    <div className="not-prose my-6 overflow-hidden rounded-xl border border-border bg-surface" data-testid="complexity">
+    <div
+      className="not-prose border-border bg-surface my-6 overflow-hidden rounded-xl border"
+      data-testid="complexity"
+    >
       <dl className="grid grid-cols-2 sm:grid-cols-3">
         {rows.map((r) => (
-          <div key={r.key} className="border-b border-r border-border px-4 py-3 last:border-r-0">
-            <dt className="text-[11.5px] font-semibold tracking-wide text-muted uppercase">{r.label}</dt>
-            <dd className="mt-0.5 font-mono text-[16px] font-semibold text-text">{props[r.key]}</dd>
+          <div key={r.key} className="border-border border-r border-b px-4 py-3 last:border-r-0">
+            <dt className="text-muted text-[11.5px] font-semibold tracking-wide uppercase">
+              {r.label}
+            </dt>
+            <dd className="text-text mt-0.5 font-mono text-[16px] font-semibold">{props[r.key]}</dd>
           </div>
         ))}
       </dl>
-      {props.children && <div className="px-4 py-3 text-[13.5px] leading-relaxed text-text-2">{props.children}</div>}
+      {props.children && (
+        <div className="text-text-2 px-4 py-3 text-[13.5px] leading-relaxed">{props.children}</div>
+      )}
     </div>
   );
 }

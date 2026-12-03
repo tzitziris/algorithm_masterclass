@@ -19,5 +19,10 @@ export function snap(
   pointers: { name: string; index: number }[] = [],
   extra: Partial<Pick<ArrayState, "range" | "result">> = {},
 ): ArrayState {
-  return { values: [...values], roles: { ...roles }, pointers: pointers.map((p) => ({ ...p })), ...extra };
+  return {
+    values: [...values],
+    roles: { ...roles },
+    pointers: pointers.map((p) => ({ ...p })),
+    ...extra,
+  };
 }

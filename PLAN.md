@@ -9,18 +9,24 @@
 2. ✅ Σύντομη καταγραφή του curriculum (14 ενότητες, 86 μαθήματα) — μόνο τίτλοι/σειρά.
 3. ✅ Next.js foundation: static export, design system, shell (sidebar/topbar/TOC), αναζήτηση, πρόοδος,
    σημειώσεις, σελιδοδείκτες, export/import/reset, θέμα, συντομεύσεις, viz engine (trace + playback), tests.
-4. 🔄 Κεφάλαια ένα-ένα, με τον αυστηρό κύκλο: εξερεύνηση → ανάλυση → υλοποίηση → QA → checkpoint → commit.
-5. ⏳ Τελικός έλεγχος ποιότητας (ενότητα 15 των απαιτήσεων): πλήρες validation, a11y, offline, οπτική επιθεώρηση.
+4. ✅ Visual-first ανασχεδιασμός (2026-12-03): Lesson Workspace (stage, step panel, synced code, live state,
+   timeline), study-mode tabs, ισομετρικά primitives, πλήρης αναβάθμιση του Big-O. **Αναμονή έγκρισης χρήστη.**
+5. ⏸ Κεφάλαια ένα-ένα με τον 12-βηματο κύκλο του CLAUDE.md — ξεκινά μετά την έγκριση της νέας εμπειρίας.
+6. ⏳ Τελικός έλεγχος ποιότητας: πλήρες validation, a11y, offline, οπτική επιθεώρηση.
 
-## Επαναχρησιμοποιήσιμα components που θα χρειαστούν (δημιουργούνται όταν τα ζητήσει ένα κεφάλαιο)
-- `ArrayView` ✅ (Big-O) · `BarsView` (sorting) · `LinkedListView` · `StackView`/`QueueView` · `CallStackView` + `RecursionTree`
-- `TreeView` (δυναμικά nodes/edges) · `GraphView` (directed/undirected, weighted) · `DPTable` · `HashTableView` · `GridView`
+## Επαναχρησιμοποιήσιμα components
+Υπάρχουν: `LessonWorkspace`, `VisualizationStage`, `LessonTimeline`, `StepExplanationPanel`, `LiveStatePanel`,
+`useLessonStep`, `CodeView` (focus range + active line), `IsoBlock`, `IsoSocket`, `IsoDefs`, `StageLabel`,
+`fitCamera`/`toScreen`, `ArrayView`, `VizPlayer` (Εργαστήριο), `InputBar`.
+Θα χρειαστούν (δημιουργούνται όταν τα ζητήσει ένα κεφάλαιο): `MemoryCell` row σε isometric (memory),
+`CallStackView` + `RecursionTree` (recursion), `AnimatedConnector`/βέλη δεικτών (linked lists), `BarsView` με swaps
+(sorting), `TreeView`, `GraphView`, `DPTable`, `HashTableView`, `GridView`.
 
 ## Checklist κεφαλαίων
 
 ### Foundations (`foundations`)
 
-- [x] `big-o` — Big-O Notation — ✅ υλοποιήθηκε & ελέγχθηκε (2026-12-03)
+- [x] `big-o` — Big-O Notation — ✅ visual-first workspace (9 βήματα, ισομετρικά βάθρα, εκτέλεση traces) + θεωρία/εργαστήριο/εξάσκηση (2026-12-03) · αναμονή έγκρισης
 - [ ] `memory` — Memory & Pointers
 - [ ] `recursion` — Recursion
 - [ ] `divide-and-conquer` — Divide & Conquer

@@ -27,9 +27,18 @@ export const ROLE_MARK: Record<VizRole, string> = {
   dim: "",
 };
 
-export function Legend({ items, className }: { items: { role: VizRole; label: string }[]; className?: string }) {
+export function Legend({
+  items,
+  className,
+}: {
+  items: { role: VizRole; label: string }[];
+  className?: string;
+}) {
   return (
-    <ul className={cn("flex flex-wrap gap-x-4 gap-y-1.5 text-[12.5px] text-muted", className)} aria-label="Υπόμνημα">
+    <ul
+      className={cn("text-muted flex flex-wrap gap-x-4 gap-y-1.5 text-[12.5px]", className)}
+      aria-label="Υπόμνημα"
+    >
       {items.map((it) => (
         <li key={it.role + it.label} className="flex items-center gap-1.5">
           <span

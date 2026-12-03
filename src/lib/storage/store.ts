@@ -51,10 +51,12 @@ export function subscribe(listener: Listener): () => void {
       emit();
     }
   };
-  if (listeners.size === 1 && typeof window !== "undefined") window.addEventListener("storage", onStorage);
+  if (listeners.size === 1 && typeof window !== "undefined")
+    window.addEventListener("storage", onStorage);
   return () => {
     listeners.delete(listener);
-    if (listeners.size === 0 && typeof window !== "undefined") window.removeEventListener("storage", onStorage);
+    if (listeners.size === 0 && typeof window !== "undefined")
+      window.removeEventListener("storage", onStorage);
   };
 }
 
@@ -79,10 +81,16 @@ export function resetState(): void {
 
 export const actions = {
   visit(lessonId: string) {
-    update((s) => ({ ...s, lastLesson: lessonId, visited: { ...s.visited, [lessonId]: Date.now() } }));
+    update((s) => ({
+      ...s,
+      lastLesson: lessonId,
+      visited: { ...s.visited, [lessonId]: Date.now() },
+    }));
   },
   setStep(lessonId: string, step: number) {
-    update((s) => (s.lastStep[lessonId] === step ? s : { ...s, lastStep: { ...s.lastStep, [lessonId]: step } }));
+    update((s) =>
+      s.lastStep[lessonId] === step ? s : { ...s, lastStep: { ...s.lastStep, [lessonId]: step } },
+    );
   },
   toggleComplete(lessonId: string) {
     update((s) => {

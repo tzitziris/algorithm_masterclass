@@ -20,7 +20,12 @@ export function first(a: readonly number[]): number | null {
 
 export function traceFirst(a: readonly number[]): Trace<ArrayState> {
   const r = new TraceRecorder<ArrayState>(["reads"]);
-  r.push({ state: snap(a), line: "start", message: `Κλήση \`first\` με n = ${a.length}.`, vars: { n: a.length } });
+  r.push({
+    state: snap(a),
+    line: "start",
+    message: `Κλήση \`first\` με n = ${a.length}.`,
+    vars: { n: a.length },
+  });
   if (a.length === 0) {
     r.push({
       state: snap(a, {}, [], { result: "null (κενός πίνακας)" }),
@@ -84,7 +89,10 @@ export function traceBinarySearch(a: readonly number[], target: number): Trace<A
     const pm = [...ptrs(lo, hi), { name: "mid", index: mid }];
     if (a[mid] === target) {
       r.push({
-        state: snap(a, { [mid]: "done" }, pm, { range: [lo, hi], result: `βρέθηκε στη θέση ${mid}` }),
+        state: snap(a, { [mid]: "done" }, pm, {
+          range: [lo, hi],
+          result: `βρέθηκε στη θέση ${mid}`,
+        }),
         line: "found",
         message: `a[${mid}] = ${a[mid]} = target. **Βρέθηκε** στη θέση ${mid}.`,
         vars: { target, lo, hi, mid },
@@ -140,7 +148,10 @@ export function traceSum(a: readonly number[]): Trace<ArrayState> {
       state: snap(a, { ...done, [i]: "active" }, [{ name: "i", index: i }]),
       line: "add",
       message: `Προσθέτουμε a[${i}] = ${a[i]} → total = **${total}**.`,
-      why: i === 0 ? "Κάθε στοιχείο πρέπει να το δούμε ακριβώς μία φορά: δεν υπάρχει συντόμευση." : undefined,
+      why:
+        i === 0
+          ? "Κάθε στοιχείο πρέπει να το δούμε ακριβώς μία φορά: δεν υπάρχει συντόμευση."
+          : undefined,
       vars: { i, "a[i]": a[i], total },
     });
     done[i] = "done";
@@ -158,7 +169,8 @@ export function traceSum(a: readonly number[]): Trace<ArrayState> {
 
 /** True if any two *different positions* hold equal values. */
 export function hasDuplicatePair(a: readonly number[]): boolean {
-  for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) if (a[i] === a[j]) return true;
+  for (let i = 0; i < a.length; i++)
+    for (let j = i + 1; j < a.length; j++) if (a[i] === a[j]) return true;
   return false;
 }
 
@@ -180,10 +192,15 @@ export function traceHasDuplicatePair(a: readonly number[]): Trace<ArrayState> {
       r.count("comparisons");
       const eq = a[i] === a[j];
       r.push({
-        state: snap(a, eq ? { [i]: "done", [j]: "done" } : { [i]: "active", [j]: "compare" }, [
-          { name: "i", index: i },
-          { name: "j", index: j },
-        ], eq ? { result: `διπλότυπο: θέσεις ${i} και ${j}` } : {}),
+        state: snap(
+          a,
+          eq ? { [i]: "done", [j]: "done" } : { [i]: "active", [j]: "compare" },
+          [
+            { name: "i", index: i },
+            { name: "j", index: j },
+          ],
+          eq ? { result: `διπλότυπο: θέσεις ${i} και ${j}` } : {},
+        ),
         line: eq ? "found" : "compare",
         message: eq
           ? `a[${i}] = a[${j}] = ${a[i]}: **βρέθηκε διπλότυπο**, επιστρέφουμε true αμέσως.`

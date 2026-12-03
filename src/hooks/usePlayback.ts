@@ -18,7 +18,12 @@ export interface Playback extends PlaybackState {
  * `traceKey` must change whenever a new trace is loaded (e.g. new input),
  * which rewinds to step 0.
  */
-export function usePlayback(length: number, speed: number, traceKey: string): Playback {
+export function usePlayback(
+  length: number,
+  speed: number,
+  traceKey: string,
+  baseDelay = 1100,
+): Playback {
   const [s, dispatch] = useReducer(playbackReducer, length, (n) => initPlayback(n));
   const [loadedKey, setLoadedKey] = useState(traceKey);
 
@@ -30,9 +35,9 @@ export function usePlayback(length: number, speed: number, traceKey: string): Pl
 
   useEffect(() => {
     if (!s.playing) return;
-    const t = window.setTimeout(() => dispatch({ type: "tick" }), stepDelay(speed));
+    const t = window.setTimeout(() => dispatch({ type: "tick" }), stepDelay(speed, baseDelay));
     return () => window.clearTimeout(t);
-  }, [s.playing, s.index, speed]);
+  }, [s.playing, s.index, speed, baseDelay]);
 
   return {
     ...s,

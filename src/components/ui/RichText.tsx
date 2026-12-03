@@ -13,17 +13,21 @@ export function RichText({ text }: { text: string }) {
       {parts.map((p, i) => {
         if (p.startsWith("**") && p.endsWith("**") && p.length > 4)
           return (
-            <strong key={i} className="font-semibold text-text">
+            <strong key={i} className="text-text font-semibold">
               {p.slice(2, -2)}
             </strong>
           );
         if (p.startsWith("`") && p.endsWith("`") && p.length > 2)
           return (
-            <code key={i} className="rounded border border-border bg-surface-2 px-1 py-px font-mono text-[0.86em] text-text">
+            <code
+              key={i}
+              className="border-border bg-surface-2 text-text rounded border px-1 py-px font-mono text-[0.86em]"
+            >
               {p.slice(1, -1)}
             </code>
           );
-        if (p.startsWith("*") && p.endsWith("*") && p.length > 2) return <em key={i}>{p.slice(1, -1)}</em>;
+        if (p.startsWith("*") && p.endsWith("*") && p.length > 2)
+          return <em key={i}>{p.slice(1, -1)}</em>;
         return <Fragment key={i}>{p}</Fragment>;
       })}
     </>

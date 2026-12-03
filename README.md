@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Algorithm Masterclass
 
-## Getting Started
+Προσωπική, offline, ελληνόφωνη εφαρμογή οπτικής εκμάθησης Algorithms & Data Structures.
+Κάθε μάθημα ανοίγει σε έναν **διαδραστικό χώρο οπτικοποίησης**: μεγάλο διάγραμμα, επεξήγηση βήματος,
+συγχρονισμένος κώδικας (Java, Python, TypeScript, pseudocode), ζωντανοί μετρητές και timeline βημάτων.
+Θεωρία, εργαστήριο, εξάσκηση και σημειώσεις βρίσκονται σε ξεχωριστές καρτέλες.
 
-First, run the development server:
-
+## Εκκίνηση
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev -- -p 3100        # http://localhost:3100
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Offline χρήση (static export)
+```bash
+npm run build && npm run serve   # http://localhost:4173
+```
+Ο φάκελος `out/` σερβίρεται από οποιονδήποτε απλό static server· δεν χρειάζεται δίκτυο, backend ή API keys.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Έλεγχοι
+```bash
+npm run validate   # typecheck + lint + unit tests + build
+npm run e2e        # build + Playwright (desktop & mobile)
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Δομή
+- `src/app/learn/[lesson]/` — οπτική εκμάθηση (`page.tsx`) και καρτέλες (`[tab]/page.tsx`)
+- `src/components/workspace/` — επαναχρησιμοποιήσιμο Lesson Workspace
+- `src/components/viz/` — οπτικοποιήσεις (`iso/` ισομετρικά primitives, φάκελοι ανά θέμα)
+- `src/lib/algorithms/` — καθαροί αλγόριθμοι και execution traces
+- `src/content/` — βήματα οπτικής εκμάθησης, κώδικας, MDX θεωρίας/εργαστηρίου/εξάσκησης
+- Οδηγίες για agents: `CLAUDE.md`, `AGENTS.md` · κατάσταση: `PROGRESS.md`, `PLAN.md`, `HANDOFF.md`
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Η πρόοδος, οι σημειώσεις και οι ρυθμίσεις αποθηκεύονται μόνο τοπικά (localStorage) και εξάγονται/εισάγονται ως JSON.

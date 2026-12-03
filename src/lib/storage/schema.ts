@@ -28,6 +28,8 @@ export interface Prefs {
   codeLang: CodeLang;
   /** Playback speed multiplier (0.25 – 4). */
   speed: number;
+  /** Desktop curriculum sidebar collapsed (more room for the visualization stage). */
+  sidebarCollapsed: boolean;
 }
 
 export interface StudyState {
@@ -48,7 +50,12 @@ export interface StudyState {
   prefs: Prefs;
 }
 
-export const DEFAULT_PREFS: Prefs = { theme: "system", codeLang: "java", speed: 1 };
+export const DEFAULT_PREFS: Prefs = {
+  theme: "system",
+  codeLang: "java",
+  speed: 1,
+  sidebarCollapsed: false,
+};
 
 export function defaultState(): StudyState {
   return {
@@ -71,7 +78,8 @@ const isObj = (v: unknown): v is Record<string, unknown> =>
 function numRecord(v: unknown): Record<string, number> {
   if (!isObj(v)) return {};
   const out: Record<string, number> = {};
-  for (const [k, x] of Object.entries(v)) if (typeof x === "number" && Number.isFinite(x)) out[k] = x;
+  for (const [k, x] of Object.entries(v))
+    if (typeof x === "number" && Number.isFinite(x)) out[k] = x;
   return out;
 }
 
@@ -96,7 +104,9 @@ export function sanitize(raw: unknown): StudyState {
   if (!isObj(raw)) return d;
   const prefs = isObj(raw.prefs) ? raw.prefs : {};
   const theme = prefs.theme === "light" || prefs.theme === "dark" ? prefs.theme : "system";
-  const codeLang = (CODE_LANGS as unknown[]).includes(prefs.codeLang) ? (prefs.codeLang as CodeLang) : "java";
+  const codeLang = (CODE_LANGS as unknown[]).includes(prefs.codeLang)
+    ? (prefs.codeLang as CodeLang)
+    : "java";
   const bookmarks = Array.isArray(raw.bookmarks)
     ? raw.bookmarks
         .filter(isObj)
@@ -120,7 +130,12 @@ export function sanitize(raw: unknown): StudyState {
     bookmarks,
     notes: strRecord(raw.notes),
     answers: numRecord(raw.answers),
-    prefs: { theme, codeLang, speed: clampSpeed(prefs.speed) },
+    prefs: {
+      theme,
+      codeLang,
+      speed: clampSpeed(prefs.speed),
+      sidebarCollapsed: prefs.sidebarCollapsed === true,
+    },
   };
 }
 

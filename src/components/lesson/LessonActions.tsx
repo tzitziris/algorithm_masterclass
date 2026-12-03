@@ -15,12 +15,23 @@ export function LessonActions({ lessonId, title }: { lessonId: string; title: st
   const marked = s.bookmarks.some((b) => b.lessonId === lessonId && b.anchor === "");
   return (
     <div className="flex flex-wrap gap-1.5">
-      <Button size="sm" variant="secondary" onClick={() => actions.toggleFavorite(lessonId)} aria-pressed={fav} data-testid="fav-toggle">
+      <Button
+        size="sm"
+        variant="secondary"
+        onClick={() => actions.toggleFavorite(lessonId)}
+        aria-pressed={fav}
+        data-testid="fav-toggle"
+      >
         <Star size={14} className={cn(fav && "fill-current text-[var(--c-analogy)]")} />
         {fav ? "Στα αγαπημένα" : "Αγαπημένο"}
       </Button>
-      <Button size="sm" variant="secondary" onClick={() => actions.toggleBookmark(lessonId, "", title)} aria-pressed={marked}>
-        <Bookmark size={14} className={cn(marked && "fill-current text-accent")} />
+      <Button
+        size="sm"
+        variant="secondary"
+        onClick={() => actions.toggleBookmark(lessonId, "", title)}
+        aria-pressed={marked}
+      >
+        <Bookmark size={14} className={cn(marked && "text-accent fill-current")} />
         {marked ? "Σελιδοδείκτης ✓" : "Σελιδοδείκτης"}
       </Button>
     </div>

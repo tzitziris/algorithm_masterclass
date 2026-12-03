@@ -25,14 +25,22 @@ export function log10Factorial(n: number): number {
 }
 
 export function factorial(n: number): number {
-  if (!Number.isInteger(n) || n < 0) throw new RangeError("factorial: n must be a non-negative integer");
+  if (!Number.isInteger(n) || n < 0)
+    throw new RangeError("factorial: n must be a non-negative integer");
   let r = 1;
   for (let k = 2; k <= n; k++) r *= k;
   return r; // becomes Infinity past 170!
 }
 
 export const GROWTH: GrowthClass[] = [
-  { id: "1", label: "O(1)", name: "constant", f: () => 1, log10f: () => 0, example: "Πρόσβαση σε a[i], push σε stack, get σε HashMap (κατά μέσο όρο)" },
+  {
+    id: "1",
+    label: "O(1)",
+    name: "constant",
+    f: () => 1,
+    log10f: () => 0,
+    example: "Πρόσβαση σε a[i], push σε stack, get σε HashMap (κατά μέσο όρο)",
+  },
   {
     id: "logn",
     label: "O(log n)",
@@ -41,7 +49,14 @@ export const GROWTH: GrowthClass[] = [
     log10f: (n) => (n <= 1 ? -Infinity : Math.log10(Math.log2(n))),
     example: "Binary search, αναζήτηση σε ισορροπημένο BST / TreeMap",
   },
-  { id: "n", label: "O(n)", name: "linear", f: (n) => n, log10f: (n) => Math.log10(n), example: "Άθροισμα πίνακα, γραμμική αναζήτηση, ArrayList.contains" },
+  {
+    id: "n",
+    label: "O(n)",
+    name: "linear",
+    f: (n) => n,
+    log10f: (n) => Math.log10(n),
+    example: "Άθροισμα πίνακα, γραμμική αναζήτηση, ArrayList.contains",
+  },
   {
     id: "nlogn",
     label: "O(n log n)",
@@ -50,9 +65,30 @@ export const GROWTH: GrowthClass[] = [
     log10f: (n) => (n <= 1 ? -Infinity : Math.log10(n) + Math.log10(Math.log2(n))),
     example: "Merge sort, heap sort, Collections.sort / Arrays.sort σε αντικείμενα",
   },
-  { id: "n2", label: "O(n²)", name: "quadratic", f: (n) => n * n, log10f: (n) => 2 * Math.log10(n), example: "Διπλό loop σε όλα τα ζεύγη, bubble/insertion sort" },
-  { id: "2n", label: "O(2ⁿ)", name: "exponential", f: (n) => 2 ** n, log10f: (n) => n * LOG10_2, example: "Όλα τα υποσύνολα, αφελής αναδρομική Fibonacci" },
-  { id: "nfact", label: "O(n!)", name: "factorial", f: (n) => factorial(Math.round(n)), log10f: (n) => log10Factorial(Math.round(n)), example: "Όλες οι μεταθέσεις, brute-force Travelling Salesman" },
+  {
+    id: "n2",
+    label: "O(n²)",
+    name: "quadratic",
+    f: (n) => n * n,
+    log10f: (n) => 2 * Math.log10(n),
+    example: "Διπλό loop σε όλα τα ζεύγη, bubble/insertion sort",
+  },
+  {
+    id: "2n",
+    label: "O(2ⁿ)",
+    name: "exponential",
+    f: (n) => 2 ** n,
+    log10f: (n) => n * LOG10_2,
+    example: "Όλα τα υποσύνολα, αφελής αναδρομική Fibonacci",
+  },
+  {
+    id: "nfact",
+    label: "O(n!)",
+    name: "factorial",
+    f: (n) => factorial(Math.round(n)),
+    log10f: (n) => log10Factorial(Math.round(n)),
+    example: "Όλες οι μεταθέσεις, brute-force Travelling Salesman",
+  },
 ];
 
 export function growthById(id: GrowthId): GrowthClass {
@@ -61,19 +97,35 @@ export function growthById(id: GrowthId): GrowthClass {
   return g;
 }
 
-const SUP: Record<string, string> = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻" };
+const SUP: Record<string, string> = {
+  "0": "⁰",
+  "1": "¹",
+  "2": "²",
+  "3": "³",
+  "4": "⁴",
+  "5": "⁵",
+  "6": "⁶",
+  "7": "⁷",
+  "8": "⁸",
+  "9": "⁹",
+  "-": "⁻",
+};
 
 /** Human-friendly number: 1 234 / 1,2 × 10⁹ / ≈ 10^(1234). Greek decimal comma. */
 export function formatCount(v: number, log10?: number): string {
   const l = log10 ?? (v > 0 ? Math.log10(v) : 0);
-  if (!Number.isFinite(l) || l < 0) return v <= 0 || !Number.isFinite(v) ? "0" : v.toFixed(2).replace(".", ",");
+  if (!Number.isFinite(l) || l < 0)
+    return v <= 0 || !Number.isFinite(v) ? "0" : v.toFixed(2).replace(".", ",");
   if (l < 6) {
     const rounded = Math.abs(v - Math.round(v)) < 1e-9 ? Math.round(v) : Math.round(v * 10) / 10;
     return rounded.toLocaleString("el-GR");
   }
   const exp = Math.floor(l);
   const mant = 10 ** (l - exp);
-  const expStr = String(exp).split("").map((c) => SUP[c]).join("");
+  const expStr = String(exp)
+    .split("")
+    .map((c) => SUP[c])
+    .join("");
   return `${mant.toFixed(1).replace(".", ",")} × 10${expStr}`;
 }
 
@@ -97,5 +149,7 @@ export function formatDuration(log10Ops: number): string {
   if (years < 0) return `${Math.round(sec / 86400)} ημέρες`;
   if (years < 4) return `${Math.round(10 ** years)} χρόνια`;
   // Age of the universe ≈ 1.38 × 10¹⁰ years.
-  return years > 10.14 ? "περισσότερο από την ηλικία του σύμπαντος" : `${formatCount(10 ** years, years)} χρόνια`;
+  return years > 10.14
+    ? "περισσότερο από την ηλικία του σύμπαντος"
+    : `${formatCount(10 ** years, years)} χρόνια`;
 }

@@ -12,10 +12,22 @@ const GROUPS: { title: string; items: [string[], string][] }[] = [
       [["["], "Προηγούμενο μάθημα"],
       [["]"], "Επόμενο μάθημα"],
       [["?"], "Αυτή η λίστα"],
+      [["\\"], "Απόκρυψη / εμφάνιση ύλης"],
     ],
   },
   {
-    title: "Μέσα σε οπτικοποίηση (όταν έχει focus)",
+    title: "Οπτική εκμάθηση (χώρος μαθήματος)",
+    items: [
+      [["←"], "Προηγούμενο βήμα του μαθήματος"],
+      [["→"], "Επόμενο βήμα του μαθήματος"],
+      [["Space"], "Εκτέλεση / παύση αλγορίθμου"],
+      [["+"], "Διπλασιασμός του n"],
+      [["−"], "Υποδιπλασιασμός του n"],
+      [["F"], "Πλήρης οθόνη"],
+    ],
+  },
+  {
+    title: "Εργαστήριο (όταν η οπτικοποίηση έχει focus)",
     items: [
       [["Space"], "Play / Pause"],
       [["←"], "Προηγούμενο βήμα"],
@@ -41,13 +53,15 @@ export function ShortcutsDialog({ open, onClose }: { open: boolean; onClose(): v
       ref={ref}
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="m-auto w-[min(480px,calc(100vw-24px))] rounded-2xl border border-border bg-surface p-5 text-text shadow-2xl backdrop:bg-black/40"
+      className="border-border bg-surface text-text m-auto w-[min(480px,calc(100vw-24px))] rounded-2xl border p-5 shadow-2xl backdrop:bg-black/40"
       aria-label="Συντομεύσεις πληκτρολογίου"
     >
       <h2 className="mb-3 text-[16px] font-semibold">Συντομεύσεις πληκτρολογίου</h2>
       {GROUPS.map((g) => (
         <div key={g.title} className="mb-4">
-          <div className="mb-1.5 text-[12px] font-semibold tracking-wide text-muted uppercase">{g.title}</div>
+          <div className="text-muted mb-1.5 text-[12px] font-semibold tracking-wide uppercase">
+            {g.title}
+          </div>
           <ul className="grid gap-1.5">
             {g.items.map(([keys, label]) => (
               <li key={label} className="flex items-center justify-between text-[13.5px]">
@@ -63,7 +77,9 @@ export function ShortcutsDialog({ open, onClose }: { open: boolean; onClose(): v
         </div>
       ))}
       <form method="dialog" className="text-right">
-        <button className="h-8 rounded-md border border-border px-3 text-[13px] hover:bg-surface-2">Κλείσιμο</button>
+        <button className="border-border hover:bg-surface-2 h-8 rounded-md border px-3 text-[13px]">
+          Κλείσιμο
+        </button>
       </form>
     </dialog>
   );

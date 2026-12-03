@@ -1,37 +1,51 @@
 # PROGRESS.md — Πραγματική κατάσταση
 
-_Τελευταία ενημέρωση: 2026-12-03 — checkpoint μετά το κεφάλαιο 1._
+_Τελευταία ενημέρωση: 2026-12-03 — visual-first ανασχεδιασμός + αναβάθμιση Big-O. Αναμονή έγκρισης χρήστη._
 
 ## Ολοκληρωμένα κεφάλαια (υλοποιημένα + ελεγμένα)
-| # | Lesson id | Τίτλος | Βήματα οδηγού | Οπτικοποιήσεις |
+| # | Lesson id | Τίτλος | Οπτική εκμάθηση | Άλλες καρτέλες |
 |---|---|---|---|---|
-| 1 | `big-o` | Big-O Notation | 10 | DoublingLab, OperationCounter (4 αλγόριθμοι, code sync), BoundExplorer, GrowthChart |
+| 1 | `big-o` | Big-O Notation | 9 βήματα· ισομετρικά βάθρα O(1)/O(log n)/O(n)/O(n²) με έναν κύβο ανά πραγματική πράξη, πίνακας εισόδου με δείκτες, εκτέλεση traces, αλλαγή n (1–32) | Θεωρία (όλο το προηγούμενο υλικό), Εργαστήριο (OperationCounter, DoublingLab, GrowthChart, BoundExplorer), Εξάσκηση (10 quizzes, 4 ασκήσεις), Σημειώσεις |
 
 ## Κεφάλαιο υπό υλοποίηση
-— (κανένα· το επόμενο είναι `memory` — Memory & Pointers)
+— Κανένα. **Το επόμενο (`memory`) ξεκινά μόνο μετά την έγκριση της νέας εκπαιδευτικής εμπειρίας από τον χρήστη.**
 
 ## Εκκρεμή κεφάλαια
 85 από 86 (βλ. PLAN.md).
 
-## Ολοκληρωμένα features πλατφόρμας
-- Static export Next.js 16 (App Router), offline, χωρίς backend/CDN· τοπικές γραμματοσειρές (Inter, Source Serif 4, JetBrains Mono με ελληνικά).
-- Shell: αριστερό sidebar (ενότητες expand/collapse, πρόοδος ανά ενότητα και συνολική, τρέχον/ολοκληρωμένα/αγαπημένα), topbar, δεξί rail (TOC με scroll-spy, complexity summary, βασικές έννοιες), breadcrumbs, prev/next, mobile drawer.
-- Walkthrough κατά βήματα με deep links `#step-N` και αυτόματη επαναφορά τελευταίου βήματος.
-- Viz engine: pure trace generators → `VizPlayer` (play/pause/next/prev/first/last/restart/reset, ταχύτητα, progress slider, μετρητής βημάτων, πλήρης οθόνη, πληκτρολόγιο) + `InputBar` (presets/custom/random με validation) + συγχρονισμένος κώδικας σε 4 γλώσσες μέσω markers + μεταβλητές/μετρητές + legend με σύμβολα (όχι μόνο χρώμα).
-- Κώδικας: Shiki στο build (μηδενικό JS highlighter στον client), Java προεπιλογή, εναλλαγή γλώσσας (καθολική προτίμηση), αντιγραφή.
-- Αναζήτηση offline (build-time index `/search-index.json`), ελληνικά χωρίς τόνους/τελικό σίγμα, αγγλικά, ενότητες μαθημάτων, ⌘K / `/`.
-- Αποθήκευση (localStorage, versioned, sanitize): ολοκληρωμένα, τελευταίο μάθημα/βήμα, αγαπημένα, σελιδοδείκτες (μάθημα & ενότητα), σημειώσεις ανά μάθημα, απαντήσεις quiz, θέμα, γλώσσα κώδικα, ταχύτητα. Export/Import JSON, Reset με επιβεβαίωση. Συγχρονισμός μεταξύ tabs.
-- Θέμα light/dark/system χωρίς flash (inline script). Reduced motion. Skip link. Dialog συντομεύσεων (`?`), `[`/`]` για μαθήματα.
-- Σελίδες: αρχική (συνέχεια μελέτης, επισκόπηση ύλης), «Η μελέτη μου» (/me), 404.
+## Visual-first workspace (νέο, 2026-12-03)
+- `/learn/<id>/` ανοίγει στην **Οπτική εκμάθηση**: μεγάλο stage με grid φόντο και fullscreen, δεξί panel (βήμα X/Y,
+  τίτλος, σύντομη επεξήγηση, «Τι βλέπεις / Γιατί / Παρατήρησε», callout, Πίσω/Επόμενο), συγχρονισμένος κώδικας
+  (Java προεπιλογή + Python/TS/Pseudo, spotlight της συνάρτησης, ενεργή γραμμή), live state (πραγματικές πράξεις
+  vs θεωρητικό g(n), μεταβλητές και μετρητές εκτέλεσης), οριζόντιο timeline με κόμβους/γραμμές/τίτλους.
+- Μία πηγή αλήθειας (`useLessonStep`): stage, κείμενο, κώδικας, μετρητές, κουμπιά, timeline, URL `#step-N`, αποθήκευση.
+- Χωράει σε 1440×900 χωρίς κατακόρυφο scroll σελίδας (e2e έλεγχος). Collapsible sidebar (κουμπί + `\`).
+- Καρτέλες: Οπτική εκμάθηση · Αναλυτική θεωρία · Εργαστήριο · Εξάσκηση · Σημειώσεις μου (ξεχωριστά static routes).
+- Ισομετρικά primitives επαναχρησιμοποιήσιμα για όλα τα μαθήματα (`lib/iso`, `components/viz/iso`).
+- Αναζήτηση: indexάρει βήματα της οπτικής εκμάθησης (`step-N`) και επικεφαλίδες κάθε καρτέλας (`<tab>/<slug>`).
 
-## Tests που εκτελέστηκαν (2026-12-03)
-- `npm run typecheck` ✅ · `npm run lint` ✅
-- `npm test` (Vitest): **40/40** ✅ — αλγόριθμοι Big-O (edge cases, randomized έναντι reference, worst-case όρια), traces ↔ καθαρές υλοποιήσεις, growth/format, bounds (n₀, όρια 1 s), curriculum (μοναδικά ids, όχι placeholder), markers, playback reducer, storage schema + store persistence, αναζήτηση, MDX text/TOC/slug.
-- `npm run build` ✅ (static export σε `out/`, 2,6 MB).
-- `npx playwright test` (πάνω στο `out/` με `serve`): **11/11** ✅ — αρχική, walkthrough + deep link + restore, viz controls (next/prev/play/speed/custom/invalid/reset/πληκτρολόγιο), binary search, αναζήτηση, θέμα, πρόοδος/σημειώσεις/export/import/reset, skip link & συντομεύσεις, μηδέν εξωτερικά requests & broken assets, offline, mobile drawer χωρίς overflow.
-- Χειροκίνητο QA σε browser: desktop 1440×900 & mobile 390×844, light & dark, console χωρίς σφάλματα εφαρμογής.
+## Ολοκληρωμένα features πλατφόρμας (από το foundation)
+- Static export Next.js 16, offline, χωρίς backend/CDN· τοπικές γραμματοσειρές.
+- Αναζήτηση offline (ελληνικά χωρίς τόνους, αγγλικά), ⌘K / `/`.
+- Αποθήκευση (localStorage, versioned): ολοκληρωμένα, τελευταίο μάθημα/βήμα, αγαπημένα, σελιδοδείκτες, σημειώσεις,
+  απαντήσεις quiz, θέμα, γλώσσα κώδικα, ταχύτητα, κατάσταση sidebar. Export/Import JSON, Reset με επιβεβαίωση.
+- Θέμα light/dark/system χωρίς flash, reduced motion, skip link, συντομεύσεις (`?`).
+
+## Tests που εκτελέστηκαν (2026-12-03, μετά τον ανασχεδιασμό)
+- `npm run typecheck` ✅ · `npm run lint` ✅ · `npm run build` ✅ (6 static σελίδες μαθήματος + αρχική, /me, index)
+- `npm test` (Vitest): **56/56** ✅ — νέα: ισομετρική προβολή & camera fit· κύβοι = πράξεις των traces για κάθε
+  n = 1…32· κύβος k του O(n²) = το ζεύγος (i, j) της k-οστής σύγκρισης· σειρά ζωγραφικής· διπλασιασμός (×1, +1, ×2,
+  →×4)· θεωρία g(n) ξεχωριστά από τις πραγματικές πράξεις· κείμενα βημάτων χωρίς NaN/undefined για κάθε n· κάθε
+  γραμμή trace υπάρχει και στις 4 γλώσσες του code panel· αναζήτηση καλύπτει βήματα και καρτέλες· `lessonHref`.
+- `npx playwright test` (πάνω στο `out/`): **14/14** ✅ — workspace χωρά σε 1440×900· timeline (deep link, επόμενο,
+  βέλη, επαναφορά)· συγχρονισμός κατά την εκτέλεση (κώδικας, δείκτες, chip, πίνακας, μετρητής)· αλλαγή n· καρτέλες·
+  εργαστήριο· αναζήτηση σε καρτέλες και βήματα· θέμα· πρόοδος/σημειώσεις/export/import/reset· πληκτρολόγιο &
+  sidebar· μηδέν εξωτερικά requests σε όλες τις σελίδες· offline· mobile χωρίς οριζόντιο overflow.
+- Οπτικός έλεγχος στον browser: 1440×900 light & dark (βήματα 3, 4, 5, 6, 7, 8, n = 32), 390×844 mobile·
+  σύγκριση με τα screenshots αναφοράς (`screenshots/ref-bigo-*.png` ↔ `screenshots/new-*.png`, εκτός git).
 
 ## Γνωστά προβλήματα / περιορισμοί
-- Ο Playwright-MCP browser εισάγει `caret-color` στο DOM και προκαλεί προειδοποίηση hydration μόνο εκεί· στον κανονικό browser και στα e2e δεν υπάρχει σφάλμα.
-- Σύμβολα όπως ₀ ⇔ ≤ ⌊⌋ δεν υπάρχουν στα subsets των γραμματοσειρών· αποδίδονται από τοπική system γραμματοσειρά (όχι CDN).
-- Τα μαθήματα με `status: "planned"` εμφανίζονται στο sidebar ως «σύντομα» (μη συνδέσιμα) μέχρι να υλοποιηθούν.
+- Σε 390 px πλάτος το διάγραμμα είναι μικρό και κάποια labels πλησιάζουν μεταξύ τους (λειτουργικό, όχι ιδανικό).
+- Το δεξί panel σε 1440×900 χωρά βήμα + κώδικα· το live state απαιτεί scroll μέσα στο panel (όχι στη σελίδα).
+- Κλικ πριν το hydration (πρώτα ~100 ms) δεν έχουν αποτέλεσμα — συνηθισμένο σε static export.
+- Ο Playwright-MCP browser εισάγει `caret-color` και προκαλεί προειδοποίηση hydration μόνο εκεί.

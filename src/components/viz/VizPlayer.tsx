@@ -34,7 +34,17 @@ export interface VizPlayerProps<S> {
  * Generic algorithm player: stage + explanation + playback + synced code + variables.
  * Algorithm logic lives elsewhere (pure trace generators); this only replays.
  */
-export function VizPlayer<S>({ title, trace, traceKey, render, code, legend, inputs, onReset, id }: VizPlayerProps<S>) {
+export function VizPlayer<S>({
+  title,
+  trace,
+  traceKey,
+  render,
+  code,
+  legend,
+  inputs,
+  onReset,
+  id,
+}: VizPlayerProps<S>) {
   const { prefs } = useStudyState();
   const pb = usePlayback(trace.length, prefs.speed, traceKey);
   const step = trace[Math.min(pb.index, trace.length - 1)];
@@ -56,7 +66,15 @@ export function VizPlayer<S>({ title, trace, traceKey, render, code, legend, inp
 
   function onKeyDown(e: KeyboardEvent) {
     const tag = (e.target as HTMLElement).tagName;
-    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (
+      tag === "INPUT" ||
+      tag === "TEXTAREA" ||
+      tag === "SELECT" ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.altKey
+    )
+      return;
     const map: Record<string, () => void> = {
       ArrowRight: pb.next,
       ArrowLeft: pb.prev,
@@ -84,44 +102,72 @@ export function VizPlayer<S>({ title, trace, traceKey, render, code, legend, inp
       aria-label={`Οπτικοποίηση: ${title}`}
       data-testid="viz-player"
       className={cn(
-        "not-prose my-8 flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] outline-none sm:p-5",
+        "not-prose border-border bg-surface my-8 flex flex-col gap-4 rounded-2xl border p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)] outline-none sm:p-5",
         fullscreen && "overflow-auto rounded-none p-6",
       )}
     >
       <figcaption className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
-          <div className="text-[11px] font-semibold tracking-wide text-accent-text uppercase">Οπτικοποίηση</div>
-          <div className="font-sans text-[15px] font-semibold text-text">{title}</div>
+          <div className="text-accent-text text-[11px] font-semibold tracking-wide uppercase">
+            Οπτικοποίηση
+          </div>
+          <div className="text-text font-sans text-[15px] font-semibold">{title}</div>
         </div>
-        <Button size="icon-sm" variant="ghost" onClick={toggleFullscreen} aria-label={fullscreen ? "Έξοδος από πλήρη οθόνη" : "Πλήρης οθόνη"} title="Πλήρης οθόνη (F)">
+        <Button
+          size="icon-sm"
+          variant="ghost"
+          onClick={toggleFullscreen}
+          aria-label={fullscreen ? "Έξοδος από πλήρη οθόνη" : "Πλήρης οθόνη"}
+          title="Πλήρης οθόνη (F)"
+        >
           {fullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
         </Button>
       </figcaption>
 
-      {inputs && <div className="rounded-xl border border-border bg-surface-2/60 p-3">{inputs}</div>}
+      {inputs && (
+        <div className="border-border bg-surface-2/60 rounded-xl border p-3">{inputs}</div>
+      )}
 
-      <div className="relative min-h-[120px] overflow-x-auto rounded-xl border border-border bg-bg/60 p-3" data-testid="viz-stage">
+      <div
+        className="border-border bg-bg/60 relative min-h-[120px] overflow-x-auto rounded-xl border p-3"
+        data-testid="viz-stage"
+      >
         {render(step, pb.index)}
       </div>
 
       {legend && <Legend items={legend} />}
 
-      <div className="rounded-xl border border-border bg-accent-soft/50 px-4 py-3 text-[14.5px] leading-relaxed text-text-2" aria-live="polite" data-testid="step-message">
+      <div
+        className="border-border bg-accent-soft/50 text-text-2 rounded-xl border px-4 py-3 text-[14.5px] leading-relaxed"
+        aria-live="polite"
+        data-testid="step-message"
+      >
         <RichText text={step.message} />
         {step.why && (
-          <p className="mt-1.5 text-[13.5px] text-muted">
-            <span className="font-semibold text-text-2">Γιατί; </span>
+          <p className="text-muted mt-1.5 text-[13.5px]">
+            <span className="text-text-2 font-semibold">Γιατί; </span>
             <RichText text={step.why} />
           </p>
         )}
       </div>
 
-      <PlaybackControls pb={pb} speed={prefs.speed} onSpeed={(speed) => actions.setPrefs({ speed })} onReset={onReset} />
+      <PlaybackControls
+        pb={pb}
+        speed={prefs.speed}
+        onSpeed={(speed) => actions.setPrefs({ speed })}
+        onReset={onReset}
+      />
 
       {(code || step.vars || step.counters) && (
         <div className={cn("grid gap-4", code && "lg:grid-cols-[minmax(0,1fr)_240px]")}>
-          {code && <CodeView sample={code} activeLabel={step.line} maxHeight={fullscreen ? "60vh" : "340px"} />}
-          <div className="rounded-xl border border-border bg-surface-2/50 p-3">
+          {code && (
+            <CodeView
+              sample={code}
+              activeLabel={step.line}
+              maxHeight={fullscreen ? "60vh" : "340px"}
+            />
+          )}
+          <div className="border-border bg-surface-2/50 rounded-xl border p-3">
             <VarsPanel vars={step.vars} counters={step.counters} />
           </div>
         </div>

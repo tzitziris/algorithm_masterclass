@@ -15,7 +15,11 @@ function heading(Tag: "h2" | "h3") {
     return (
       <Tag id={id} className="group scroll-mt-20">
         {children}
-        <a href={`#${id}`} className="ml-2 opacity-0 transition-opacity group-hover:opacity-50 hover:!opacity-100" aria-label="Σύνδεσμος σε αυτή την ενότητα">
+        <a
+          href={`#${id}`}
+          className="ml-2 opacity-0 transition-opacity group-hover:opacity-50 hover:!opacity-100"
+          aria-label="Σύνδεσμος σε αυτή την ενότητα"
+        >
           #
         </a>
       </Tag>

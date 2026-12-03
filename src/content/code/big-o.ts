@@ -216,3 +216,143 @@ function HAS-DUPLICATE(A)
         add x to seen
     return false`,
 };
+
+/**
+ * The four functions side by side, for the visual workspace's code panel.
+ * Labels are prefixed per function (first-, bin-, sum-, pair-) so trace
+ * lines map unambiguously; `*-begin` / `*-end` delimit each function so the
+ * panel can spotlight the one being discussed.
+ */
+export const overviewCode: CodeSample = {
+  java: `
+// O(1): μία ανάγνωση, όσο μεγάλο κι αν είναι το n
+static Integer first(int[] a) { //@first-begin,first-start
+    if (a.length == 0) return null; //@first-empty
+    return a[0]; //@first-read,first-end
+}
+
+// O(log n): κάθε σύγκριση κρατά το μισό εύρος
+static int binarySearch(int[] a, int x) { //@bin-begin
+    int lo = 0, hi = a.length - 1; //@bin-init
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] == x) return mid; //@bin-found
+        if (a[mid] < x) lo = mid + 1; //@bin-right
+        else hi = mid - 1; //@bin-left
+    }
+    return -1; //@bin-missing,bin-end
+}
+
+// O(n): κάθε στοιχείο μία φορά
+static long sum(int[] a) { //@sum-begin
+    long total = 0; //@sum-init
+    for (int v : a) total += v; //@sum-add
+    return total; //@sum-return,sum-end
+}
+
+// O(n²): κάθε ζεύγος (i, j) με i < j
+static boolean hasDuplicatePair(int[] a) { //@pair-begin,pair-start
+    for (int i = 0; i < a.length; i++)
+        for (int j = i + 1; j < a.length; j++)
+            if (a[i] == a[j]) //@pair-compare
+                return true; //@pair-found
+    return false; //@pair-none,pair-end
+}`,
+  python: `
+# O(1): μία ανάγνωση, όσο μεγάλο κι αν είναι το n
+def first(a):  #@first-begin,first-start
+    if not a:  #@first-empty
+        return None
+    return a[0]  #@first-read,first-end
+
+# O(log n): κάθε σύγκριση κρατά το μισό εύρος
+def binary_search(a, x):  #@bin-begin
+    lo, hi = 0, len(a) - 1  #@bin-init
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        if a[mid] == x:  #@bin-found
+            return mid
+        if a[mid] < x:  #@bin-right
+            lo = mid + 1
+        else:  #@bin-left
+            hi = mid - 1
+    return -1  #@bin-missing,bin-end
+
+# O(n): κάθε στοιχείο μία φορά
+def total(a):  #@sum-begin
+    result = 0  #@sum-init
+    for v in a:
+        result += v  #@sum-add
+    return result  #@sum-return,sum-end
+
+# O(n²): κάθε ζεύγος (i, j) με i < j
+def has_duplicate_pair(a):  #@pair-begin,pair-start
+    for i in range(len(a)):
+        for j in range(i + 1, len(a)):
+            if a[i] == a[j]:  #@pair-compare
+                return True  #@pair-found
+    return False  #@pair-none,pair-end`,
+  typescript: `
+// O(1): μία ανάγνωση, όσο μεγάλο κι αν είναι το n
+function first(a: number[]): number | null { //@first-begin,first-start
+  if (a.length === 0) return null; //@first-empty
+  return a[0]; //@first-read,first-end
+}
+
+// O(log n): κάθε σύγκριση κρατά το μισό εύρος
+function binarySearch(a: number[], x: number): number { //@bin-begin
+  let lo = 0, hi = a.length - 1; //@bin-init
+  while (lo <= hi) {
+    const mid = lo + Math.floor((hi - lo) / 2);
+    if (a[mid] === x) return mid; //@bin-found
+    if (a[mid] < x) lo = mid + 1; //@bin-right
+    else hi = mid - 1; //@bin-left
+  }
+  return -1; //@bin-missing,bin-end
+}
+
+// O(n): κάθε στοιχείο μία φορά
+function sum(a: number[]): number { //@sum-begin
+  let total = 0; //@sum-init
+  for (const v of a) total += v; //@sum-add
+  return total; //@sum-return,sum-end
+}
+
+// O(n²): κάθε ζεύγος (i, j) με i < j
+function hasDuplicatePair(a: number[]): boolean { //@pair-begin,pair-start
+  for (let i = 0; i < a.length; i++)
+    for (let j = i + 1; j < a.length; j++)
+      if (a[i] === a[j]) //@pair-compare
+        return true; //@pair-found
+  return false; //@pair-none,pair-end
+}`,
+  pseudocode: `
+// O(1)
+function FIRST(A) //@first-begin,first-start
+    if A is empty then return null //@first-empty
+    return A[0] //@first-read,first-end
+
+// O(log n)
+function BINARY-SEARCH(A, x) //@bin-begin
+    lo ← 0; hi ← length(A) − 1 //@bin-init
+    while lo ≤ hi do
+        mid ← ⌊(lo + hi) / 2⌋
+        if A[mid] = x then return mid //@bin-found
+        if A[mid] < x then lo ← mid + 1 //@bin-right
+        else hi ← mid − 1 //@bin-left
+    return −1 //@bin-missing,bin-end
+
+// O(n)
+function SUM(A) //@sum-begin
+    total ← 0 //@sum-init
+    for each v in A do total ← total + v //@sum-add
+    return total //@sum-return,sum-end
+
+// O(n²)
+function HAS-DUPLICATE-PAIR(A) //@pair-begin,pair-start
+    for i ← 0 to n − 1 do
+        for j ← i + 1 to n − 1 do
+            if A[i] = A[j] then //@pair-compare
+                return true //@pair-found
+    return false //@pair-none,pair-end`,
+};

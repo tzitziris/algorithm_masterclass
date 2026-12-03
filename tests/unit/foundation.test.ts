@@ -1,7 +1,15 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { beforeEach, describe, expect, it } from "vitest";
-import { getNeighbors, LESSONS, READY_LESSONS, SECTIONS } from "@/curriculum/curriculum";
+import {
+  CONTENT_TABS,
+  getNeighbors,
+  LESSONS,
+  lessonHref,
+  READY_LESSONS,
+  SECTIONS,
+} from "@/curriculum/curriculum";
+import { VISUAL_SEARCH } from "@/content/visual/search";
 import { parseMarkers } from "@/lib/code/markers";
 import { extractToc, mdxToText, splitSections } from "@/lib/search/mdx-text";
 import { prepare, search } from "@/lib/search/query";
@@ -17,12 +25,33 @@ describe("curriculum", () => {
     expect(LESSONS).toHaveLength(86);
     expect(SECTIONS).toHaveLength(14);
   });
-  it("every ready lesson has an MDX file (no placeholder routes)", () => {
+  it("every ready lesson has a visual workspace and all study tabs (no placeholder routes)", () => {
+    const registry = readFileSync(
+      path.join(process.cwd(), "src/content/visual/registry.tsx"),
+      "utf8",
+    );
     for (const l of READY_LESSONS) {
-      const file = path.join(process.cwd(), "src/content/lessons", `${l.id}.mdx`);
-      expect(existsSync(file), `${l.id}.mdx missing`).toBe(true);
-      expect(readFileSync(file, "utf8").length).toBeGreaterThan(2000);
+      expect(registry, `${l.id} has no visual workspace`).toContain(`"${l.id}":`);
+      expect(VISUAL_SEARCH[l.id], `${l.id} visual steps are not searchable`).toBeTypeOf("function");
+      for (const tab of CONTENT_TABS) {
+        const file = path.join(process.cwd(), "src/content/lessons", l.id, `${tab}.mdx`);
+        expect(existsSync(file), `${l.id}/${tab}.mdx missing`).toBe(true);
+      }
+      expect(
+        readFileSync(path.join(process.cwd(), "src/content/lessons", l.id, "theory.mdx"), "utf8")
+          .length,
+      ).toBeGreaterThan(2000);
     }
+  });
+  it("lessonHref maps anchors to the right study tab", () => {
+    expect(lessonHref("big-o")).toBe("/learn/big-o/");
+    expect(lessonHref("big-o", "step-3")).toBe("/learn/big-o/#step-3");
+    expect(lessonHref("big-o", "notes")).toBe("/learn/big-o/notes/");
+    expect(lessonHref("big-o", "practice")).toBe("/learn/big-o/practice/");
+    expect(lessonHref("big-o", "theory/space-complexity")).toBe(
+      "/learn/big-o/theory/#space-complexity",
+    );
+    expect(lessonHref("big-o", "space-complexity")).toBe("/learn/big-o/theory/#space-complexity");
   });
   it("neighbors skip planned lessons", () => {
     const first = READY_LESSONS[0];
@@ -51,7 +80,9 @@ describe("playback reducer", () => {
     let s = initPlayback(3);
     s = playbackReducer(s, { type: "prev" });
     expect(s.index).toBe(0);
-    s = playbackReducer(playbackReducer(playbackReducer(s, { type: "next" }), { type: "next" }), { type: "next" });
+    s = playbackReducer(playbackReducer(playbackReducer(s, { type: "next" }), { type: "next" }), {
+      type: "next",
+    });
     expect(s.index).toBe(2);
   });
   it("auto-play stops at the end and play at end restarts", () => {
@@ -67,7 +98,11 @@ describe("playback reducer", () => {
     s = playbackReducer(s, { type: "next" });
     expect(s.playing).toBe(false);
     expect(playbackReducer(s, { type: "seek", index: 99 }).index).toBe(4);
-    expect(playbackReducer(s, { type: "load", length: 2 })).toEqual({ index: 0, length: 2, playing: false });
+    expect(playbackReducer(s, { type: "load", length: 2 })).toEqual({
+      index: 0,
+      length: 2,
+      playing: false,
+    });
     expect(playbackReducer(initPlayback(1), { type: "play" }).playing).toBe(false);
   });
   it("speed maps to delay", () => {
@@ -80,20 +115,32 @@ describe("playback reducer", () => {
 describe("storage schema", () => {
   it("sanitizes garbage into defaults", () => {
     expect(sanitize(null)).toEqual(defaultState());
-    expect(sanitize({ completed: { a: "x", b: 5 }, prefs: { theme: "neon", speed: 99, codeLang: "cobol" } })).toMatchObject({
+    expect(
+      sanitize({
+        completed: { a: "x", b: 5 },
+        prefs: { theme: "neon", speed: 99, codeLang: "cobol" },
+      }),
+    ).toMatchObject({
       completed: { b: 5 },
       prefs: { theme: "system", speed: 4, codeLang: "java" },
     });
   });
   it("round-trips export/import", () => {
-    const s = { ...defaultState(), completed: { "big-o": 1 }, notes: { "big-o": "σημείωση" }, favorites: ["big-o"] };
+    const s = {
+      ...defaultState(),
+      completed: { "big-o": 1 },
+      notes: { "big-o": "σημείωση" },
+      favorites: ["big-o"],
+    };
     const r = parseImport(JSON.stringify(toExport(s)));
     expect(r.ok && r.state).toEqual(s);
   });
   it("rejects invalid imports with a Greek message", () => {
     expect(parseImport("{nope")).toMatchObject({ ok: false });
     expect(parseImport(JSON.stringify({ app: "other", state: {} }))).toMatchObject({ ok: false });
-    expect(parseImport(JSON.stringify({ app: "algorithm-masterclass", state: { version: 999 } }))).toMatchObject({ ok: false });
+    expect(
+      parseImport(JSON.stringify({ app: "algorithm-masterclass", state: { version: 999 } })),
+    ).toMatchObject({ ok: false });
   });
   it("computes progress over given ids only", () => {
     const s = { ...defaultState(), completed: { a: 1, z: 2 } };
@@ -134,9 +181,36 @@ describe("store (localStorage)", () => {
 
 describe("search", () => {
   const docs: SearchDoc[] = [
-    { id: "big-o", lessonId: "big-o", lessonTitle: "Big-O Notation", sectionTitle: "Foundations", heading: "", anchor: "", text: "Πώς μετράμε πολυπλοκότητα", keywords: ["πολυπλοκότητα", "complexity"] },
-    { id: "big-o#x", lessonId: "big-o", lessonTitle: "Big-O Notation", sectionTitle: "Foundations", heading: "Χωρική πολυπλοκότητα", anchor: "x", text: "Space complexity και μνήμη", keywords: [] },
-    { id: "sort", lessonId: "merge-sort", lessonTitle: "Merge Sort", sectionTitle: "Sorting", heading: "", anchor: "", text: "Ταξινόμηση", keywords: ["ταξινόμηση"] },
+    {
+      id: "big-o",
+      lessonId: "big-o",
+      lessonTitle: "Big-O Notation",
+      sectionTitle: "Foundations",
+      heading: "",
+      anchor: "",
+      text: "Πώς μετράμε πολυπλοκότητα",
+      keywords: ["πολυπλοκότητα", "complexity"],
+    },
+    {
+      id: "big-o#x",
+      lessonId: "big-o",
+      lessonTitle: "Big-O Notation",
+      sectionTitle: "Foundations",
+      heading: "Χωρική πολυπλοκότητα",
+      anchor: "x",
+      text: "Space complexity και μνήμη",
+      keywords: [],
+    },
+    {
+      id: "sort",
+      lessonId: "merge-sort",
+      lessonTitle: "Merge Sort",
+      sectionTitle: "Sorting",
+      heading: "",
+      anchor: "",
+      text: "Ταξινόμηση",
+      keywords: ["ταξινόμηση"],
+    },
   ];
   const p = prepare(docs);
   it("is accent- and case-insensitive for Greek", () => {
@@ -162,7 +236,7 @@ describe("mdx text extraction", () => {
     ]);
   });
   it("produces plain text", () => {
-    expect(mdxToText("Hello **world** <Foo title=\"Τίτλος\" />")).toBe("Hello world Τίτλος");
+    expect(mdxToText('Hello **world** <Foo title="Τίτλος" />')).toBe("Hello world Τίτλος");
     expect(splitSections(src).map((s) => s.heading)).toEqual(["", "Πρώτη ενότητα", "Υπο-ενότητα"]);
   });
   it("slugify transliterates Greek", () => {

@@ -21,7 +21,10 @@ const MARKER = /\s*(?:\/\/|#)@([\w-]+(?:,[\w-]+)*)\s*$/;
 
 export function parseMarkers(source: string): MarkedCode {
   const labels: Record<string, number> = {};
-  const lines = source.replace(/\r\n/g, "\n").replace(/^\n+|\s+$/g, "").split("\n");
+  const lines = source
+    .replace(/\r\n/g, "\n")
+    .replace(/^\n+|\s+$/g, "")
+    .split("\n");
   const out = lines.map((line, i) => {
     const m = line.match(MARKER);
     if (!m) return line.replace(/\s+$/, "");

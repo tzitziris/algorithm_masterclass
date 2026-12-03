@@ -7,9 +7,19 @@ import { GROWTH, type GrowthId } from "./growth";
  */
 export const STEP_COUNTERS = [
   { key: "first", label: "first(a)", cls: "O(1)", steps: () => 1 },
-  { key: "binary", label: "binarySearch(a, x)", cls: "O(log n)", steps: (n: number) => binarySearchWorstSteps(n) },
+  {
+    key: "binary",
+    label: "binarySearch(a, x)",
+    cls: "O(log n)",
+    steps: (n: number) => binarySearchWorstSteps(n),
+  },
   { key: "sum", label: "sum(a)", cls: "O(n)", steps: (n: number) => n },
-  { key: "pairs", label: "hasDuplicatePair(a)", cls: "O(n²)", steps: (n: number) => pairComparisonsWorst(n) },
+  {
+    key: "pairs",
+    label: "hasDuplicatePair(a)",
+    cls: "O(n²)",
+    steps: (n: number) => pairComparisonsWorst(n),
+  },
 ] as const;
 
 /**
@@ -18,7 +28,12 @@ export const STEP_COUNTERS = [
  * Checking a finite range cannot *prove* an asymptotic bound; the lesson
  * pairs it with the algebraic argument.
  */
-export function findN0(f: (n: number) => number, g: (n: number) => number, c: number, maxN: number): number | null {
+export function findN0(
+  f: (n: number) => number,
+  g: (n: number) => number,
+  c: number,
+  maxN: number,
+): number | null {
   let n0: number | null = null;
   for (let n = maxN; n >= 1; n--) {
     if (f(n) <= c * g(n) + 1e-9) n0 = n;

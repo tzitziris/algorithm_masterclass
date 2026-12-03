@@ -11,14 +11,20 @@ import {
   traceHasDuplicatePair,
   traceSum,
 } from "@/lib/algorithms/big-o/counting";
-import { factorial, formatCount, formatDuration, GROWTH, log10Factorial } from "@/lib/algorithms/big-o/growth";
+import {
+  factorial,
+  formatCount,
+  formatDuration,
+  GROWTH,
+  log10Factorial,
+} from "@/lib/algorithms/big-o/growth";
 
-const last = <T,>(xs: T[]) => xs[xs.length - 1];
+const last = <T>(xs: T[]) => xs[xs.length - 1];
 
 /** Simple seeded PRNG so randomized tests are reproducible. */
 function rng(seed: number) {
   let s = seed >>> 0;
-  return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32);
+  return () => (s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32;
 }
 
 describe("first — O(1)", () => {
@@ -61,7 +67,9 @@ describe("binarySearch — O(log n)", () => {
       // The trace reaches the same conclusion and never exceeds the worst-case bound.
       const t = traceBinarySearch(a, target);
       expect(last(t).counters!.comparisons).toBeLessThanOrEqual(binarySearchWorstSteps(n));
-      expect(last(t).state.result).toBe(idx === -1 ? "δεν βρέθηκε (-1)" : `βρέθηκε στη θέση ${idx}`);
+      expect(last(t).state.result).toBe(
+        idx === -1 ? "δεν βρέθηκε (-1)" : `βρέθηκε στη θέση ${idx}`,
+      );
     }
   });
   it("worst case is ⌊log₂ n⌋ + 1 iterations (and is reached)", () => {
@@ -72,7 +80,9 @@ describe("binarySearch — O(log n)", () => {
     for (const n of [1, 2, 7, 8, 16, 100]) {
       const a = Array.from({ length: n }, (_, i) => i * 2);
       // Searching for a value larger than everything forces the longest path.
-      expect(last(traceBinarySearch(a, 10_000)).counters!.comparisons).toBe(binarySearchWorstSteps(n));
+      expect(last(traceBinarySearch(a, 10_000)).counters!.comparisons).toBe(
+        binarySearchWorstSteps(n),
+      );
     }
   });
 });

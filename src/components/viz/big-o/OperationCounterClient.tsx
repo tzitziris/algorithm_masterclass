@@ -74,9 +74,7 @@ const ALGOS: Record<AlgoKey, AlgoDef> = {
 };
 
 const LEGEND = {
-  first: [
-    { role: "active" as const, label: "Ανάγνωση" },
-  ],
+  first: [{ role: "active" as const, label: "Ανάγνωση" }],
   binary: [
     { role: "compare" as const, label: "Σύγκριση με mid" },
     { role: "done" as const, label: "Βρέθηκε" },
@@ -93,7 +91,15 @@ const LEGEND = {
   ],
 };
 
-export function OperationCounterClient({ code, initial = "sum", only }: { code: Record<AlgoKey, HighlightedSample>; initial?: AlgoKey; only?: AlgoKey[] }) {
+export function OperationCounterClient({
+  code,
+  initial = "sum",
+  only,
+}: {
+  code: Record<AlgoKey, HighlightedSample>;
+  initial?: AlgoKey;
+  only?: AlgoKey[];
+}) {
   const keys = only ?? (Object.keys(ALGOS) as AlgoKey[]);
   const [algo, setAlgo] = useState<AlgoKey>(initial);
   const [texts, setTexts] = useState<Record<AlgoKey, string>>(() => ({
@@ -125,7 +131,11 @@ export function OperationCounterClient({ code, initial = "sum", only }: { code: 
   const parse = (t: string): ParseResult<number[]> => {
     const r = parseNumberList(t, { max: 16, min: algo === "binary" ? 1 : 0 });
     if (r.ok && algo === "binary" && !isSortedAsc(r.value))
-      return { ok: false, error: "Η δυαδική αναζήτηση απαιτεί ταξινομημένο πίνακα (αύξουσα σειρά). Ταξινόμησέ τον πρώτα." };
+      return {
+        ok: false,
+        error:
+          "Η δυαδική αναζήτηση απαιτεί ταξινομημένο πίνακα (αύξουσα σειρά). Ταξινόμησέ τον πρώτα.",
+      };
     return r;
   };
 
@@ -161,11 +171,15 @@ export function OperationCounterClient({ code, initial = "sum", only }: { code: 
                   onClick={() => setAlgo(k)}
                   className={cn(
                     "flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-[13px] transition-colors",
-                    k === algo ? "border-accent bg-accent-soft text-accent-text" : "border-border bg-surface text-text-2 hover:border-border-strong",
+                    k === algo
+                      ? "border-accent bg-accent-soft text-accent-text"
+                      : "border-border bg-surface text-text-2 hover:border-border-strong",
                   )}
                 >
                   <span className="font-mono">{ALGOS[k].label}</span>
-                  <span className="rounded bg-surface-2 px-1.5 font-mono text-[11.5px] text-muted">{ALGOS[k].cls}</span>
+                  <span className="bg-surface-2 text-muted rounded px-1.5 font-mono text-[11.5px]">
+                    {ALGOS[k].cls}
+                  </span>
                 </button>
               ))}
             </div>
@@ -180,7 +194,7 @@ export function OperationCounterClient({ code, initial = "sum", only }: { code: 
             hint={def.hint}
           />
           {algo === "binary" && (
-            <label className="flex items-center gap-2 text-[13px] text-muted">
+            <label className="text-muted flex items-center gap-2 text-[13px]">
               Στόχος x =
               <input
                 type="number"
@@ -189,7 +203,7 @@ export function OperationCounterClient({ code, initial = "sum", only }: { code: 
                   const v = Number(e.target.value);
                   if (Number.isInteger(v)) setTarget(v);
                 }}
-                className="h-8 w-24 rounded-md border border-border bg-surface px-2 font-mono text-[13px] text-text"
+                className="border-border bg-surface text-text h-8 w-24 rounded-md border px-2 font-mono text-[13px]"
                 aria-label="Στόχος αναζήτησης"
               />
             </label>

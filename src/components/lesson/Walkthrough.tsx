@@ -1,7 +1,14 @@
 "use client";
 
 import { ChevronLeft, ChevronRight, ListOrdered, Rows3 } from "lucide-react";
-import { Children, isValidElement, useEffect, useState, type ReactElement, type ReactNode } from "react";
+import {
+  Children,
+  isValidElement,
+  useEffect,
+  useState,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 import { Button } from "@/components/ui/Button";
 import { useStudyState } from "@/hooks/useStudyState";
 import { actions } from "@/lib/storage/store";
@@ -57,12 +64,23 @@ export function Walkthrough({ children }: { children: ReactNode }) {
   }
 
   return (
-    <section id="walkthrough" className="not-prose my-8 scroll-mt-20" aria-label="Οδηγός βημάτων" data-testid="walkthrough">
+    <section
+      id="walkthrough"
+      className="not-prose my-8 scroll-mt-20"
+      aria-label="Οδηγός βημάτων"
+      data-testid="walkthrough"
+    >
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <div className="flex items-center gap-1.5 text-[12px] font-semibold tracking-wide text-accent-text uppercase">
+        <div className="text-accent-text flex items-center gap-1.5 text-[12px] font-semibold tracking-wide uppercase">
           <ListOrdered size={15} aria-hidden /> Οδηγός βημάτων
         </div>
-        <Button size="sm" variant="ghost" className="ml-auto" onClick={() => setShowAll((v) => !v)} aria-pressed={showAll}>
+        <Button
+          size="sm"
+          variant="ghost"
+          className="ml-auto"
+          onClick={() => setShowAll((v) => !v)}
+          aria-pressed={showAll}
+        >
           <Rows3 size={14} /> {showAll ? "Ένα βήμα τη φορά" : "Όλα τα βήματα"}
         </Button>
       </div>
@@ -94,14 +112,17 @@ export function Walkthrough({ children }: { children: ReactNode }) {
         <article
           key={i}
           hidden={!showAll && i !== current}
-          className={cn("rounded-2xl border border-border bg-surface px-5 pt-4 pb-5 sm:px-6", showAll && "mb-4")}
+          className={cn(
+            "border-border bg-surface rounded-2xl border px-5 pt-4 pb-5 sm:px-6",
+            showAll && "mb-4",
+          )}
           data-step={i + 1}
         >
           <header className="mb-1 flex items-baseline gap-2 font-sans">
-            <span className="tabular text-[13px] font-semibold text-muted">
+            <span className="tabular text-muted text-[13px] font-semibold">
               {i + 1}/{total}
             </span>
-            <h3 className="!mt-0 text-[1.15rem] font-semibold text-text">{s.props.title}</h3>
+            <h3 className="text-text !mt-0 text-[1.15rem] font-semibold">{s.props.title}</h3>
           </header>
           <div className="prose max-w-none">{s.props.children}</div>
         </article>
@@ -112,8 +133,14 @@ export function Walkthrough({ children }: { children: ReactNode }) {
           <Button variant="secondary" onClick={() => go(current - 1)} disabled={current === 0}>
             <ChevronLeft size={16} /> Προηγούμενο
           </Button>
-          <div className="mx-auto h-1.5 w-full max-w-[220px] overflow-hidden rounded-full bg-surface-3" aria-hidden>
-            <div className="h-full rounded-full bg-accent transition-[width]" style={{ width: `${((current + 1) / total) * 100}%` }} />
+          <div
+            className="bg-surface-3 mx-auto h-1.5 w-full max-w-[220px] overflow-hidden rounded-full"
+            aria-hidden
+          >
+            <div
+              className="bg-accent h-full rounded-full transition-[width]"
+              style={{ width: `${((current + 1) / total) * 100}%` }}
+            />
           </div>
           {current < total - 1 ? (
             <Button variant="primary" onClick={() => go(current + 1)} data-testid="walk-next">
@@ -122,7 +149,11 @@ export function Walkthrough({ children }: { children: ReactNode }) {
           ) : (
             <Button
               variant="primary"
-              onClick={() => document.getElementById("walkthrough")?.nextElementSibling?.scrollIntoView({ behavior: "smooth", block: "start" })}
+              onClick={() =>
+                document
+                  .getElementById("walkthrough")
+                  ?.nextElementSibling?.scrollIntoView({ behavior: "smooth", block: "start" })
+              }
             >
               Συνέχεια στην εμβάθυνση <ChevronRight size={16} />
             </Button>

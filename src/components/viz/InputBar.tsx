@@ -42,7 +42,9 @@ export function InputBar<T>({ label, text, presets, parse, onApply, random, hint
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="mr-1 text-[12px] font-semibold tracking-wide text-muted uppercase">Είσοδος</span>
+        <span className="text-muted mr-1 text-[12px] font-semibold tracking-wide uppercase">
+          Είσοδος
+        </span>
         {presets.map((p) => (
           <button
             key={p.label}
@@ -70,13 +72,13 @@ export function InputBar<T>({ label, text, presets, parse, onApply, random, hint
           apply(draft);
         }}
       >
-        <label className="flex min-w-0 flex-1 items-center gap-2 text-[13px] text-muted">
+        <label className="text-muted flex min-w-0 flex-1 items-center gap-2 text-[13px]">
           <span className="shrink-0">{label}</span>
           <input
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             className={cn(
-              "h-8 min-w-0 flex-1 rounded-md border bg-surface px-2 font-mono text-[13px] text-text",
+              "bg-surface text-text h-8 min-w-0 flex-1 rounded-md border px-2 font-mono text-[13px]",
               error ? "border-[var(--c-mistake)]" : "border-border",
             )}
             aria-invalid={!!error}
@@ -93,7 +95,7 @@ export function InputBar<T>({ label, text, presets, parse, onApply, random, hint
           {error}
         </p>
       ) : (
-        hint && <p className="text-[12px] text-muted">{hint}</p>
+        hint && <p className="text-muted text-[12px]">{hint}</p>
       )}
     </div>
   );
@@ -102,18 +104,28 @@ export function InputBar<T>({ label, text, presets, parse, onApply, random, hint
 /** Parse "3, 1, 4" into numbers with validation. */
 export function parseNumberList(
   text: string,
-  { min = 0, max = 20, lo = -999, hi = 999 }: { min?: number; max?: number; lo?: number; hi?: number } = {},
+  {
+    min = 0,
+    max = 20,
+    lo = -999,
+    hi = 999,
+  }: { min?: number; max?: number; lo?: number; hi?: number } = {},
 ): ParseResult<number[]> {
   const t = text.trim();
-  if (t === "") return min === 0 ? { ok: true, value: [] } : { ok: false, error: `Δώσε τουλάχιστον ${min} αριθμούς.` };
+  if (t === "")
+    return min === 0
+      ? { ok: true, value: [] }
+      : { ok: false, error: `Δώσε τουλάχιστον ${min} αριθμούς.` };
   const parts = t.split(/[\s,;]+/).filter(Boolean);
   const nums = parts.map(Number);
   const bad = parts.find((p, i) => !Number.isInteger(nums[i]));
   if (bad !== undefined) return { ok: false, error: `Το «${bad}» δεν είναι ακέραιος αριθμός.` };
   if (nums.length < min) return { ok: false, error: `Δώσε τουλάχιστον ${min} αριθμούς.` };
-  if (nums.length > max) return { ok: false, error: `Έως ${max} αριθμοί για να χωρά η οπτικοποίηση.` };
+  if (nums.length > max)
+    return { ok: false, error: `Έως ${max} αριθμοί για να χωρά η οπτικοποίηση.` };
   const out = nums.find((n) => n < lo || n > hi);
-  if (out !== undefined) return { ok: false, error: `Οι τιμές πρέπει να είναι από ${lo} έως ${hi}.` };
+  if (out !== undefined)
+    return { ok: false, error: `Οι τιμές πρέπει να είναι από ${lo} έως ${hi}.` };
   return { ok: true, value: nums };
 }
 

@@ -25,13 +25,17 @@ export function Notes({ lessonId }: { lessonId: string }) {
   }
 
   return (
-    <section id="notes" className="not-prose mt-10 scroll-mt-20 rounded-2xl border border-border bg-surface p-4" aria-labelledby="notes-title">
+    <section
+      id="notes"
+      className="not-prose border-border bg-surface scroll-mt-20 rounded-2xl border p-4"
+      aria-labelledby="notes-title"
+    >
       <div className="mb-2 flex items-center gap-2">
         <NotebookPen size={16} className="text-accent" aria-hidden />
-        <h2 id="notes-title" className="text-[15px] font-semibold text-text">
+        <h2 id="notes-title" className="text-text text-[15px] font-semibold">
           Οι σημειώσεις μου
         </h2>
-        <span className="ml-auto text-[12px] text-muted" aria-live="polite">
+        <span className="text-muted ml-auto text-[12px]" aria-live="polite">
           {savedAt ? "Αποθηκεύτηκε τοπικά" : "Αποθηκεύονται μόνο σε αυτόν τον browser"}
         </span>
       </div>
@@ -43,7 +47,7 @@ export function Notes({ lessonId }: { lessonId: string }) {
         }}
         rows={5}
         placeholder="Γράψε ό,τι θέλεις να θυμάσαι: διαισθήσεις, απορίες, δικά σου παραδείγματα…"
-        className="w-full resize-y rounded-lg border border-border bg-bg/60 p-3 text-[14px] leading-relaxed text-text placeholder:text-muted"
+        className="border-border bg-bg/60 text-text placeholder:text-muted w-full resize-y rounded-lg border p-3 text-[14px] leading-relaxed"
         aria-label="Προσωπικές σημειώσεις για αυτό το μάθημα"
         data-testid="notes"
       />

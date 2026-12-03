@@ -53,10 +53,10 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose(): void
       ref={ref}
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="m-auto mt-[10vh] w-[min(640px,calc(100vw-24px))] rounded-2xl border border-border bg-surface p-0 text-text shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-[2px]"
+      className="border-border bg-surface text-text m-auto mt-[10vh] w-[min(640px,calc(100vw-24px))] rounded-2xl border p-0 shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-[2px]"
       aria-label="Αναζήτηση"
     >
-      <div className="flex items-center gap-2.5 border-b border-border px-4">
+      <div className="border-border flex items-center gap-2.5 border-b px-4">
         <Search size={18} className="text-muted" aria-hidden />
         <input
           ref={inputRef}
@@ -78,7 +78,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose(): void
             }
           }}
           placeholder="Αναζήτηση: αλγόριθμοι, έννοιες, δομές… (ελληνικά ή αγγλικά)"
-          className="h-13 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted"
+          className="placeholder:text-muted h-13 flex-1 bg-transparent text-[15px] outline-none"
           aria-label="Όρος αναζήτησης"
           aria-controls="search-results"
           aria-activedescendant={hits[sel] ? `sr-${sel}` : undefined}
@@ -88,10 +88,21 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose(): void
         />
         <Kbd>Esc</Kbd>
       </div>
-      <ul id="search-results" role="listbox" className="max-h-[56vh] overflow-y-auto p-2" data-testid="search-results">
-        {q.trim() === "" && <li className="px-3 py-6 text-center text-[13.5px] text-muted">Γράψε για να αναζητήσεις σε όλα τα διαθέσιμα μαθήματα.</li>}
+      <ul
+        id="search-results"
+        role="listbox"
+        className="max-h-[56vh] overflow-y-auto p-2"
+        data-testid="search-results"
+      >
+        {q.trim() === "" && (
+          <li className="text-muted px-3 py-6 text-center text-[13.5px]">
+            Γράψε για να αναζητήσεις σε όλα τα διαθέσιμα μαθήματα.
+          </li>
+        )}
         {q.trim() !== "" && hits.length === 0 && (
-          <li className="px-3 py-6 text-center text-[13.5px] text-muted">Δεν βρέθηκαν αποτελέσματα για «{q}».</li>
+          <li className="text-muted px-3 py-6 text-center text-[13.5px]">
+            Δεν βρέθηκαν αποτελέσματα για «{q}».
+          </li>
         )}
         {hits.map((h, i) => (
           <li
@@ -101,17 +112,26 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose(): void
             aria-selected={i === sel}
             onMouseEnter={() => setSel(i)}
             onClick={() => go(i)}
-            className={cn("flex cursor-pointer gap-3 rounded-lg px-3 py-2.5", i === sel && "bg-accent-soft")}
+            className={cn(
+              "flex cursor-pointer gap-3 rounded-lg px-3 py-2.5",
+              i === sel && "bg-accent-soft",
+            )}
           >
-            {h.doc.heading ? <Hash size={16} className="mt-0.5 shrink-0 text-muted" /> : <FileText size={16} className="mt-0.5 shrink-0 text-muted" />}
+            {h.doc.heading ? (
+              <Hash size={16} className="text-muted mt-0.5 shrink-0" />
+            ) : (
+              <FileText size={16} className="text-muted mt-0.5 shrink-0" />
+            )}
             <div className="min-w-0">
-              <div className="text-[14px] font-medium text-text">
+              <div className="text-text text-[14px] font-medium">
                 {h.doc.lessonTitle}
                 {h.doc.heading && <span className="text-muted"> › {h.doc.heading}</span>}
               </div>
-              <div className="line-clamp-2 text-[12.5px] text-muted">{h.snippet}</div>
+              <div className="text-muted line-clamp-2 text-[12.5px]">{h.snippet}</div>
             </div>
-            <span className="ml-auto shrink-0 self-start text-[11px] text-muted">{h.doc.sectionTitle}</span>
+            <span className="text-muted ml-auto shrink-0 self-start text-[11px]">
+              {h.doc.sectionTitle}
+            </span>
           </li>
         ))}
       </ul>

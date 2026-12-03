@@ -1,6 +1,14 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw, SkipBack, SkipForward } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Pause,
+  Play,
+  RotateCcw,
+  SkipBack,
+  SkipForward,
+} from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import type { Playback } from "@/hooks/usePlayback";
 
@@ -19,10 +27,24 @@ export function PlaybackControls({ pb, speed, onSpeed, onReset }: Props) {
   return (
     <div className="flex flex-col gap-2.5" role="group" aria-label="Έλεγχος εκτέλεσης">
       <div className="flex flex-wrap items-center gap-1.5">
-        <Button size="icon-sm" variant="ghost" onClick={() => pb.seek(0)} disabled={pb.index === 0} aria-label="Πρώτο βήμα" title="Πρώτο βήμα (Home)">
+        <Button
+          size="icon-sm"
+          variant="ghost"
+          onClick={() => pb.seek(0)}
+          disabled={pb.index === 0}
+          aria-label="Πρώτο βήμα"
+          title="Πρώτο βήμα (Home)"
+        >
           <SkipBack size={16} />
         </Button>
-        <Button size="icon-sm" variant="secondary" onClick={pb.prev} disabled={pb.index === 0} aria-label="Προηγούμενο βήμα" title="Προηγούμενο βήμα (←)">
+        <Button
+          size="icon-sm"
+          variant="secondary"
+          onClick={pb.prev}
+          disabled={pb.index === 0}
+          aria-label="Προηγούμενο βήμα"
+          title="Προηγούμενο βήμα (←)"
+        >
           <ChevronLeft size={17} />
         </Button>
         <Button
@@ -38,24 +60,49 @@ export function PlaybackControls({ pb, speed, onSpeed, onReset }: Props) {
           {pb.playing ? <Pause size={15} /> : <Play size={15} />}
           {pb.playing ? "Παύση" : pb.index >= last && pb.length > 1 ? "Ξανά" : "Play"}
         </Button>
-        <Button size="icon-sm" variant="secondary" onClick={pb.next} disabled={pb.index >= last} aria-label="Επόμενο βήμα" title="Επόμενο βήμα (→)">
+        <Button
+          size="icon-sm"
+          variant="secondary"
+          onClick={pb.next}
+          disabled={pb.index >= last}
+          aria-label="Επόμενο βήμα"
+          title="Επόμενο βήμα (→)"
+        >
           <ChevronRight size={17} />
         </Button>
-        <Button size="icon-sm" variant="ghost" onClick={() => pb.seek(last)} disabled={pb.index >= last} aria-label="Τελευταίο βήμα" title="Τελευταίο βήμα (End)">
+        <Button
+          size="icon-sm"
+          variant="ghost"
+          onClick={() => pb.seek(last)}
+          disabled={pb.index >= last}
+          aria-label="Τελευταίο βήμα"
+          title="Τελευταίο βήμα (End)"
+        >
           <SkipForward size={16} />
         </Button>
-        <Button size="sm" variant="ghost" onClick={pb.restart} disabled={pb.length <= 1} title="Restart: από την αρχή με αναπαραγωγή (R)">
+        <Button
+          size="sm"
+          variant="ghost"
+          onClick={pb.restart}
+          disabled={pb.length <= 1}
+          title="Restart: από την αρχή με αναπαραγωγή (R)"
+        >
           <RotateCcw size={14} /> Restart
         </Button>
         {onReset && (
-          <Button size="sm" variant="ghost" onClick={onReset} title="Reset: επαναφορά της προεπιλεγμένης εισόδου">
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={onReset}
+            title="Reset: επαναφορά της προεπιλεγμένης εισόδου"
+          >
             Reset
           </Button>
         )}
-        <label className="ml-auto flex items-center gap-1.5 text-[13px] text-muted">
+        <label className="text-muted ml-auto flex items-center gap-1.5 text-[13px]">
           Ταχύτητα
           <select
-            className="h-8 rounded-md border border-border bg-surface px-1.5 text-[13px] text-text"
+            className="border-border bg-surface text-text h-8 rounded-md border px-1.5 text-[13px]"
             value={speed}
             onChange={(e) => onSpeed(Number(e.target.value))}
             aria-label="Ταχύτητα εκτέλεσης"
@@ -69,8 +116,12 @@ export function PlaybackControls({ pb, speed, onSpeed, onReset }: Props) {
         </label>
       </div>
       <div className="flex items-center gap-3">
-        <span className="tabular shrink-0 text-[13px] text-muted" aria-live="polite" data-testid="step-counter">
-          Βήμα <span className="font-semibold text-text">{pb.index + 1}</span> / {pb.length}
+        <span
+          className="tabular text-muted shrink-0 text-[13px]"
+          aria-live="polite"
+          data-testid="step-counter"
+        >
+          Βήμα <span className="text-text font-semibold">{pb.index + 1}</span> / {pb.length}
         </span>
         <input
           type="range"
