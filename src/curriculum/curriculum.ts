@@ -55,11 +55,23 @@ export const SECTIONS: SectionMeta[] = [
         ],
         "ready",
       ),
-      L("recursion", "Recursion", "Συναρτήσεις που καλούν τον εαυτό τους και το call stack.", [
-        "αναδρομή",
-        "call stack",
-        "base case",
-      ]),
+      L(
+        "recursion",
+        "Recursion",
+        "Συναρτήσεις που καλούν τον εαυτό τους και το call stack.",
+        [
+          "αναδρομή",
+          "call stack",
+          "στοίβα κλήσεων",
+          "base case",
+          "βάση",
+          "frame",
+          "stack overflow",
+          "fibonacci",
+          "παραγοντικό",
+        ],
+        "ready",
+      ),
       L(
         "divide-and-conquer",
         "Divide & Conquer",

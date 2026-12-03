@@ -10,14 +10,14 @@
 3. ✅ Next.js foundation: static export, design system, shell (sidebar/topbar/TOC), αναζήτηση, πρόοδος,
    σημειώσεις, σελιδοδείκτες, export/import/reset, θέμα, συντομεύσεις, viz engine (trace + playback), tests.
 4. ✅ Visual-first ανασχεδιασμός (2026-12-03): Lesson Workspace, study-mode tabs, ισομετρικά primitives, Big-O. Εγκρίθηκε από τον χρήστη.
-5. 🔄 Κεφάλαια ένα-ένα με τον 12-βηματο κύκλο του CLAUDE.md (2/86).
+5. 🔄 Κεφάλαια ένα-ένα με τον 12-βηματο κύκλο του CLAUDE.md (3/86).
 6. ⏳ Τελικός έλεγχος ποιότητας: πλήρες validation, a11y, offline, οπτική επιθεώρηση.
 
 ## Επαναχρησιμοποιήσιμα components
-Υπάρχουν: `LessonWorkspace`, `RunControls`, `useMicroRun`, `CubeIcon`, `MemoryBoard` (κελιά μνήμης + βέλη δεικτών), `VisualizationStage`, `LessonTimeline`, `StepExplanationPanel`, `LiveStatePanel`,
+Υπάρχουν: `LessonWorkspace`, `RunControls`, `useMicroRun`, `CubeIcon`, `MemoryBoard` (κελιά μνήμης + βέλη δεικτών), `CallStackTower` (ισομετρική στοίβα frames), `CallTree` (δέντρο κλήσεων, επαναχρησιμοποιήσιμο για DP/backtracking), `VisualizationStage`, `LessonTimeline`, `StepExplanationPanel`, `LiveStatePanel`,
 `useLessonStep`, `CodeView` (focus range + active line), `IsoBlock`, `IsoSocket`, `IsoDefs`, `StageLabel`,
 `fitCamera`/`toScreen`, `ArrayView`, `VizPlayer` (Εργαστήριο), `InputBar`.
-Θα χρειαστούν (δημιουργούνται όταν τα ζητήσει ένα κεφάλαιο): `CallStackView` + `RecursionTree` (recursion), `AnimatedConnector`/βέλη δεικτών (linked lists), `BarsView` με swaps
+Θα χρειαστούν (δημιουργούνται όταν τα ζητήσει ένα κεφάλαιο): `AnimatedConnector`/βέλη δεικτών (linked lists), `BarsView` με swaps
 (sorting), `TreeView`, `GraphView`, `DPTable`, `HashTableView`, `GridView`.
 
 ## Checklist κεφαλαίων
@@ -26,7 +26,7 @@
 
 - [x] `big-o` — Big-O Notation — ✅ visual-first workspace (9 βήματα, ισομετρικά βάθρα, εκτέλεση traces) + θεωρία/εργαστήριο/εξάσκηση (2026-12-03) 
 - [x] `memory` — Memory & Pointers — ✅ μηχανή μνήμης (12 κελιά × 4 bytes), 9 βήματα, δείκτες/aliasing/null/a[i]/NPE, εργαστήριο δεικτών (2026-12-03)
-- [ ] `recursion` — Recursion
+- [x] `recursion` — Recursion — ✅ στοίβα κλήσεων (ισομετρικός πύργος frames), βάση, ξετύλιγμα, overflow, βρόχος, δέντρο κλήσεων fib + εργαστήριο memoization (2026-12-03)
 - [ ] `divide-and-conquer` — Divide & Conquer
 
 ### Arrays & Strings (`arrays-strings`)

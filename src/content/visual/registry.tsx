@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import { BigOVisual } from "./BigOVisual";
 import { MemoryVisual } from "./MemoryVisual";
+import { RecursionVisual } from "./RecursionVisual";
 
 /**
  * Visual workspace of each lesson (the default "Οπτική εκμάθηση" tab).
@@ -9,4 +10,5 @@ import { MemoryVisual } from "./MemoryVisual";
 export const VISUALS: Record<string, ComponentType> = {
   "big-o": BigOVisual,
   memory: MemoryVisual,
+  recursion: RecursionVisual,
 };

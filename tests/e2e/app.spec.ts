@@ -257,6 +257,42 @@ test("memory playground: pointer lab follows the same rules", async ({ page }) =
   expect(errors).toEqual([]);
 });
 
+test("recursion: frames pile up, base case, unwinding and overflow", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/recursion/#step-3");
+  await expect(page.getByTestId("call-stack")).toHaveAttribute("data-depth", "4");
+  await expect(page.getByTestId("running")).toHaveText("fact(1)");
+  await expect(page.getByTestId("waiting")).toContainText("fact(4)");
+  await page.getByTestId("n-inc").click();
+  await expect(page.getByTestId("call-stack")).toHaveAttribute("data-depth", "5");
+  await expect(page.getByTestId("step-panel")).toContainText("στα 5 frames");
+  // step 6: result
+  await page.getByTestId("timeline-node-6").click();
+  await expect(page.getByTestId("result-chip")).toContainText("fact(4) = 24");
+  // step 7: run until StackOverflowError
+  await page.keyboard.press("ArrowRight");
+  await page.getByLabel("Ταχύτητα εκτέλεσης").selectOption("4");
+  await page.getByTestId("run-toggle").click();
+  await expect(page.getByTestId("overflow-chip")).toBeAttached({ timeout: 6000 });
+  await expect(page.getByTestId("depth")).toContainText("7");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("factBroken(n - 1)");
+  expect(errors).toEqual([]);
+});
+
+test("recursion: fib call tree with run, and the memo lab", async ({ page }) => {
+  await page.goto("/learn/recursion/#step-9");
+  await expect(page.getByTestId("call-tree")).toBeVisible();
+  await expect(page.locator("[data-testid=call-tree] [data-node]")).toHaveCount(15);
+  await expect(page.getByTestId("counters")).toContainText("Κλήσεις: 15");
+  await page.goto("/learn/recursion/playground/");
+  const lab = page.getByTestId("fib-lab");
+  await expect(lab.getByTestId("fib-stats")).toContainText("Χωρίς memo: 25");
+  await expect(lab.locator("[data-node]")).toHaveCount(25);
+  await lab.getByTestId("fib-memo").check();
+  await expect(lab.locator("[data-node]")).toHaveCount(11);
+  await expect(lab.locator("[data-memo]")).toHaveCount(3);
+});
+
 test("theme toggle persists across reloads", async ({ page }) => {
   await page.goto("/");
   const toggle = page.getByTestId("theme-toggle");
@@ -273,7 +309,7 @@ test("progress, favorites, notes persist; export/import/reset", async ({ page })
   await page.getByTestId("fav-toggle").click();
   await page.getByTestId("notes").fill("Η δυαδική αναζήτηση θέλει ταξινόμηση.");
   await page.getByTestId("complete-toggle").click();
-  await expect(page.getByTestId("overall-progress")).toHaveText("1/2");
+  await expect(page.getByTestId("overall-progress")).toHaveText("1/3");
   await page.reload();
   await expect(page.getByTestId("notes")).toHaveValue("Η δυαδική αναζήτηση θέλει ταξινόμηση.");
   await expect(page.getByTestId("complete-toggle")).toHaveText(/Ολοκληρώθηκε/);
@@ -287,11 +323,11 @@ test("progress, favorites, notes persist; export/import/reset", async ({ page })
 
   await page.getByRole("button", { name: "Reset προόδου" }).click();
   await page.getByRole("button", { name: "Ναι, διαγραφή" }).click();
-  await expect(page.getByTestId("overall-progress")).toHaveText("0/2");
+  await expect(page.getByTestId("overall-progress")).toHaveText("0/3");
 
   await page.getByTestId("import-input").setInputFiles(path);
   await expect(page.getByRole("status")).toContainText("εισήχθη");
-  await expect(page.getByTestId("overall-progress")).toHaveText("1/2");
+  await expect(page.getByTestId("overall-progress")).toHaveText("1/3");
 });
 
 test("keyboard: skip link, shortcuts dialog, sidebar toggle", async ({ page }) => {

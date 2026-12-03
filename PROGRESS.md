@@ -1,18 +1,19 @@
 # PROGRESS.md — Πραγματική κατάσταση
 
-_Τελευταία ενημέρωση: 2026-12-03 — κεφάλαιο 2 (`memory`) ολοκληρώθηκε._
+_Τελευταία ενημέρωση: 2026-12-03 — κεφάλαιο 3 (`recursion`) ολοκληρώθηκε._
 
 ## Ολοκληρωμένα κεφάλαια (υλοποιημένα + ελεγμένα)
 | # | Lesson id | Τίτλος | Οπτική εκμάθηση | Άλλες καρτέλες |
 |---|---|---|---|---|
+| 3 | `recursion` | Recursion | 9 βήματα· ισομετρικός δίσκος CALL STACK με frames, στήλη χωρητικότητας, ποιος περιμένει ποιον, βάση, επιστροφές LIFO, StackOverflowError, βρόχος με 1 frame, δέντρο κλήσεων fib με «η διαδρομή = η στοίβα» και επαναϋπολογισμούς· ρύθμιση n | Θεωρία (συνταγή αναδρομής, frames, βάθος, ανάλυση χρόνου/χώρου, δέντρα κλήσεων, memoization, tail calls, Java/Spring/Jackson), Εργαστήριο (FibLab με/χωρίς memo), Εξάσκηση (7 quizzes, 3 ασκήσεις), Σημειώσεις |
 | 2 | `memory` | Memory & Pointers | 9 βήματα· ισομετρική μνήμη 12 κελιών × 4 bytes (διευθύνσεις 100–144), κύβοι τιμών/διευθύνσεων/null, βέλη δεικτών με «άλμα», υπολογισμός a[i], ArrayIndexOutOfBounds και NullPointerException από πραγματική εκτέλεση της μηχανής μνήμης, ρύθμιση i (0–4) | Θεωρία (μνήμη, δείκτες, aliasing, null, πίνακες/row-major, primitives vs αναφορές, stack/heap, pass-by-value, cache, Java/Spring), Εργαστήριο (PointerLab), Εξάσκηση (8 quizzes, 3 ασκήσεις), Σημειώσεις |
 | 1 | `big-o` | Big-O Notation | 9 βήματα· ισομετρικά βάθρα O(1)/O(log n)/O(n)/O(n²) με έναν κύβο ανά πραγματική πράξη, πίνακας εισόδου με δείκτες, εκτέλεση traces, αλλαγή n (1–32) | Θεωρία (όλο το προηγούμενο υλικό), Εργαστήριο (OperationCounter, DoublingLab, GrowthChart, BoundExplorer), Εξάσκηση (10 quizzes, 4 ασκήσεις), Σημειώσεις |
 
 ## Κεφάλαιο υπό υλοποίηση
-— Κανένα. Το επόμενο είναι `recursion`.
+— Κανένα. Το επόμενο είναι `divide-and-conquer`.
 
 ## Εκκρεμή κεφάλαια
-84 από 86 (βλ. PLAN.md).
+83 από 86 (βλ. PLAN.md).
 
 ## Visual-first workspace (νέο, 2026-12-03)
 - `/learn/<id>/` ανοίγει στην **Οπτική εκμάθηση**: μεγάλο stage με grid φόντο και fullscreen, δεξί panel (βήμα X/Y,
@@ -32,7 +33,14 @@ _Τελευταία ενημέρωση: 2026-12-03 — κεφάλαιο 2 (`memo
   απαντήσεις quiz, θέμα, γλώσσα κώδικα, ταχύτητα, κατάσταση sidebar. Export/Import JSON, Reset με επιβεβαίωση.
 - Θέμα light/dark/system χωρίς flash, reduced motion, skip link, συντομεύσεις (`?`).
 
-## Tests που εκτελέστηκαν (2026-12-03, μετά το κεφάλαιο 2)
+## Tests που εκτελέστηκαν (2026-12-03, μετά το κεφάλαιο 3)
+- typecheck ✅ · lint ✅ · build ✅ · Vitest **82/82** ✅ · Playwright **19/19** ✅
+- Νέα unit (recursion): fact (αποτέλεσμα, n κλήσεις, βάθος n, LIFO), milestones, overflow στο CAPACITY + 1, βρόχος με
+  1 frame, fib (τιμή, 2·fib(n+1) − 1 κλήσεις, βάθος n, επαναϋπολογισμοί), memo ≤ 2n − 1, μονοπάτι δέντρου = στοίβα,
+  layout δέντρου, κείμενα για κάθε n, τα fact βήματα είναι συνεχόμενα κομμάτια μίας εκτέλεσης, markers σε 4 γλώσσες.
+- Νέα e2e: στοίβα/βάση/αποτέλεσμα/overflow με αλλαγή n, δέντρο fib (15 κόμβοι) και FibLab (25 → 11 κλήσεις, 3 memo hits).
+
+## Tests (2026-12-03, μετά το κεφάλαιο 2)
 - typecheck ✅ · lint ✅ · build ✅ · Vitest **70/70** ✅ · Playwright **17/17** ✅
 - Νέα unit (memory): κελιά/διευθύνσεις, μεταβλητή/δείκτης/dereference/write-through, aliasing και null, a[i] = base + i·4 για
   κάθε έγκυρο i, out-of-bounds και NPE σταματούν το πρόγραμμα, aliasing μέσω b, ακριβείς μετρητές reads/writes/hops,

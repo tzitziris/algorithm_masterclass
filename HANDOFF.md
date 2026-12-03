@@ -6,9 +6,9 @@ _Checkpoint: 2026-12-03 · visual-first ανασχεδιασμός · branch `ma
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
 - Κεφάλαιο 1 (`big-o`) αναβαθμίστηκε πλήρως στο νέο πρότυπο.
 - Ο χρήστης **ενέκρινε** τη νέα εμπειρία (2026-12-03).
-- Κεφάλαιο 2 (`memory`) ολοκληρώθηκε και ελέγχθηκε (2026-12-03).
-- **Επόμενο: Κεφάλαιο 3 — `recursion` (Recursion)**, reference `#/recursion/1…N`. Θα χρειαστεί `CallStackView`
-  (frames ως ισομετρική στοίβα, ίδιο ύφος με `MemoryBoard`) και πιθανώς δέντρο κλήσεων.
+- Κεφάλαια 2 (`memory`) και 3 (`recursion`) ολοκληρώθηκαν και ελέγχθηκαν (2026-12-03).
+- **Επόμενο: Κεφάλαιο 4 — `divide-and-conquer` (Divide & Conquer)**, reference `#/divide-and-conquer/1…N`.
+  Πιθανή επαναχρησιμοποίηση: `CallTree` (δέντρο διάσπασης), `ArrayView`/κελιά μνήμης για τα υποπίνακες.
 - Για Codex: δες `CODEX.md` (έτοιμο prompt).
 
 ## Πώς ξεκινάς (νέο session, Claude Code ή Codex)
@@ -31,6 +31,12 @@ _Checkpoint: 2026-12-03 · visual-first ανασχεδιασμός · branch `ma
    - Tests: unit (διάγραμμα ↔ traces, markers σε όλες τις γλώσσες, κείμενα για κάθε input) + e2e.
 5. QA: `npm run validate`, `npm run e2e`, screenshots 1440×900 & mobile, light & dark, σύγκριση με reference.
 6. Checkpoint docs (PROGRESS, PLAN, HANDOFF, COVERAGE, QUALITY-AUDIT) → ενημέρωσε τον χρήστη για commit.
+
+## Gotchas
+- Μετά το `status: "ready"` σε νέο μάθημα, ο **dev server θέλει επανεκκίνηση**· αλλιώς οι καρτέλες
+  (`/learn/<id>/theory/` κ.λπ.) δίνουν 404 λόγω cache του `generateStaticParams` (στο build δεν υπάρχει πρόβλημα).
+- Το unit test του registry αναζητά `id:` ή `"id":` στο `registry.tsx` (το prettier αφαιρεί τα περιττά εισαγωγικά).
+- Σε MDX: string attributes με εισαγωγικά → `question={'…"…"…'}`.
 
 ## Σημαντικές τεχνικές αποφάσεις
 - **Static export** με ξεχωριστά routes ανά καρτέλα (`/learn/<id>/`, `/theory/`, `/playground/`, `/practice/`, `/notes/`).
