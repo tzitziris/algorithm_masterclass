@@ -29,6 +29,7 @@ export function mdxToText(src: string): string {
   });
   s = s.replace(/^\s*\|?[-: |]+\|?\s*$/gm, " "); // table separator rows
   s = s.replace(/[|#>]/g, " ");
+  s = s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
   s = s.replace(/\{[^{}]*\}/g, " ");
   return stripInline(s);
 }

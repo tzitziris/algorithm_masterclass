@@ -1,6 +1,7 @@
+import type { VizRole } from "@/lib/trace/roles";
 import { cn } from "@/lib/utils";
 
-export type VizRole = "default" | "active" | "compare" | "swap" | "done" | "visited" | "pointer" | "dim";
+export type { VizRole };
 
 /** Fill colour per role. Every role also has a distinct marker so colour is never the only cue. */
 export const ROLE_FILL: Record<VizRole, string> = {

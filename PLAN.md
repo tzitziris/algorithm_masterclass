@@ -1,0 +1,147 @@
+# PLAN.md — Συνολικό πλάνο υλοποίησης
+
+## Στόχος
+Αυτόνομη, offline, ελληνόφωνη Next.js εφαρμογή για Algorithms & Data Structures με πραγματικές
+προσομοιώσεις (execution traces), συγχρονισμό κώδικα, ασκήσεις και τοπική πρόοδο.
+
+## Φάσεις
+1. ✅ Επιθεώρηση του προηγούμενου project (System Design handbook) — read-only.
+2. ✅ Σύντομη καταγραφή του curriculum (14 ενότητες, 86 μαθήματα) — μόνο τίτλοι/σειρά.
+3. ✅ Next.js foundation: static export, design system, shell (sidebar/topbar/TOC), αναζήτηση, πρόοδος,
+   σημειώσεις, σελιδοδείκτες, export/import/reset, θέμα, συντομεύσεις, viz engine (trace + playback), tests.
+4. 🔄 Κεφάλαια ένα-ένα, με τον αυστηρό κύκλο: εξερεύνηση → ανάλυση → υλοποίηση → QA → checkpoint → commit.
+5. ⏳ Τελικός έλεγχος ποιότητας (ενότητα 15 των απαιτήσεων): πλήρες validation, a11y, offline, οπτική επιθεώρηση.
+
+## Επαναχρησιμοποιήσιμα components που θα χρειαστούν (δημιουργούνται όταν τα ζητήσει ένα κεφάλαιο)
+- `ArrayView` ✅ (Big-O) · `BarsView` (sorting) · `LinkedListView` · `StackView`/`QueueView` · `CallStackView` + `RecursionTree`
+- `TreeView` (δυναμικά nodes/edges) · `GraphView` (directed/undirected, weighted) · `DPTable` · `HashTableView` · `GridView`
+
+## Checklist κεφαλαίων
+
+### Foundations (`foundations`)
+
+- [x] `big-o` — Big-O Notation — ✅ υλοποιήθηκε & ελέγχθηκε (2026-12-03)
+- [ ] `memory` — Memory & Pointers
+- [ ] `recursion` — Recursion
+- [ ] `divide-and-conquer` — Divide & Conquer
+
+### Arrays & Strings (`arrays-strings`)
+
+- [ ] `arrays` — Arrays
+- [ ] `dynamic-arrays` — Dynamic Arrays
+- [ ] `two-pointers` — Two Pointers
+- [ ] `sliding-window` — Sliding Window
+- [ ] `prefix-sums` — Prefix Sums
+- [ ] `maximum-subarray` — Maximum Subarray
+- [ ] `merge-intervals` — Merge Intervals
+- [ ] `pattern-matching` — Pattern Matching
+- [ ] `kmp` — KMP Search
+- [ ] `matrices` — 2D Arrays
+
+### Linked Lists (`linked-lists`)
+
+- [ ] `linked-lists` — Singly Linked Lists
+- [ ] `doubly-linked-lists` — Doubly Linked Lists
+- [ ] `fast-slow` — Fast & Slow Pointers
+- [ ] `reversing-a-list` — Reversing a List
+- [ ] `merge-sorted-lists` — Merging Sorted Lists
+- [ ] `lru-cache` — LRU Cache
+
+### Stacks & Queues (`stacks-queues`)
+
+- [ ] `stacks` — Stacks
+- [ ] `balanced-brackets` — Balanced Brackets
+- [ ] `queues` — Queues
+- [ ] `circular-buffer` — Circular Buffer
+- [ ] `deques` — Deques
+- [ ] `monotonic-stack` — Monotonic Stack
+- [ ] `monotonic-queue` — Monotonic Queue
+
+### Hashing (`hashing`)
+
+- [ ] `hash-tables` — Hash Tables
+- [ ] `collision-handling` — Collision Handling
+- [ ] `resizing` — Resizing & Rehashing
+- [ ] `sets-and-maps` — Sets & Maps
+- [ ] `bloom-filters` — Bloom Filters
+
+### Trees (`trees`)
+
+- [ ] `binary-trees` — Binary Trees
+- [ ] `tree-traversals` — Tree Traversals
+- [ ] `lowest-common-ancestor` — Lowest Common Ancestor
+- [ ] `binary-search-trees` — Binary Search Trees
+- [ ] `bst-deletion` — BST Deletion
+- [ ] `balanced-trees` — Balanced Trees
+- [ ] `tries` — Tries
+- [ ] `segment-trees` — Segment Trees
+
+### Heaps (`heaps`)
+
+- [ ] `binary-heaps` — Binary Heaps
+- [ ] `building-a-heap` — Building a Heap
+- [ ] `priority-queues` — Priority Queues
+- [ ] `top-k` — Top-K Problems
+- [ ] `median-of-a-stream` — Median of a Stream
+- [ ] `heap-sort` — Heap Sort
+
+### Graphs (`graphs`)
+
+- [ ] `graph-representation` — Graph Representation
+- [ ] `breadth-first-search` — Breadth-First Search
+- [ ] `depth-first-search` — Depth-First Search
+- [ ] `connected-components` — Connected Components
+- [ ] `cycle-detection` — Cycle Detection
+- [ ] `topological-sort` — Topological Sort
+- [ ] `strongly-connected-components` — Strongly Connected Components
+- [ ] `shortest-paths` — Shortest Paths
+- [ ] `bellman-ford` — Bellman–Ford
+- [ ] `floyd-warshall` — Floyd–Warshall
+- [ ] `union-find` — Union-Find
+- [ ] `minimum-spanning-trees` — Minimum Spanning Trees
+- [ ] `prims-algorithm` — Prim’s Algorithm
+
+### Searching & Sorting (`searching-sorting`)
+
+- [ ] `binary-search` — Binary Search
+- [ ] `binary-search-on-answer` — Binary Search on the Answer
+- [ ] `simple-sorts` — Simple Sorts
+- [ ] `merge-sort` — Merge Sort
+- [ ] `quick-sort` — Quick Sort
+- [ ] `quickselect` — Quickselect
+- [ ] `counting-radix-sort` — Counting & Radix Sort
+- [ ] `stability-and-limits` — Stability & the Sorting Limit
+
+### Greedy Algorithms (`greedy`)
+
+- [ ] `interval-scheduling` — Interval Scheduling
+- [ ] `huffman-coding` — Huffman Coding
+- [ ] `when-greedy-fails` — When Greedy Fails
+
+### Backtracking (`backtracking`)
+
+- [ ] `subsets` — Subsets
+- [ ] `permutations` — Permutations
+- [ ] `n-queens` — N-Queens
+- [ ] `maze` — Solving a Maze
+
+### Dynamic Programming (`dynamic-programming`)
+
+- [ ] `memoization` — Memoization
+- [ ] `tabulation` — Tabulation
+- [ ] `grid-paths` — Grid Paths
+- [ ] `knapsack` — Knapsack
+- [ ] `coin-change` — Coin Change
+- [ ] `longest-increasing-subsequence` — Longest Increasing Subsequence
+- [ ] `sequences` — Sequences
+- [ ] `edit-distance` — Edit Distance
+
+### Bit Manipulation (`bit-manipulation`)
+
+- [ ] `bits-and-masks` — Bits & Masks
+- [ ] `bit-tricks` — Bit Tricks
+- [ ] `bitsets` — Bitsets
+
+### Complexity Theory (`complexity-theory`)
+
+- [ ] `p-vs-np` — P vs NP

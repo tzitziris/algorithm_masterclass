@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "e2e": "playwright test",
+    "e2e": "next build && playwright test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "serve": "serve out -l 4173",

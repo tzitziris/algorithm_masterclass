@@ -101,7 +101,7 @@ export function Walkthrough({ children }: { children: ReactNode }) {
             <span className="tabular text-[13px] font-semibold text-muted">
               {i + 1}/{total}
             </span>
-            <h3 className="text-[1.15rem] font-semibold text-text">{s.props.title}</h3>
+            <h3 className="!mt-0 text-[1.15rem] font-semibold text-text">{s.props.title}</h3>
           </header>
           <div className="prose max-w-none">{s.props.children}</div>
         </article>

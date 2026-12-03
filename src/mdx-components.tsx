@@ -23,11 +23,20 @@ function heading(Tag: "h2" | "h3") {
   };
 }
 
+function Table({ children }: { children?: ReactNode }) {
+  return (
+    <div className="table-wrap">
+      <table>{children}</table>
+    </div>
+  );
+}
+
 /** Components available in every lesson MDX without importing. */
 const components: MDXComponents = {
   h2: heading("h2"),
   h3: heading("h3"),
   pre: Pre,
+  table: Table,
   Callout,
   Define,
   CodeTabs,

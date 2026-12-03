@@ -79,7 +79,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </Button>
         <Link href="/" className="flex items-center gap-2 rounded-md px-1 font-semibold tracking-tight text-text">
           <Logo />
-          <span className="text-[15px]">Algorithm Masterclass</span>
+          <span className="text-[15px] whitespace-nowrap max-[420px]:hidden">Algorithm Masterclass</span>
         </Link>
         <button
           onClick={() => setSearchOpen(true)}
@@ -95,7 +95,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </span>
         </button>
         <div className="ml-auto flex items-center gap-0.5">
-          <Button size="icon" variant="ghost" onClick={() => setHelpOpen(true)} aria-label="Συντομεύσεις πληκτρολογίου" title="Συντομεύσεις (?)" className="hidden sm:inline-flex">
+          <Button size="icon" variant="ghost" onClick={() => setHelpOpen(true)} aria-label="Συντομεύσεις πληκτρολογίου" title="Συντομεύσεις (?)" className="max-sm:hidden">
             <Keyboard size={18} />
           </Button>
           <Button
