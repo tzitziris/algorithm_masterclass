@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-03 · visual-first ανασχεδιασμός · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-06 · κεφάλαιο 5 (arrays) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -14,8 +14,12 @@ _Checkpoint: 2026-12-03 · visual-first ανασχεδιασμός · branch `ma
   πρέπει η δομή (π.χ. γονιός πάνω από παιδιά) να διαβάζεται με μια ματιά, οι ρόλοι (τρέχον/συγκρίνεται/τελείωσε) να
   ξεχωρίζουν χρωματικά ΚΑΙ σχηματικά, και τα labels να μην επικαλύπτονται. Για δέντρα σε isometric, το πάτωμα 45° του
   `SplitTree` (`floor(sb, sd)`) δίνει οριζόντιες σειρές· επαναχρησιμοποίησέ το για heaps/trees.
-- **Επόμενο: Κεφάλαιο 5 — `arrays` (Arrays)**, reference `#/arrays/1…N`. Το `MemoryBoard` και τα `viz/iso`
-  primitives είναι διαθέσιμα για τη σκηνή συνεχόμενων κελιών.
+- Κεφάλαιο 5 (`arrays`) ολοκληρώθηκε (2026-12-06): `src/lib/algorithms/arrays/array.ts` (`runOp` για read/search/
+  insert/remove/append) → `ArrayShelf` (μπλοκ κελιών, κύβοι που γλιστρούν με CSS transform, γείτονας μνήμης) →
+  `ArraysWorkspace` (επιλογή ανά βήμα: i / θέση / x· τα προηγούμενα βήματα τροφοδοτούν τα επόμενα με τις default επιλογές).
+  Το `ArrayShelf` μπορεί να ξαναχρησιμοποιηθεί για dynamic arrays, two pointers, sliding window, prefix sums.
+- **Επόμενο: Κεφάλαιο 6 — `dynamic-arrays` (Dynamic Arrays)**, reference `#/dynamic-arrays/1…N`. Ιδέα: δύο
+  `ArrayShelf` (παλιό/νέο μπλοκ) για resize με αντιγραφή, μετρητής amortized κόστους.
 - Για Codex: δες `CODEX.md` (έτοιμο prompt).
 
 ## Πώς ξεκινάς (νέο session, Claude Code ή Codex)

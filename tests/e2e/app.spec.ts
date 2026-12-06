@@ -492,3 +492,88 @@ test("divide & conquer: mobile stage shows the tree without overflow @mobile", a
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("arrays: read jump, search, insert/remove shifts and overflow stay in sync", async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/arrays/#step-1");
+  const shelf = page.getByTestId("array-shelf");
+  await expect(shelf).toHaveAttribute("data-size", "5");
+  await expect(page.getByTestId("base-tag")).toContainText("@100");
+  // step 2: a[i] by address arithmetic, for any i
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByTestId("addr-chip")).toHaveText("a[3] = 25");
+  await page.getByTestId("param-next").click();
+  await expect(page.getByTestId("addr-chip")).toHaveText("a[4] = 31");
+  await expect(page.getByTestId("step-panel")).toContainText("100 + 16 = 116");
+  // step 3: linear search, then a missing value
+  await page.getByTestId("timeline-node-3").click();
+  await expect(page.getByTestId("compare-chip")).toHaveText("✓ θέση 3");
+  await expect(page.locator("[data-counter=comparisons]")).toContainText("4");
+  await page.getByTestId("param-next").click();
+  await page.getByTestId("param-next").click();
+  await expect(page.getByTestId("param-value")).toContainText("λείπει");
+  await expect(page.getByTestId("missing-chip")).toBeAttached();
+  // step 4: insert — run shows the shift with the synced code line
+  await page.getByTestId("timeline-node-4").click();
+  await expect(shelf.locator("[data-index='2']")).toHaveAttribute("data-value", "15");
+  await expect(page.locator("[data-counter=moves]")).toContainText("3");
+  await page.getByTestId("run-toggle").click();
+  await expect(page.getByTestId("move-chip")).toBeAttached({ timeout: 4000 });
+  await expect(page.locator(".code-block .line.is-active")).toContainText("a[k + 1] = a[k]");
+  await page.getByTestId("run-toggle").click(); // pause
+  await page.getByTestId("param-prev").click();
+  await page.getByTestId("param-prev").click();
+  await expect(page.getByTestId("param-value")).toHaveText("θέση i = 0");
+  await expect(page.locator("[data-counter=moves]")).toContainText("5");
+  // step 5: remove closes the hole
+  await page.getByTestId("timeline-node-5").click();
+  await expect(shelf).toHaveAttribute("data-size", "5");
+  await expect(page.locator("[data-counter=moves]")).toContainText("4");
+  await expect(shelf.locator("[data-role=moved]")).toHaveCount(4);
+  // step 7: full, the neighbour's memory blocks the next append
+  await page.getByTestId("timeline-node-7").click();
+  await expect(page.getByTestId("size-tag")).toContainText("γεμάτος");
+  await expect(page.getByTestId("neighbour")).toHaveAttribute("data-overflow", "true");
+  await expect(page.getByTestId("neighbour-tag")).toContainText("δεν χωρά");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("arrays: tabs and the lab keeps contents between operations", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/arrays/playground/");
+  const lab = page.getByTestId("array-lab");
+  await lab.getByLabel("Index i").fill("0");
+  await lab.getByLabel("Τιμή x").fill("5");
+  await lab.getByTestId("lab-apply").click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("5 μετακινήσεις");
+  await expect(lab.getByTestId("lab-stats")).toContainText("[5, 7, 12, 19, 25, 31]");
+  await lab.getByRole("tab", { name: "append(x)" }).click();
+  await lab.getByTestId("lab-apply").click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("0 μετακινήσεις");
+  await lab.getByTestId("lab-apply").click();
+  await expect(lab.getByTestId("lab-message")).toContainText("δεν μπορεί να μεγαλώσει");
+  await lab.getByRole("tab", { name: "get(i)" }).click();
+  await lab.getByLabel("Index i").fill("6");
+  await lab.getByTestId("lab-apply").click();
+  await expect(lab.getByTestId("lab-message")).toContainText("124");
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Ο τύπος της διεύθυνσης" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("arrays: mobile stage shows the shelf without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/arrays/#step-4");
+  await expect(page.getByTestId("array-shelf")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

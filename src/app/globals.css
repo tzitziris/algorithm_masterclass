@@ -450,6 +450,9 @@ body {
   transform-origin: 0 0;
   transition: transform 0.65s cubic-bezier(0.22, 0.8, 0.26, 1);
 }
+.arr-slide {
+  transition: transform 0.38s cubic-bezier(0.22, 0.8, 0.26, 1);
+}
 .iso-follow {
   transition:
     transform 0.65s cubic-bezier(0.22, 0.8, 0.26, 1),

@@ -86,11 +86,13 @@ export const SECTIONS: SectionMeta[] = [
     title: "Arrays & Strings",
     subtitle: "Συνεχόμενη μνήμη και τεχνικές πάνω της",
     lessons: [
-      L("arrays", "Arrays", "Στοιχεία σε συνεχόμενες θέσεις μνήμης με πρόσβαση O(1) μέσω index.", [
-        "πίνακας",
-        "πίνακες",
-        "index",
-      ]),
+      L(
+        "arrays",
+        "Arrays",
+        "Στοιχεία σε συνεχόμενες θέσεις μνήμης με πρόσβαση O(1) μέσω index.",
+        ["πίνακας", "πίνακες", "index", "μετακίνηση", "capacity", "random access"],
+        "ready",
+      ),
       L(
         "dynamic-arrays",
         "Dynamic Arrays",

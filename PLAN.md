@@ -31,7 +31,7 @@
 
 ### Arrays & Strings (`arrays-strings`)
 
-- [ ] `arrays` — Arrays
+- [x] `arrays` — Arrays — ✅ ισομετρικό μπλοκ 7 κελιών με index + διεύθυνση, άλμα a[i], γραμμική αναζήτηση, μετακινήσεις εισαγωγής/διαγραφής, append, γείτονας μνήμης όταν γεμίσει, ArrayLab (2026-12-06)
 - [ ] `dynamic-arrays` — Dynamic Arrays
 - [ ] `two-pointers` — Two Pointers
 - [ ] `sliding-window` — Sliding Window

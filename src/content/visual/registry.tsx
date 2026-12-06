@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { ArraysVisual } from "./ArraysVisual";
 import { BigOVisual } from "./BigOVisual";
 import { DivideVisual } from "./DivideVisual";
 import { MemoryVisual } from "./MemoryVisual";
@@ -13,4 +14,5 @@ export const VISUALS: Record<string, ComponentType> = {
   memory: MemoryVisual,
   recursion: RecursionVisual,
   "divide-and-conquer": DivideVisual,
+  arrays: ArraysVisual,
 };
