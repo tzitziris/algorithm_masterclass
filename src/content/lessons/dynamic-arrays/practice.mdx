@@ -1,0 +1,219 @@
+Ερωτήσεις κατανόησης, πρόβλεψης, υλοποίησης και interview. Οι απαντήσεις αποθηκεύονται τοπικά· οι λύσεις εμφανίζονται μόνο όταν τις ζητήσεις.
+
+## Πρόβλεψη
+
+<Quiz
+  id="predict-grows"
+  type="predict"
+  question="Άδεια λίστα με capacity 2 και διπλασιασμό. Σε ποια appends (1-based) γίνεται grow μέχρι το 20ό;"
+  options={["2, 4, 8, 16", "3, 5, 9, 17", "3, 6, 12", "Σε κάθε append μετά το 2ο"]}
+  answer={1}
+>
+
+Grow γίνεται όταν size = capacity πριν από την εγγραφή: στο 3ο (2 → 4), στο 5ο (4 → 8), στο 9ο (8 → 16), στο 17ο (16 → 32). Αντιγραφές: 2 + 4 + 8 + 16 = 30.
+
+</Quiz>
+
+<Quiz
+  id="predict-capacity"
+  type="predict"
+  question="Μια λίστα ξεκινά με capacity 3 και διπλασιασμό. Ποιο είναι το capacity μετά από 13 appends;"
+  options={["12", "13", "16", "24"]}
+  answer={3}
+>
+
+3 → 6 (στο 4ο append) → 12 (στο 7ο) → 24 (στο 13ο). Το 13ο append βρίσκει size = capacity = 12 και προκαλεί grow.
+
+</Quiz>
+
+<Quiz
+  id="predict-size-capacity"
+  type="predict"
+  question="List<Integer> list = new ArrayList<>(50); list.add(1); Τι επιστρέφει το list.size();"
+  options={["0", "1", "50", "51"]}
+  answer={1}
+>
+
+Το 50 είναι το capacity, όχι το size. Μετά από ένα `add` το size είναι **1**.
+
+</Quiz>
+
+## Κόστος
+
+<Quiz
+  id="cost-doubling-total"
+  type="complexity"
+  question="Πόσες αντιγραφές κάνουν συνολικά n = 1024 appends σε άδεια λίστα με capacity 1 και ×2;"
+  options={["1023", "2047", "10240", "≈ 524.000"]}
+  answer={0}
+>
+
+Grows όταν size = 1, 2, 4, …, 512: 1 + 2 + … + 512 = **1023** αντιγραφές, λιγότερες από n. Σύνολο με τις εγγραφές: 2047 < 3n.
+
+</Quiz>
+
+<Quiz
+  id="cost-plus-constant"
+  type="complexity"
+  question="Μια λίστα μεγαλώνει πάντα κατά 100 κελιά. Ποια είναι η πολυπλοκότητα n appends;"
+  options={["Θ(n)", "Θ(n log n)", "Θ(n²)", "Θ(n/100)"]}
+  answer={2}
+>
+
+Grow κάθε 100 appends· το k-οστό αντιγράφει 100k στοιχεία. Σύνολο ≈ 100·(1 + 2 + … + n/100) ≈ n²/200 = **Θ(n²)**. Το 100 αλλάζει μόνο τη σταθερά.
+
+</Quiz>
+
+<Quiz
+  id="cost-worst-single"
+  type="complexity"
+  question="Ποιο είναι το κόστος του ΧΕΙΡΟΤΕΡΟΥ μεμονωμένου append σε ArrayList με n στοιχεία;"
+  options={["Θ(1)", "Θ(log n)", "Θ(n)", "Θ(n²)"]}
+  answer={2}
+>
+
+Αν τύχει grow, αντιγράφονται και τα n στοιχεία: **Θ(n)**. Το O(1) ισχύει μόνο ως amortized, σε ολόκληρη ακολουθία.
+
+</Quiz>
+
+## Κατανόηση
+
+<Quiz
+  id="concept-amortized"
+  type="concept"
+  question="Τι σημαίνει «O(1) amortized»;"
+  options={["Ότι το append είναι συνήθως O(1), με κάποια πιθανότητα", "Ότι κάθε ακολουθία n appends κοστίζει O(n) συνολικά", "Ότι το append είναι O(1) για μικρά n", "Ότι ο GC πληρώνει το κόστος"]}
+  answer={1}
+>
+
+Είναι **εγγύηση για κάθε ακολουθία**, όχι πιθανότητα: όσο άτυχη κι αν είναι η σειρά, n appends κοστίζουν O(n).
+
+</Quiz>
+
+<Quiz
+  id="concept-same-index"
+  type="concept"
+  question="Γιατί στο grow κάθε στοιχείο πρέπει να πάει στο ΙΔΙΟ index του νέου πίνακα;"
+  options={["Για να είναι γρηγορότερη η αντιγραφή", "Γιατί το get(i) πρέπει να επιστρέφει το ίδιο στοιχείο πριν και μετά", "Γιατί το απαιτεί ο GC", "Δεν χρειάζεται"]}
+  answer={1}
+>
+
+Το grow είναι αόρατο για τον χρήστη της λίστας: ίδια στοιχεία, ίδια index, ίδια σειρά. Αλλάζει μόνο πού βρίσκονται στη μνήμη.
+
+</Quiz>
+
+## Interview
+
+<Quiz
+  id="interview-initial-capacity"
+  type="interview"
+  question="Ένα endpoint μετατρέπει 200.000 entities σε DTOs με έναν βρόχο list.add(...). Πώς βελτιώνεις την κατανομή μνήμης;"
+  options={["Με LinkedList", "new ArrayList<>(entities.size()) ώστε να μη γίνει κανένα grow", "Με Collections.synchronizedList", "Τίποτα, το add είναι O(1)"]}
+  answer={1}
+>
+
+Με γνωστό μέγεθος, το αρχικό capacity εξαφανίζει όλα τα grows (~25 με ×1.5 από το 10) και τους ενδιάμεσους πίνακες που θα μάζευε ο GC. Εναλλακτικά `entities.stream().map(...).toList()`.
+
+</Quiz>
+
+<Quiz
+  id="interview-shrink"
+  type="interview"
+  question="Υλοποιείς shrink: όταν size = capacity/2, μικραίνεις στο μισό. Ποιο είναι το πρόβλημα;"
+  options={["Κανένα", "Εναλλαγή add/remove στο όριο προκαλεί grow/shrink σε κάθε πράξη: Θ(n) η καθεμία", "Χάνονται στοιχεία", "Το get γίνεται O(n)"]}
+  answer={1}
+>
+
+Thrashing στο όριο. Η λύση: shrink στο μισό μόνο όταν size = capacity/4 (υστέρηση), ώστε μετά από κάθε αλλαγή μεγέθους να χρειάζονται Θ(n) πράξεις μέχρι την επόμενη.
+
+</Quiz>
+
+## Υλοποίηση
+
+<Exercise title="Generic δυναμικός πίνακας" level="medium">
+
+Γράψε `class DynArray<T>` με `add(T x)`, `get(int i)`, `size()` και διπλασιασμό, χωρίς να χρησιμοποιήσεις `ArrayList`. Πρόσεξε την αρχικοποίηση generic πίνακα στη Java.
+
+<Solution>
+
+```java
+class DynArray<T> {
+    private Object[] a = new Object[4];  // generic πίνακες δεν φτιάχνονται με new T[]
+    private int size = 0;
+
+    void add(T x) {
+        if (size == a.length) a = Arrays.copyOf(a, a.length * 2);
+        a[size++] = x;
+    }
+
+    @SuppressWarnings("unchecked")
+    T get(int i) {
+        if (i < 0 || i >= size) throw new IndexOutOfBoundsException(i);
+        return (T) a[i];
+    }
+
+    int size() { return size; }
+}
+```
+
+Το `Arrays.copyOf` κάνει μαζί το «νέο μπλοκ» και την «αντιγραφή»· η ανάθεση `a = …` είναι η αλλαγή αναφοράς.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="removeLast με συρρίκνωση" level="medium">
+
+Πρόσθεσε `T removeLast()` που μικραίνει τον πίνακα στο μισό όταν το size πέσει στο ένα τέταρτο του capacity (όχι κάτω από 4). Εξήγησε γιατί αυτό κρατά και το remove O(1) amortized.
+
+<Solution>
+
+```java
+T removeLast() {
+    if (size == 0) throw new NoSuchElementException();
+    @SuppressWarnings("unchecked") T x = (T) a[--size];
+    a[size] = null;  // να μην κρατάμε αναφορά (memory leak)
+    if (a.length > 4 && size <= a.length / 4) a = Arrays.copyOf(a, a.length / 2);
+    return x;
+}
+```
+
+Μετά από shrink σε capacity c, το size είναι c/2: χρειάζονται τουλάχιστον c/2 appends για το επόμενο grow ή c/4 removes για το επόμενο shrink. Η αντιγραφή (≈ c/2 στοιχεία) μοιράζεται σε Θ(c) πράξεις, άρα O(1) amortized.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Πόσα grows;" level="easy">
+
+Γράψε `int grows(int n, int cap0, double factor)` που επιστρέφει πόσα grows γίνονται σε n appends σε άδεια λίστα (νέο capacity = max(cap + 1, ⌊cap × factor⌋)). Πόσα για n = 1.000.000, cap0 = 10, factor = 1.5;
+
+<Solution>
+
+```java
+static int grows(int n, int cap0, double factor) {
+    int cap = cap0, g = 0;
+    while (cap < n) { cap = Math.max(cap + 1, (int) (cap * factor)); g++; }
+    return g;
+}
+```
+
+Για 1.000.000 με 10 και ×1.5: περίπου log₁.₅(100.000) ≈ **29** grows. Λογαριθμικά πολλά, όσο κι αν μεγαλώσει το n.
+
+</Solution>
+
+</Exercise>
+
+## Συχνά λάθη
+
+<Callout kind="mistake" title="Ξεχνάς να μηδενίσεις το κελί μετά από remove">
+
+Σε πίνακα αναφορών, το `a[size] = null` μετά την αφαίρεση επιτρέπει στον GC να μαζέψει το αντικείμενο. Χωρίς αυτό έχεις διαρροή μνήμης (loitering).
+
+</Callout>
+
+<Callout kind="mistake" title="Grow κατά σταθερό ποσό">
+
+Το «+10 κάθε φορά» μοιάζει οικονομικό αλλά δίνει Θ(n²) για n appends. Πάντα πολλαπλασιαστικά.
+
+</Callout>

@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-06 · κεφάλαιο 5 (arrays) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-06 · κεφάλαιο 6 (dynamic-arrays) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -18,8 +18,12 @@ _Checkpoint: 2026-12-06 · κεφάλαιο 5 (arrays) · branch `main` · οι 
   insert/remove/append) → `ArrayShelf` (μπλοκ κελιών, κύβοι που γλιστρούν με CSS transform, γείτονας μνήμης) →
   `ArraysWorkspace` (επιλογή ανά βήμα: i / θέση / x· τα προηγούμενα βήματα τροφοδοτούν τα επόμενα με τις default επιλογές).
   Το `ArrayShelf` μπορεί να ξαναχρησιμοποιηθεί για dynamic arrays, two pointers, sliding window, prefix sums.
-- **Επόμενο: Κεφάλαιο 6 — `dynamic-arrays` (Dynamic Arrays)**, reference `#/dynamic-arrays/1…N`. Ιδέα: δύο
-  `ArrayShelf` (παλιό/νέο μπλοκ) για resize με αντιγραφή, μετρητής amortized κόστους.
+- Κεφάλαιο 6 (`dynamic-arrays`) ολοκληρώθηκε (2026-12-06): `src/lib/algorithms/dynamic-arrays/dynamic.ts`
+  (`traceAppends`, `costProfile`) → `GrowScene` (παλιό μπλοκ μπροστά, νέο πίσω, κύβοι με κλειδί τιμή#εμφάνιση που
+  γλιστρούν ανάμεσα στα μπλοκ) και `CostTerrace` (στήλες στη διαγώνιο (1, −1) = οριζόντια στην οθόνη) → `DynamicWorkspace`.
+  Τα βήματα 2–7 είναι φέτες (`slice`) ενός trace· ένα unit test ελέγχει ότι μαζί το καλύπτουν ακριβώς.
+- **Επόμενο: Κεφάλαιο 7 — `two-pointers` (Two Pointers)**, reference `#/two-pointers/1…N`. Το `ArrayShelf` του
+  `arrays` είναι η φυσική σκηνή (δύο δείκτες = δύο StageLabel/βέλη πάνω από τα κελιά).
 - Για Codex: δες `CODEX.md` (έτοιμο prompt).
 
 ## Πώς ξεκινάς (νέο session, Claude Code ή Codex)

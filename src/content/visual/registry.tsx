@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import { ArraysVisual } from "./ArraysVisual";
 import { BigOVisual } from "./BigOVisual";
 import { DivideVisual } from "./DivideVisual";
+import { DynamicVisual } from "./DynamicVisual";
 import { MemoryVisual } from "./MemoryVisual";
 import { RecursionVisual } from "./RecursionVisual";
 
@@ -15,4 +16,5 @@ export const VISUALS: Record<string, ComponentType> = {
   recursion: RecursionVisual,
   "divide-and-conquer": DivideVisual,
   arrays: ArraysVisual,
+  "dynamic-arrays": DynamicVisual,
 };

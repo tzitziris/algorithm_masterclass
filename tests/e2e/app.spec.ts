@@ -194,7 +194,8 @@ test("search works offline with Greek (no accents) and English terms, across tab
   );
   await input.fill("amortized");
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/theory\/#amortized-complexity$/);
+  // the dedicated lesson ranks first since chapter 6
+  await expect(page).toHaveURL(/\/learn\/dynamic-arrays\/theory\/#.*amortized/);
   await page.keyboard.press("Control+k");
   await input.fill("λογαριθμικος χρονος");
   await expect(page.getByTestId("search-results")).toContainText("Βήμα 5");
@@ -572,6 +573,91 @@ test("arrays: tabs and the lab keeps contents between operations", async ({ page
 test("arrays: mobile stage shows the shelf without overflow @mobile", async ({ page }) => {
   await page.goto("/learn/arrays/#step-4");
   await expect(page.getByTestId("array-shelf")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});
+
+test("dynamic arrays: full block, new block, copy, swap and amortized cost stay in sync", async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/dynamic-arrays/#step-1");
+  const scene = page.getByTestId("grow-scene");
+  await expect(scene).toHaveAttribute("data-size", "2");
+  await expect(scene).toHaveAttribute("data-capacity", "3");
+  // step 3: no room, the value waits over the neighbour
+  await page.getByTestId("timeline-node-3").click();
+  await expect(page.getByTestId("neighbour")).toHaveAttribute("data-overflow", "true");
+  await expect(scene.locator("[data-block=pending]")).toHaveAttribute("data-value", "21");
+  // step 4: a new block elsewhere
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByTestId("block-fresh")).toHaveAttribute("data-capacity", "6");
+  await expect(page.getByTestId("block-fresh")).toHaveAttribute("data-base", "200");
+  await expect(page.getByTestId("base-tag")).toContainText("@100");
+  // step 5: copies, one per item, with the synced code line
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByTestId("copies")).toHaveText("3");
+  await page.getByTestId("run-toggle").click();
+  await expect(page.getByTestId("copy-chip")).toBeAttached({ timeout: 4000 });
+  await expect(page.locator(".code-block .line.is-active")).toContainText("bigger[k] = a[k]");
+  await page.getByTestId("run-toggle").click();
+  // step 6: the list now points at the new block, then 21 is written
+  await page.getByTestId("timeline-node-6").click();
+  await expect(scene).toHaveAttribute("data-live", "fresh");
+  await expect(page.getByTestId("base-tag")).toContainText("@200");
+  await expect(page.getByTestId("old-chip")).toContainText("αφέθηκε");
+  await expect(scene.locator("[data-block=fresh][data-index='3']")).toHaveAttribute(
+    "data-value",
+    "21",
+  );
+  // step 7: cheap again, full at 6
+  await page.getByTestId("timeline-node-7").click();
+  await expect(page.getByTestId("size-cap")).toHaveText("6 / 6");
+  await expect(page.getByTestId("appends")).toHaveText("6");
+  // step 8: amortized — doubling vs +1
+  await page.getByTestId("timeline-node-8").click();
+  const terrace = page.getByTestId("cost-terrace");
+  await expect(terrace).toHaveAttribute("data-total", "37");
+  await expect(page.getByTestId("avg-double")).toHaveText("2.31");
+  await page.getByTestId("growth-plus1").click();
+  await expect(terrace).toHaveAttribute("data-total", "133");
+  await page.getByTestId("n-inc").click();
+  await expect(terrace).toHaveAttribute("data-columns", "17");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("dynamic arrays: lab grows on demand and tabs load", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/dynamic-arrays/playground/");
+  const lab = page.getByTestId("dynamic-lab");
+  await expect(lab.getByTestId("lab-stats")).toContainText("size 0 / capacity 2");
+  await lab.getByTestId("lab-append").click();
+  await lab.getByTestId("lab-append").click();
+  await lab.getByTestId("lab-append").click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("size 3 / capacity 4");
+  await expect(lab.getByTestId("lab-stats")).toContainText("2 αντιγραφές σε 1 grows");
+  await lab.getByRole("radio", { name: "+1" }).click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("size 0");
+  await lab.getByTestId("lab-append5").click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("size 5 / capacity 5");
+  await page.getByTestId("tab-theory").click();
+  await expect(
+    page.getByRole("heading", { name: "Γιατί διπλάσιο: η amortized ανάλυση" }),
+  ).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("dynamic arrays: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/dynamic-arrays/#step-6");
+  await expect(page.getByTestId("grow-scene")).toBeInViewport();
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,
   );

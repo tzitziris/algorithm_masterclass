@@ -97,7 +97,8 @@ export const SECTIONS: SectionMeta[] = [
         "dynamic-arrays",
         "Dynamic Arrays",
         "Πίνακες που μεγαλώνουν: ArrayList και amortized ανάλυση.",
-        ["ArrayList", "amortized", "resize"],
+        ["ArrayList", "amortized", "resize", "δυναμικός πίνακας", "capacity", "διπλασιασμός"],
+        "ready",
       ),
       L(
         "two-pointers",

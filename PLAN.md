@@ -32,7 +32,7 @@
 ### Arrays & Strings (`arrays-strings`)
 
 - [x] `arrays` — Arrays — ✅ ισομετρικό μπλοκ 7 κελιών με index + διεύθυνση, άλμα a[i], γραμμική αναζήτηση, μετακινήσεις εισαγωγής/διαγραφής, append, γείτονας μνήμης όταν γεμίσει, ArrayLab (2026-12-06)
-- [ ] `dynamic-arrays` — Dynamic Arrays
+- [x] `dynamic-arrays` — Dynamic Arrays — ✅ μία εκτέλεση σε 7 βήματα (γεμάτο μπλοκ, νέο μπλοκ @200, αντιγραφή, αλλαγή δείκτη), σκαλοπάτια κόστους ×2 / ×1.5 / +1, DynamicLab (2026-12-06)
 - [ ] `two-pointers` — Two Pointers
 - [ ] `sliding-window` — Sliding Window
 - [ ] `prefix-sums` — Prefix Sums
