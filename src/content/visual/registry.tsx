@@ -5,6 +5,7 @@ import { DivideVisual } from "./DivideVisual";
 import { DynamicVisual } from "./DynamicVisual";
 import { MemoryVisual } from "./MemoryVisual";
 import { RecursionVisual } from "./RecursionVisual";
+import { TwoPointersVisual } from "./TwoPointersVisual";
 
 /**
  * Visual workspace of each lesson (the default "Οπτική εκμάθηση" tab).
@@ -17,4 +18,5 @@ export const VISUALS: Record<string, ComponentType> = {
   "divide-and-conquer": DivideVisual,
   arrays: ArraysVisual,
   "dynamic-arrays": DynamicVisual,
+  "two-pointers": TwoPointersVisual,
 };

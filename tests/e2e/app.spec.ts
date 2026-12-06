@@ -663,3 +663,73 @@ test("dynamic arrays: mobile stage without overflow @mobile", async ({ page }) =
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("two pointers: looks, pair grid, targets, reversal and dedupe stay in sync", async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/two-pointers/#step-2");
+  const shelf = page.getByTestId("pointer-shelf");
+  await expect(page.getByTestId("ptr-left")).toHaveText("left = 0");
+  await expect(page.getByTestId("ptr-right")).toHaveText("right = 6");
+  await expect(page.getByTestId("sum-chip")).toContainText("1 + 15 = 16");
+  // step 3: 15 is out for good, a whole column of the pair grid is gone
+  await page.keyboard.press("ArrowRight");
+  await expect(shelf.locator("[data-role=out]")).toHaveCount(1);
+  await expect(page.getByTestId("pair-mini")).toHaveAttribute("data-alive", "15");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("left++");
+  // step 5: found, then a target with no pair
+  await page.getByTestId("timeline-node-5").click();
+  await expect(page.getByTestId("sum-chip")).toContainText("4 + 10 = 14 ✓");
+  await expect(page.locator("[data-counter=looks]")).toContainText("4");
+  for (let i = 0; i < 3; i++) await page.getByTestId("target-next").click();
+  await expect(page.getByTestId("target-value")).toContainText("26");
+  await expect(page.getByTestId("sum-chip")).toContainText("δεν υπάρχει");
+  // step 6: the grid of pairs
+  await page.getByTestId("timeline-node-6").click();
+  await expect(page.getByTestId("pair-grid")).toHaveAttribute("data-alive", "6");
+  await expect(page.getByTestId("pair-grid").locator("[data-status=hit]")).toHaveCount(1);
+  // step 7: reversal
+  await page.getByTestId("timeline-node-7").click();
+  await expect(shelf.locator("[data-index='0']")).toHaveAttribute("data-value", "15");
+  await expect(page.locator("[data-counter=swaps]")).toContainText("3");
+  // step 8: dedupe with a run
+  await page.getByTestId("timeline-node-8").click();
+  await expect(page.getByTestId("boundary-chip")).toContainText("μοναδικά: 6");
+  await page.getByTestId("run-toggle").click();
+  await expect(page.getByTestId("ptr-read")).toBeAttached();
+  await page.getByTestId("run-toggle").click();
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("two pointers: lab with custom input and tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/two-pointers/playground/");
+  const lab = page.getByTestId("tp-lab");
+  await expect(lab.getByTestId("lab-stats")).toContainText("θέσεις 1 και 7");
+  await lab.getByLabel("Είσοδος").fill("9, 1, 7, 3");
+  await lab.getByLabel("Στόχος").fill("10");
+  await lab.getByTestId("tp-apply").click();
+  await expect(lab.getByLabel("Είσοδος")).toHaveValue("1, 3, 7, 9");
+  await expect(lab.getByTestId("lab-stats")).toContainText("θέσεις 0 και 3");
+  await lab.getByRole("tab", { name: "Διπλότυπα" }).click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("4 μοναδικά");
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Γιατί είναι σωστό" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("two pointers: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/two-pointers/#step-4");
+  await expect(page.getByTestId("pointer-shelf")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

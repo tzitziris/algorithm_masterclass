@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-06 · κεφάλαιο 6 (dynamic-arrays) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-06 · κεφάλαιο 7 (two-pointers) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -22,8 +22,11 @@ _Checkpoint: 2026-12-06 · κεφάλαιο 6 (dynamic-arrays) · branch `main` 
   (`traceAppends`, `costProfile`) → `GrowScene` (παλιό μπλοκ μπροστά, νέο πίσω, κύβοι με κλειδί τιμή#εμφάνιση που
   γλιστρούν ανάμεσα στα μπλοκ) και `CostTerrace` (στήλες στη διαγώνιο (1, −1) = οριζόντια στην οθόνη) → `DynamicWorkspace`.
   Τα βήματα 2–7 είναι φέτες (`slice`) ενός trace· ένα unit test ελέγχει ότι μαζί το καλύπτουν ακριβώς.
-- **Επόμενο: Κεφάλαιο 7 — `two-pointers` (Two Pointers)**, reference `#/two-pointers/1…N`. Το `ArrayShelf` του
-  `arrays` είναι η φυσική σκηνή (δύο δείκτες = δύο StageLabel/βέλη πάνω από τα κελιά).
+- Κεφάλαιο 7 (`two-pointers`) ολοκληρώθηκε (2026-12-06): `src/lib/algorithms/two-pointers/pointers.ts`
+  (`tracePairSum`, `traceReverse`, `traceDedupe`) → `PointerShelf` (κύβοι ύψους ∝ τιμή, ονομασμένοι δείκτες, chip, όριο)
+  και `PairGrid` (ισομετρικό + mini) → `TwoPointersWorkspace` (`shelfOf` μετατρέπει κάθε state σε ό,τι ζωγραφίζει η σκηνή).
+- **Επόμενο: Κεφάλαιο 8 — `sliding-window` (Sliding Window)**, reference `#/sliding-window/1…N`. Το `PointerShelf`
+  (δείκτες + `boundary`) είναι η φυσική σκηνή· πρόσθεσε επισήμανση διαστήματος [left, right] πάνω στο slab.
 - Για Codex: δες `CODEX.md` (έτοιμο prompt).
 
 ## Πώς ξεκινάς (νέο session, Claude Code ή Codex)
