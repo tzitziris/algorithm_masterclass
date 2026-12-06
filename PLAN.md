@@ -10,11 +10,11 @@
 3. ✅ Next.js foundation: static export, design system, shell (sidebar/topbar/TOC), αναζήτηση, πρόοδος,
    σημειώσεις, σελιδοδείκτες, export/import/reset, θέμα, συντομεύσεις, viz engine (trace + playback), tests.
 4. ✅ Visual-first ανασχεδιασμός (2026-12-03): Lesson Workspace, study-mode tabs, ισομετρικά primitives, Big-O. Εγκρίθηκε από τον χρήστη.
-5. 🔄 Κεφάλαια ένα-ένα με τον 12-βηματο κύκλο του CLAUDE.md (3/86).
+5. 🔄 Κεφάλαια ένα-ένα με τον 12-βηματο κύκλο του CLAUDE.md (4/86).
 6. ⏳ Τελικός έλεγχος ποιότητας: πλήρες validation, a11y, offline, οπτική επιθεώρηση.
 
 ## Επαναχρησιμοποιήσιμα components
-Υπάρχουν: `LessonWorkspace`, `RunControls`, `useMicroRun`, `CubeIcon`, `MemoryBoard` (κελιά μνήμης + βέλη δεικτών), `CallStackTower` (ισομετρική στοίβα frames), `CallTree` (δέντρο κλήσεων, επαναχρησιμοποιήσιμο για DP/backtracking), `VisualizationStage`, `LessonTimeline`, `StepExplanationPanel`, `LiveStatePanel`,
+Υπάρχουν: `LessonWorkspace`, `RunControls`, `useMicroRun`, `CubeIcon`, `MemoryBoard` (κελιά μνήμης + βέλη δεικτών), `CallStackTower` (ισομετρική στοίβα frames), `CallTree` (δέντρο κλήσεων, επαναχρησιμοποιήσιμο για DP/backtracking), `SplitTree` (δέντρο σε ισομετρικό πάτωμα 45°, κύβοι ∝ τιμή), `VisualizationStage`, `LessonTimeline`, `StepExplanationPanel`, `LiveStatePanel`,
 `useLessonStep`, `CodeView` (focus range + active line), `IsoBlock`, `IsoSocket`, `IsoDefs`, `StageLabel`,
 `fitCamera`/`toScreen`, `ArrayView`, `VizPlayer` (Εργαστήριο), `InputBar`.
 Θα χρειαστούν (δημιουργούνται όταν τα ζητήσει ένα κεφάλαιο): `AnimatedConnector`/βέλη δεικτών (linked lists), `BarsView` με swaps
@@ -27,7 +27,7 @@
 - [x] `big-o` — Big-O Notation — ✅ visual-first workspace (9 βήματα, ισομετρικά βάθρα, εκτέλεση traces) + θεωρία/εργαστήριο/εξάσκηση (2026-12-03) 
 - [x] `memory` — Memory & Pointers — ✅ μηχανή μνήμης (12 κελιά × 4 bytes), 9 βήματα, δείκτες/aliasing/null/a[i]/NPE, εργαστήριο δεικτών (2026-12-03)
 - [x] `recursion` — Recursion — ✅ στοίβα κλήσεων (ισομετρικός πύργος frames), βάση, ξετύλιγμα, overflow, βρόχος, δέντρο κλήσεων fib + εργαστήριο memoization (2026-12-03)
-- [ ] `divide-and-conquer` — Divide & Conquer
+- [x] `divide-and-conquer` — Divide & Conquer — ✅ δέντρο αναδρομής σε ισομετρικό πάτωμα 45°, πραγματική εκτέλεση Merge Sort, κόστος ανά επίπεδο, Binary Search, DivideLab (2026-12-06, ξαναγράφτηκε)
 
 ### Arrays & Strings (`arrays-strings`)
 

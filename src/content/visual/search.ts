@@ -1,4 +1,5 @@
 import { bigOSearchText } from "./big-o";
+import { dcSearchText } from "./divide-and-conquer";
 import { memorySearchText } from "./memory";
 import { recursionSearchText } from "./recursion";
 
@@ -7,4 +8,5 @@ export const VISUAL_SEARCH: Record<string, () => { title: string; text: string }
   "big-o": bigOSearchText,
   memory: memorySearchText,
   recursion: recursionSearchText,
+  "divide-and-conquer": dcSearchText,
 };

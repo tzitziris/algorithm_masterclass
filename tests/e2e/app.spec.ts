@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { READY_LESSONS } from "../../src/curriculum/curriculum";
 
 /** Fail the test on any uncaught page error or console error. */
 function watchErrors(page: Page) {
@@ -305,11 +306,12 @@ test("theme toggle persists across reloads", async ({ page }) => {
 });
 
 test("progress, favorites, notes persist; export/import/reset", async ({ page }) => {
+  const total = READY_LESSONS.length;
   await page.goto("/learn/big-o/notes/");
   await page.getByTestId("fav-toggle").click();
   await page.getByTestId("notes").fill("Η δυαδική αναζήτηση θέλει ταξινόμηση.");
   await page.getByTestId("complete-toggle").click();
-  await expect(page.getByTestId("overall-progress")).toHaveText("1/3");
+  await expect(page.getByTestId("overall-progress")).toHaveText(`1/${total}`);
   await page.reload();
   await expect(page.getByTestId("notes")).toHaveValue("Η δυαδική αναζήτηση θέλει ταξινόμηση.");
   await expect(page.getByTestId("complete-toggle")).toHaveText(/Ολοκληρώθηκε/);
@@ -323,11 +325,11 @@ test("progress, favorites, notes persist; export/import/reset", async ({ page })
 
   await page.getByRole("button", { name: "Reset προόδου" }).click();
   await page.getByRole("button", { name: "Ναι, διαγραφή" }).click();
-  await expect(page.getByTestId("overall-progress")).toHaveText("0/3");
+  await expect(page.getByTestId("overall-progress")).toHaveText(`0/${total}`);
 
   await page.getByTestId("import-input").setInputFiles(path);
   await expect(page.getByRole("status")).toContainText("εισήχθη");
-  await expect(page.getByTestId("overall-progress")).toHaveText("1/3");
+  await expect(page.getByTestId("overall-progress")).toHaveText(`1/${total}`);
 });
 
 test("keyboard: skip link, shortcuts dialog, sidebar toggle", async ({ page }) => {
@@ -361,15 +363,15 @@ test("no external network requests and no broken assets", async ({ page }) => {
   page.on("response", (r) => {
     if (r.status() >= 400) failed.push(`${r.status()} ${r.url()}`);
   });
-  for (const path of [
+  // every ready lesson, in every study mode
+  const paths = [
     "/",
-    "/learn/big-o/",
-    "/learn/big-o/theory/",
-    "/learn/big-o/playground/",
-    "/learn/big-o/practice/",
-    "/learn/big-o/notes/",
     "/me/",
-  ]) {
+    ...READY_LESSONS.flatMap((l) =>
+      ["", "theory/", "playground/", "practice/", "notes/"].map((t) => `/learn/${l.id}/${t}`),
+    ),
+  ];
+  for (const path of paths) {
     await page.goto(path);
     await page.waitForLoadState("networkidle");
   }
@@ -408,4 +410,85 @@ test("responsive: mobile layout has a drawer and no horizontal overflow @mobile"
     .getByRole("link", { name: "Big-O Notation" })
     .click();
   await expect(page.getByRole("dialog", { name: "Ύλη" })).toBeHidden();
+});
+
+test("divide & conquer: shape, merge run, level costs and search stay in sync", async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/divide-and-conquer/#step-2");
+  const tree = page.getByTestId("split-tree");
+  await expect(tree).toHaveAttribute("data-nodes", "3");
+  await page.getByTestId("n-dec").click();
+  await expect(page.getByTestId("n-value")).toHaveText("n = 7");
+  await expect(tree.locator("[data-node='1']")).toHaveAttribute("data-values", "38,27,43");
+  await page.keyboard.press("ArrowRight");
+  await expect(tree).toHaveAttribute("data-nodes", "13");
+  await expect(page.getByTestId("shape-panel")).toContainText("4");
+  // step 4: the real run, with the code line and counters following it
+  await page.getByTestId("n-inc").click();
+  await page.getByTestId("timeline-node-4").click();
+  await expect(tree.locator("[data-node='0']")).toHaveAttribute(
+    "data-values",
+    "3,9,10,16,27,38,43,82",
+  );
+  await page.getByTestId("run-toggle").click();
+  await expect(page.locator(".code-block .line.is-active")).toContainText("out[k++] = l[i++]", {
+    timeout: 8000,
+  });
+  await page.getByTestId("run-toggle").click(); // pause
+  await expect(tree.locator("[data-head]").first()).toBeAttached();
+  await expect(page.getByTestId("counters")).toContainText("Εγγραφές");
+  // step 5: per-level costs from the trace
+  await page.getByTestId("timeline-node-5").click();
+  await expect(page.getByTestId("levels-total")).toHaveText("24");
+  await expect(page.getByTestId("level-chip-3")).toContainText("εγγρ. 0");
+  // step 6: binary search with a missing target
+  await page.getByTestId("timeline-node-6").click();
+  await expect(page.getByTestId("search-result")).toHaveText("θέση 5");
+  for (let i = 0; i < 3; i++) await page.getByTestId("target-next").click();
+  await expect(page.getByTestId("target-value")).toContainText("λείπει");
+  await expect(page.getByTestId("search-result")).toHaveText("δεν βρέθηκε");
+  await expect(tree.locator("[data-status=discarded]")).toHaveCount(3);
+  // everything still fits on a laptop screen
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("divide & conquer: tabs and the lab with custom input", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/divide-and-conquer/#step-7");
+  await expect(page.getByTestId("compare-table")).toContainText("Quickselect");
+  await page.getByTestId("step-finish").click();
+  await expect(page).toHaveURL(/\/theory\/$/);
+  await expect(page.getByRole("heading", { name: /Master Theorem/ })).toBeVisible();
+  await page.getByTestId("tab-playground").click();
+  const lab = page.getByTestId("divide-lab");
+  await lab.getByRole("button", { name: "Περιττό μήκος" }).click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("[-4, 0, 3, 7, 9]");
+  await lab.getByLabel("Είσοδος").fill("5, 1, 5, 2");
+  await lab.getByRole("button", { name: "Εφαρμογή" }).click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("[1, 2, 5, 5]");
+  await lab.getByRole("tab", { name: "Binary Search" }).click();
+  await lab.getByLabel("Στόχος").fill("2");
+  await lab.getByRole("button", { name: "Αναζήτηση" }).click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("θέση 1");
+  await lab.getByLabel("Στόχος").fill("4");
+  await lab.getByRole("button", { name: "Αναζήτηση" }).click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("δεν υπάρχει");
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("divide & conquer: mobile stage shows the tree without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/divide-and-conquer/#step-4");
+  await expect(page.getByTestId("split-tree")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
 });
