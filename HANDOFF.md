@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-07 · κεφάλαιο 13 (kmp) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-07 · κεφάλαιο 14 (matrices) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -48,8 +48,14 @@ _Checkpoint: 2026-12-07 · κεφάλαιο 13 (kmp) · branch `main` · οι co
   αναζήτηση είναι το κοινό `traceKmp`) → ξανά `MatchScene` με νέες επιλογές `names` (ονόματα chips/σειρών), `slots`
   (υποδοχές αρχής) και `table` (πλακάκια τιμών στο πάτωμα κάτω από τα γράμματα· η ράγα μετακινείται μπροστά) →
   `KmpWorkspace` (+ `LpsTable` στο πάνελ). Τα έγκυρα `Callout kind`: note, tip, warn, mistake, example, analogy, interview.
-- **Επόμενο: Κεφάλαιο 14 — `matrices` (2D Arrays)**, reference `#/matrices/1…N` (έλεγξε το πραγματικό id στο
-  sidebar της αναφοράς). Ιδέα: πλέγμα κύβων στο πάτωμα 45° (όπως το `PairGrid`), row-major διευθύνσεις από το `memory`.
+- Κεφάλαιο 14 (`matrices`) ολοκληρώθηκε (2026-12-07): `src/lib/algorithms/matrices/matrix.ts` (`traceAccess`,
+  `traceWalk` με μοντέλο cache, `traceNeighbours`, `traceRotate`· κοινό `GridState` με κελιά που έχουν id και θέση) →
+  `GridScene` (πάτωμα 45° με `P(t, d, z)`: στήλες οριζόντια, γραμμές σε βάθος· λωρίδα μνήμης από κάτω· κύβοι με CSS
+  translate για κινήσεις) → `MatricesWorkspace`. Το `GridScene` ταιριάζει σε κάθε μάθημα πλέγματος (BFS σε grid, DP πίνακες).
+- **Μάθημα**: σε καθαρό isometric, μια μακριά οριζόντια σειρά δίπλα σε πλέγμα δεν χωρά καλά. Το πάτωμα 45° κρατά
+  τις «οριζόντιες» έννοιες (χρόνος, μνήμη, στήλες) οριζόντιες στην οθόνη.
+- Η ενότητα **Arrays & Strings ολοκληρώθηκε**. **Επόμενο**: το πρώτο μάθημα της ενότητας «Linked Lists» (δες το id στο
+  `curriculum.ts` και στο sidebar της αναφοράς).
 - Για Codex: δες `CODEX.md` (έτοιμο prompt).
 
 ## Πώς ξεκινάς (νέο session, Claude Code ή Codex)

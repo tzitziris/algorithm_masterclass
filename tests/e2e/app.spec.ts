@@ -1158,3 +1158,69 @@ test("kmp: mobile stage without overflow @mobile", async ({ page }) => {
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("matrices: access, memory strip, row vs column walk, neighbours, edges, rotation", async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/matrices/#step-2");
+  const scene = page.getByTestId("grid-scene");
+  await expect(scene.getByTestId("cell-1-3")).toHaveAttribute("data-role", "compare");
+  await expect(page.getByTestId("cell-chip")).toContainText("m[1][3] = 6");
+  // step 3: the memory strip and the link
+  await page.getByTestId("timeline-node-3").click();
+  await expect(scene.getByTestId("mem-8")).toHaveAttribute("data-role", "compare");
+  await expect(page.getByTestId("flat-index")).toContainText("8 · @232");
+  await expect(page.getByTestId("mem-link")).toBeAttached();
+  // step 4 / 5: walks with cache loads
+  await page.getByTestId("timeline-node-4").click();
+  await expect(page.locator('[data-counter="loads"]')).toContainText("4");
+  await page.getByTestId("timeline-node-5").click();
+  await expect(page.locator('[data-counter="loads"]')).toContainText("15");
+  await page.getByTestId("run-toggle").click();
+  await expect(page.getByTestId("stride-arc")).toBeAttached();
+  await page.getByTestId("run-toggle").click();
+  // step 7: two probes fall outside
+  await page.getByTestId("timeline-node-7").click();
+  await expect(page.getByTestId("probe-list")).toContainText("✗ πάνω: (-1, 4)");
+  await expect(scene.locator("[data-ghost]")).toHaveCount(2);
+  // step 8: rotation 3×5 → 5×3
+  await page.getByTestId("timeline-node-8").click();
+  await expect(scene).toHaveAttribute("data-dims", "5x3");
+  await expect(page.getByTestId("mini-matrix")).toHaveAttribute("data-dims", "5x3");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("matrices: lab sizes, walks and validation, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/matrices/playground/");
+  const lab = page.getByTestId("mx-lab");
+  await expect(lab.getByTestId("lab-stats")).toContainText("ανά γραμμή 6, ανά στήλη 24");
+  await lab.getByLabel("στήλες", { exact: true }).fill("1");
+  await lab.getByLabel("Στήλη κελιού", { exact: true }).fill("0");
+  await lab.getByTestId("mx-apply").click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("ανά γραμμή 1, ανά στήλη 1");
+  await lab.getByRole("tab", { name: "Περιστροφή" }).click();
+  await expect(lab.getByTestId("lab-grid")).toHaveAttribute("data-dims", "1x4");
+  await lab.getByLabel("γραμμές", { exact: true }).fill("9");
+  await lab.getByTestId("mx-apply").click();
+  await expect(lab.getByRole("alert")).toBeVisible();
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Διάσχιση και cache" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("matrices: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/matrices/#step-3");
+  await expect(page.getByTestId("grid-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

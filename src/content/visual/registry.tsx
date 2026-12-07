@@ -5,6 +5,7 @@ import { DivideVisual } from "./DivideVisual";
 import { DynamicVisual } from "./DynamicVisual";
 import { IntervalsVisual } from "./IntervalsVisual";
 import { KmpVisual } from "./KmpVisual";
+import { MatricesVisual } from "./MatricesVisual";
 import { MaxSubarrayVisual } from "./MaxSubarrayVisual";
 import { MemoryVisual } from "./MemoryVisual";
 import { PatternVisual } from "./PatternVisual";
@@ -31,4 +32,5 @@ export const VISUALS: Record<string, ComponentType> = {
   "merge-intervals": IntervalsVisual,
   "pattern-matching": PatternVisual,
   kmp: KmpVisual,
+  matrices: MatricesVisual,
 };

@@ -149,11 +149,13 @@ export const SECTIONS: SectionMeta[] = [
         ["Knuth-Morris-Pratt", "failure function", "LPS", "πίνακας πτώσης", "prefix function"],
         "ready",
       ),
-      L("matrices", "2D Arrays", "Πίνακες δύο διαστάσεων, διάσχιση και περιστροφή.", [
-        "μήτρα",
-        "matrix",
-        "grid",
-      ]),
+      L(
+        "matrices",
+        "2D Arrays",
+        "Πίνακες δύο διαστάσεων, διάσχιση και περιστροφή.",
+        ["μήτρα", "matrix", "grid", "row-major", "πλέγμα", "rotate image"],
+        "ready",
+      ),
     ],
   },
   {
