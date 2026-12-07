@@ -941,3 +941,70 @@ test("maximum subarray: mobile stage without overflow @mobile", async ({ page })
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("merge intervals: sort, stretch, gap, touch, result and rooms stay in sync", async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/merge-intervals/#step-1");
+  const scene = page.getByTestId("timeline-scene");
+  await expect(scene.locator("[data-plank=A]")).toHaveAttribute("data-row", "0");
+  // step 2: sorted by start
+  await page.keyboard.press("ArrowRight");
+  await expect(scene.locator("[data-plank=B]")).toHaveAttribute("data-row", "0");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("sort");
+  // step 4: overlap stretches the run
+  await page.getByTestId("timeline-node-4").click();
+  await expect(scene.locator("[data-plank=m0]")).toHaveAttribute("data-span", "1-6");
+  await expect(page.getByTestId("sweep-chip")).toContainText("3");
+  // step 5: a gap closes the run
+  await page.getByTestId("timeline-node-5").click();
+  await expect(scene.locator("[data-plank=m0]")).toHaveAttribute("data-role", "found");
+  await expect(page.getByTestId("merged-list").locator("[data-span]")).toHaveCount(2);
+  // step 6: touching intervals merge
+  await page.getByTestId("timeline-node-6").click();
+  await expect(scene.locator("[data-plank=m1]")).toHaveAttribute("data-span", "8-12");
+  // step 7: result
+  await page.getByTestId("timeline-node-7").click();
+  await expect(page.getByTestId("merged-list").locator("[data-span]")).toHaveCount(3);
+  // step 8: rooms
+  await page.getByTestId("timeline-node-8").click();
+  await expect(page.getByTestId("rooms-max")).toHaveText("2");
+  await page.getByTestId("run-toggle").click();
+  await expect(page.getByTestId("sweep-line")).toBeAttached();
+  await page.getByTestId("run-toggle").click();
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("merge intervals: lab merge and rooms, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/merge-intervals/playground/");
+  const lab = page.getByTestId("mi-lab");
+  await expect(lab.getByTestId("lab-stats")).toContainText("6 διαστήματα → 2 τμήματα");
+  await lab.getByLabel("Διαστήματα", { exact: true }).fill("1-2, 2-3, 3-4");
+  await lab.getByTestId("mi-apply").click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("→ 1 τμήματα: [1, 4]");
+  await lab.getByRole("tab", { name: "Αίθουσες" }).click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("αίθουσες που χρειάζονται: 1");
+  await lab.getByLabel("Διαστήματα", { exact: true }).fill("9-2");
+  await lab.getByTestId("mi-apply").click();
+  await expect(lab.getByRole("alert")).toBeVisible();
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Τα άκρα: κλειστά ή ημιανοιχτά" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("merge intervals: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/merge-intervals/#step-5");
+  await expect(page.getByTestId("timeline-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

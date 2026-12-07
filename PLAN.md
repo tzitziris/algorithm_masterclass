@@ -37,7 +37,7 @@
 - [x] `sliding-window` — Sliding Window — ✅ γυάλινο πλαίσιο παραθύρου πάνω σε σκάλα κύβων, φεύγει/μπαίνει, ράβδοι αθροισμάτων, επιλογή k με σύγκριση πράξεων, μεταβλητό παράθυρο χωρίς επανάληψη, SlidingLab (2026-12-07)
 - [x] `prefix-sums` — Prefix Sums — ✅ σκάλα συνόλων πίσω από τις τιμές, άθροισμα = πράσινη φέτα (διαφορά υψών), φρουρός 0, επιλογή i/j, ενημέρωση O(n), κομμάτια με άθροισμα k (HashMap), PrefixLab (2026-12-07)
 - [x] `maximum-subarray` — Maximum Subarray — ✅ στήλες dp (καλύτερο run ως εδώ) με κόκκινους λάκκους χρέους, Kadane σε φέτες μίας εκτέλεσης, all-negative παγίδα, ίδια απάντηση ως μέγιστη άνοδος της σκάλας prefix, MaxLab (2026-12-07)
-- [ ] `merge-intervals` — Merge Intervals
+- [x] `merge-intervals` — Merge Intervals — ✅ Gantt στο πάτωμα 45° (χρόνος οριζόντια), σανίδες, γραμμή σάρωσης στο τέλος του τμήματος, επικάλυψη/κενό/άγγιγμα σε φέτες μίας εκτέλεσης, αίθουσες με σάρωση γεγονότων, IntervalsLab (2026-12-07)
 - [ ] `pattern-matching` — Pattern Matching
 - [ ] `kmp` — KMP Search
 - [ ] `matrices` — 2D Arrays

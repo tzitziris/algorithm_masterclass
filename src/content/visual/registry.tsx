@@ -3,6 +3,7 @@ import { ArraysVisual } from "./ArraysVisual";
 import { BigOVisual } from "./BigOVisual";
 import { DivideVisual } from "./DivideVisual";
 import { DynamicVisual } from "./DynamicVisual";
+import { IntervalsVisual } from "./IntervalsVisual";
 import { MaxSubarrayVisual } from "./MaxSubarrayVisual";
 import { MemoryVisual } from "./MemoryVisual";
 import { PrefixVisual } from "./PrefixVisual";
@@ -25,4 +26,5 @@ export const VISUALS: Record<string, ComponentType> = {
   "sliding-window": SlidingWindowVisual,
   "prefix-sums": PrefixVisual,
   "maximum-subarray": MaxSubarrayVisual,
+  "merge-intervals": IntervalsVisual,
 };

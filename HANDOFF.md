@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-07 · κεφάλαιο 10 (maximum-subarray) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-07 · κεφάλαιο 11 (merge-intervals) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -36,8 +36,11 @@ _Checkpoint: 2026-12-07 · κεφάλαιο 10 (maximum-subarray) · branch `mai
 - Κεφάλαιο 10 (`maximum-subarray`) ολοκληρώθηκε (2026-12-07): `src/lib/algorithms/maximum-subarray/kadane.ts`
   (`traceKadane`, `traceRise`) → `RunScene` (γενική σκηνή: τιμές μπροστά + στήλες πίσω με φέτα/λάκκο/στάθμη) →
   `MaxSubarrayWorkspace` (`sceneOf`). Το `RunScene` είναι επαναχρησιμοποιήσιμο για κάθε «πίνακας + πίνακας dp».
-- **Επόμενο: Κεφάλαιο 11 — `merge-intervals` (Merge Intervals)**, reference `#/merge-intervals/1…N`. Ιδέα: διαστήματα
-  ως ισομετρικές «σανίδες» πάνω σε άξονα, ταξινόμηση και συγχώνευση με ένα πέρασμα.
+- Κεφάλαιο 11 (`merge-intervals`) ολοκληρώθηκε (2026-12-07): `src/lib/algorithms/merge-intervals/intervals.ts`
+  (`traceMerge`, `traceRooms`) → `TimelineScene` (Gantt στο πάτωμα 45°: `W(t, row, z)`, σανίδες = top + front polygon,
+  γραμμή σάρωσης) → `IntervalsWorkspace` (`sceneOf`). Το `TimelineScene` ταιριάζει σε κάθε μάθημα με χρονικό άξονα.
+- **Επόμενο: Κεφάλαιο 12 — `pattern-matching` (Pattern Matching)**, reference `#/pattern-matching/1…N`. Ιδέα:
+  κείμενο ως σειρά κύβων-χαρακτήρων, το μοτίβο ως δεύτερη σειρά που γλιστρά από πάνω (`WindowShelf` με χαρακτήρες).
 - Για Codex: δες `CODEX.md` (έτοιμο prompt).
 
 ## Πώς ξεκινάς (νέο session, Claude Code ή Codex)

@@ -132,7 +132,8 @@ export const SECTIONS: SectionMeta[] = [
         "merge-intervals",
         "Merge Intervals",
         "Ταξινόμηση και συγχώνευση επικαλυπτόμενων διαστημάτων.",
-        ["διαστήματα", "intervals"],
+        ["διαστήματα", "συγχώνευση", "επικάλυψη", "meeting rooms", "sweep line"],
+        "ready",
       ),
       L(
         "pattern-matching",

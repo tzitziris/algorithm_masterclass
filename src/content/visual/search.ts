@@ -3,6 +3,7 @@ import { bigOSearchText } from "./big-o";
 import { dcSearchText } from "./divide-and-conquer";
 import { dynSearchText } from "./dynamic-arrays";
 import { msSearchText } from "./maximum-subarray";
+import { miSearchText } from "./merge-intervals";
 import { memorySearchText } from "./memory";
 import { psSearchText } from "./prefix-sums";
 import { recursionSearchText } from "./recursion";
@@ -21,4 +22,5 @@ export const VISUAL_SEARCH: Record<string, () => { title: string; text: string }
   "sliding-window": swSearchText,
   "prefix-sums": psSearchText,
   "maximum-subarray": msSearchText,
+  "merge-intervals": miSearchText,
 };
