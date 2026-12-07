@@ -139,7 +139,8 @@ export const SECTIONS: SectionMeta[] = [
         "pattern-matching",
         "Pattern Matching",
         "Αναζήτηση μοτίβου σε κείμενο: naive και Rabin–Karp.",
-        ["αναζήτηση συμβολοσειράς", "Rabin-Karp", "string search"],
+        ["αναζήτηση συμβολοσειράς", "Rabin-Karp", "string search", "κυλιόμενο hash", "indexOf"],
+        "ready",
       ),
       L("kmp", "KMP Search", "Αναζήτηση μοτίβου σε γραμμικό χρόνο με τον πίνακα αποτυχίας.", [
         "Knuth-Morris-Pratt",

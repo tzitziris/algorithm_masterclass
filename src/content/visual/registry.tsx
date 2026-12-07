@@ -6,6 +6,7 @@ import { DynamicVisual } from "./DynamicVisual";
 import { IntervalsVisual } from "./IntervalsVisual";
 import { MaxSubarrayVisual } from "./MaxSubarrayVisual";
 import { MemoryVisual } from "./MemoryVisual";
+import { PatternVisual } from "./PatternVisual";
 import { PrefixVisual } from "./PrefixVisual";
 import { RecursionVisual } from "./RecursionVisual";
 import { SlidingWindowVisual } from "./SlidingWindowVisual";
@@ -27,4 +28,5 @@ export const VISUALS: Record<string, ComponentType> = {
   "prefix-sums": PrefixVisual,
   "maximum-subarray": MaxSubarrayVisual,
   "merge-intervals": IntervalsVisual,
+  "pattern-matching": PatternVisual,
 };

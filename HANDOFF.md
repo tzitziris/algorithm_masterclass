@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-07 · κεφάλαιο 11 (merge-intervals) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-07 · κεφάλαιο 12 (pattern-matching) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -39,8 +39,13 @@ _Checkpoint: 2026-12-07 · κεφάλαιο 11 (merge-intervals) · branch `main
 - Κεφάλαιο 11 (`merge-intervals`) ολοκληρώθηκε (2026-12-07): `src/lib/algorithms/merge-intervals/intervals.ts`
   (`traceMerge`, `traceRooms`) → `TimelineScene` (Gantt στο πάτωμα 45°: `W(t, row, z)`, σανίδες = top + front polygon,
   γραμμή σάρωσης) → `IntervalsWorkspace` (`sceneOf`). Το `TimelineScene` ταιριάζει σε κάθε μάθημα με χρονικό άξονα.
-- **Επόμενο: Κεφάλαιο 12 — `pattern-matching` (Pattern Matching)**, reference `#/pattern-matching/1…N`. Ιδέα:
-  κείμενο ως σειρά κύβων-χαρακτήρων, το μοτίβο ως δεύτερη σειρά που γλιστρά από πάνω (`WindowShelf` με χαρακτήρες).
+- Κεφάλαιο 12 (`pattern-matching`) ολοκληρώθηκε (2026-12-07): `src/lib/algorithms/pattern-matching/matching.ts`
+  (`traceNaive`, `traceRabinKarp`, `traceKmp`, `prefixTable` — κοινό `MatchState` με `attempts`) → `MatchScene`
+  (κείμενο πίσω, έλκηθρο μοτίβου που γλιστρά σε ράγα, υποδοχές θέσεων αρχής, τόξο μετακίνησης/άλματος) →
+  `PatternWorkspace` (+ `AttemptLadder`: μία γραμμή ανά δοκιμή, ✓/✗/γνωστό). Το `traceKmp` και το `MatchScene`
+  είναι έτοιμα για το επόμενο μάθημα.
+- **Επόμενο: Κεφάλαιο 13 — `kmp` (KMP Search)**, reference `#/kmp/1…N`. Ιδέα: επαναχρησιμοποίησε `MatchScene` +
+  `traceKmp` για την αναζήτηση και φτιάξε ξεχωριστή σκηνή για το χτίσιμο του πίνακα `lps` (μοτίβο απέναντι στον εαυτό του).
 - Για Codex: δες `CODEX.md` (έτοιμο prompt).
 
 ## Πώς ξεκινάς (νέο session, Claude Code ή Codex)

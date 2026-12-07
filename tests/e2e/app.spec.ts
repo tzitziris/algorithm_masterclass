@@ -1008,3 +1008,81 @@ test("merge intervals: mobile stage without overflow @mobile", async ({ page }) 
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("pattern matching: compare, mismatch, shift, match, worst case, Rabin–Karp, KMP jump", async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/pattern-matching/#step-1");
+  const scene = page.getByTestId("match-scene");
+  await expect(scene).toHaveAttribute("data-at", "0");
+  await expect(scene.locator("[data-slot]")).toHaveCount(3);
+  // step 3: the first mismatch at j = 4
+  await page.getByTestId("timeline-node-3").click();
+  await expect(scene).toHaveAttribute("data-verdict", "miss");
+  await expect(page.getByTestId("match-chip")).toContainText("≠");
+  await expect(scene.locator('[data-row=pattern][data-index="4"]')).toHaveAttribute(
+    "data-role",
+    "over",
+  );
+  await expect(page.locator('[data-counter="comparisons"]')).toContainText("5");
+  // step 4: slide by one
+  await page.getByTestId("timeline-node-4").click();
+  await expect(scene).toHaveAttribute("data-at", "1");
+  await expect(page.getByTestId("shift-chip")).toHaveText("+1");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("charAt");
+  // step 5: found at 2 after 11 comparisons
+  await page.getByTestId("timeline-node-5").click();
+  await expect(page.getByTestId("found-at")).toContainText("2");
+  await expect(page.locator('[data-counter="comparisons"]')).toContainText("11");
+  await expect(page.getByTestId("attempt-ladder")).toHaveAttribute("data-rows", "3");
+  // step 6: worst case
+  await page.getByTestId("timeline-node-6").click();
+  await expect(page.locator('[data-counter="comparisons"]')).toContainText("20");
+  // step 7: Rabin–Karp
+  await page.getByTestId("timeline-node-7").click();
+  await expect(page.locator('[data-counter="hashes"]')).toContainText("3");
+  await page.getByTestId("run-toggle").click();
+  await expect(page.getByTestId("match-chip")).toContainText("hash");
+  await page.getByTestId("run-toggle").click();
+  // step 8: the KMP jump
+  await page.getByTestId("timeline-node-8").click();
+  await expect(page.locator('[data-counter="comparisons"]')).toContainText("8");
+  await expect(page.getByTestId("shift-chip")).toHaveText("άλμα +2");
+  await expect(scene.locator('[data-slot="1"]')).toHaveAttribute("data-tried", "");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("pattern matching: lab with three methods, false alarm, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/pattern-matching/playground/");
+  const lab = page.getByTestId("pm-lab");
+  await expect(lab.getByTestId("lab-stats")).toContainText("θέση 9 · naive 27 συγκρίσεις");
+  await lab.getByLabel("Κείμενο", { exact: true }).fill("babak");
+  await lab.getByLabel("Μοτίβο", { exact: true }).fill("ak");
+  await lab.getByTestId("pm-apply").click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("θέση 3");
+  await lab.getByRole("tab", { name: "Rabin–Karp" }).click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("Rabin–Karp 4 hash");
+  await lab.getByLabel("Μοτίβο", { exact: true }).fill("abcdefghi");
+  await lab.getByTestId("pm-apply").click();
+  await expect(lab.getByRole("alert")).toBeVisible();
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Rabin–Karp: κυλιόμενο hash" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("pattern matching: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/pattern-matching/#step-3");
+  await expect(page.getByTestId("match-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});
