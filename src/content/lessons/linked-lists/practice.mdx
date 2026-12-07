@@ -1,0 +1,251 @@
+Ερωτήσεις κατανόησης, πρόβλεψης, υλοποίησης και interview. Οι απαντήσεις αποθηκεύονται τοπικά· οι λύσεις εμφανίζονται μόνο όταν τις ζητήσεις.
+
+## Πρόβλεψη
+
+<Quiz
+  id="predict-hops"
+  type="predict"
+  question="Λίστα 5 κόμβων. Πόσα άλματα (cur = cur.next) χρειάζονται για να φτάσεις στον κόμβο με index 3, ξεκινώντας από το head;"
+  options={["1", "3", "4", "5"]}
+  answer={1}
+>
+
+Ο head είναι το index 0. Κάθε άλμα προχωρά μία θέση: **3** άλματα για το index 3.
+
+</Quiz>
+
+<Quiz
+  id="predict-wrong-order"
+  type="predict"
+  question={'Λίστα A → B → C. Θέλουμε να βάλουμε X μετά τον A, αλλά ο κώδικας κάνει πρώτα A.next = X και μετά X.next = A.next. Τι προκύπτει;'}
+  options={["A → X → B → C", "A → X → X → X … (κύκλος), και οι B, C χάνονται", "A → B → C (καμία αλλαγή)", "Σφάλμα μεταγλώττισης"]}
+  answer={1}
+>
+
+Μετά το A.next = X, το A.next **είναι** ο X. Άρα X.next = A.next κάνει τον X να δείχνει στον εαυτό του. Οι B και C δεν είναι πια προσβάσιμοι.
+
+</Quiz>
+
+<Quiz
+  id="predict-delete"
+  type="predict"
+  question="Λίστα 3 → 6 → 9 → 12. Εκτελείται prev.next = prev.next.next με prev τον κόμβο 6. Ποια είναι η λίστα;"
+  options={["3 → 6 → 12", "3 → 9 → 12", "3 → 6 → 9", "6 → 9 → 12"]}
+  answer={0}
+>
+
+Ο 6 παρακάμπτει τον επόμενό του (9): **3 → 6 → 12**.
+
+</Quiz>
+
+<Quiz
+  id="predict-push"
+  type="predict"
+  question="Κενή λίστα (head = null). Εκτελούνται push_front(1), push_front(2), push_front(3). Ποια είναι η λίστα;"
+  options={["1 → 2 → 3", "3 → 2 → 1", "3", "1"]}
+  answer={1}
+>
+
+Κάθε push_front βάζει τον νέο κόμβο **πρώτο**: **3 → 2 → 1**. Η λίστα συμπεριφέρεται σαν στοίβα.
+
+</Quiz>
+
+## Κόστος
+
+<Quiz
+  id="cost-get-loop"
+  type="complexity"
+  question="Τι κόστος έχει ο βρόχος for (int i = 0; i < n; i++) sum += list.get(i); όταν το list είναι java.util.LinkedList;"
+  options={["Θ(n)", "Θ(n log n)", "Θ(n²)", "Θ(1)"]}
+  answer={2}
+>
+
+Κάθε get(i) διασχίζει έως i κόμβους (η Java ξεκινά από την πιο κοντινή άκρη, αλλά παραμένει γραμμικό). Σύνολο **Θ(n²)**. Με for-each (iterator) γίνεται Θ(n).
+
+</Quiz>
+
+<Quiz
+  id="cost-tail"
+  type="complexity"
+  question="Απλά συνδεδεμένη λίστα με δείκτες head και tail. Ποια πράξη μένει Θ(n);"
+  options={["Προσθήκη στο τέλος", "Προσθήκη στην αρχή", "Διαγραφή του πρώτου", "Διαγραφή του τελευταίου"]}
+  answer={3}
+>
+
+Για να σβήσεις τον τελευταίο πρέπει να κάνεις τον **προτελευταίο** να δείχνει σε null, και για να τον βρεις διασχίζεις τη λίστα. Η διπλά συνδεδεμένη λίστα το κάνει Θ(1).
+
+</Quiz>
+
+<Quiz
+  id="cost-insert-middle"
+  type="complexity"
+  question="Θέλεις να βάλεις μια τιμή στη θέση n/2 μιας συνδεδεμένης λίστας, ξεκινώντας μόνο με το head. Ποιο είναι το συνολικό κόστος;"
+  options={["Θ(1)", "Θ(log n)", "Θ(n)", "Θ(n²)"]}
+  answer={2}
+>
+
+Οι εγγραφές δεικτών είναι Θ(1), αλλά πρώτα πρέπει να **φτάσεις** στη θέση: n/2 άλματα, Θ(n). Το «O(1) εισαγωγή» ισχύει μόνο όταν ήδη στέκεσαι στον κόμβο.
+
+</Quiz>
+
+## Κατανόηση
+
+<Quiz
+  id="understand-memory"
+  type="concept"
+  question="Γιατί η διάσχιση μιας λίστας 1 000 000 κόμβων είναι συνήθως πιο αργή από τη σάρωση ενός πίνακα 1 000 000 ακεραίων, αν και και οι δύο είναι Θ(n);"
+  options={[
+    "Γιατί η λίστα κάνει περισσότερες συγκρίσεις",
+    "Γιατί οι κόμβοι είναι σκόρπιοι στη μνήμη, άρα σχεδόν κάθε άλμα είναι αποτυχία της cache",
+    "Γιατί η Java δεν βελτιστοποιεί τις λίστες",
+    "Δεν ισχύει: είναι ίδιες",
+  ]}
+  answer={1}
+>
+
+Ο πίνακας διαβάζεται σειριακά (μία γραμμή cache εξυπηρετεί πολλά στοιχεία και ο prefetcher βοηθά). Η λίστα πηδά σε τυχαίες διευθύνσεις, και ο επόμενος κόμβος δεν μπορεί καν να ζητηθεί πριν διαβαστεί ο τρέχων.
+
+</Quiz>
+
+<Quiz
+  id="understand-dummy"
+  type="concept"
+  question="Τι κερδίζεις με έναν dummy κόμβο πριν από το head;"
+  options={[
+    "Ταχύτερη πρόσβαση στο k-οστό στοιχείο",
+    "Κάθε πραγματικός κόμβος αποκτά προηγούμενο, οπότε εισαγωγή και διαγραφή στο head δεν χρειάζονται ειδικό κώδικα",
+    "Λιγότερη μνήμη",
+    "Η λίστα γίνεται διπλά συνδεδεμένη",
+  ]}
+  answer={1}
+>
+
+Με dummy, «διαγραφή του πρώτου» γίνεται «διαγραφή μετά τον dummy», ίδια με κάθε άλλη. Στο τέλος επιστρέφεις `dummy.next`.
+
+</Quiz>
+
+## Interview
+
+<Quiz
+  id="interview-nth-end"
+  type="interview"
+  question="«Remove Nth Node From End» σε ένα πέρασμα: ποια είναι η ιδέα;"
+  options={[
+    "Μέτρησε το μήκος και κάνε δεύτερο πέρασμα (αυτό είναι δύο περάσματα)",
+    "Δύο δείκτες: ο fast προηγείται κατά n κόμβους· όταν φτάσει στο τέλος, ο slow είναι ακριβώς πριν από τον κόμβο προς διαγραφή (με dummy για την περίπτωση του head)",
+    "Αντέστρεψε τη λίστα",
+    "Αποθήκευσε όλους τους κόμβους σε πίνακα",
+  ]}
+  answer={1}
+>
+
+Η απόσταση fast − slow μένει n. Ο dummy κόμβος καλύπτει την περίπτωση όπου σβήνεται ο πρώτος. Θ(L) χρόνος, O(1) μνήμη.
+
+</Quiz>
+
+## Υλοποίηση
+
+<Exercise title="Διαγραφή όλων των κόμβων με τιμή x" level="easy">
+
+Σβήσε από τη λίστα όλους τους κόμβους με τιμή x και επίστρεψε το νέο head. Χρησιμοποίησε dummy κόμβο.
+
+<Solution>
+
+```java
+static Node removeAll(Node head, int x) {
+    Node dummy = new Node(0);
+    dummy.next = head;
+    Node prev = dummy;
+    while (prev.next != null) {
+        if (prev.next.value == x) prev.next = prev.next.next;  // παράκαμψη, το prev μένει
+        else prev = prev.next;
+    }
+    return dummy.next;
+}
+```
+
+Όταν σβήνεις, **δεν** προχωράς το prev: ο νέος επόμενος μπορεί επίσης να έχει τιμή x. Θ(n).
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Μέσος κόμβος" level="easy">
+
+Επίστρεψε τον μεσαίο κόμβο σε ένα πέρασμα (για άρτιο πλήθος, τον δεύτερο από τους δύο μεσαίους).
+
+<Solution>
+
+```java
+static Node middle(Node head) {
+    Node slow = head, fast = head;
+    while (fast != null && fast.next != null) {
+        slow = slow.next;          // ένα βήμα
+        fast = fast.next.next;     // δύο βήματα
+    }
+    return slow;
+}
+```
+
+Όταν ο fast φτάνει στο τέλος, ο slow έχει κάνει τα μισά βήματα. Η τεχνική αργός/γρήγορος έχει δικό της μάθημα.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Λίστα με tail και size" level="medium">
+
+Υλοποίησε μια κλάση με `addFirst`, `addLast`, `removeFirst` σε O(1), που κρατά `head`, `tail` και `size` σωστά, και για κενή λίστα.
+
+<Solution>
+
+```java
+final class SinglyList {
+    private Node head, tail;
+    private int size;
+
+    void addFirst(int v) {
+        Node n = new Node(v);
+        n.next = head;
+        head = n;
+        if (tail == null) tail = n;        // ήταν κενή
+        size++;
+    }
+
+    void addLast(int v) {
+        Node n = new Node(v);
+        if (tail == null) head = tail = n; // ήταν κενή
+        else { tail.next = n; tail = n; }
+        size++;
+    }
+
+    int removeFirst() {
+        if (head == null) throw new NoSuchElementException();
+        int v = head.value;
+        head = head.next;
+        if (head == null) tail = null;     // έμεινε κενή
+        size--;
+        return v;
+    }
+}
+```
+
+Οι δύο ειδικές περιπτώσεις (η λίστα ήταν ή έμεινε κενή) είναι τα συνηθισμένα σημεία λάθους: το tail πρέπει να ενημερώνεται μαζί με το head.
+
+</Solution>
+
+</Exercise>
+
+## Συχνά λάθη
+
+<Callout kind="mistake" title="Προχωράς τον prev μετά από διαγραφή">
+
+Σε βρόχο που σβήνει κόμβους, μετά από μια παράκαμψη ο `prev` μένει ίδιος: ο νέος επόμενος δεν έχει ελεγχθεί ακόμη.
+
+</Callout>
+
+<Callout kind="mistake" title="Χάνεις το head">
+
+Αν διασχίσεις τη λίστα μετακινώντας το ίδιο το `head` (`head = head.next`), χάνεις την αρχή της. Διάσχιζε με ένα ξεχωριστό `cur`.
+
+</Callout>

@@ -163,11 +163,13 @@ export const SECTIONS: SectionMeta[] = [
     title: "Linked Lists",
     subtitle: "Κόμβοι συνδεδεμένοι με pointers",
     lessons: [
-      L("linked-lists", "Singly Linked Lists", "Κόμβοι με τιμή και pointer στον επόμενο.", [
-        "συνδεδεμένη λίστα",
-        "LinkedList",
-        "node",
-      ]),
+      L(
+        "linked-lists",
+        "Singly Linked Lists",
+        "Κόμβοι με τιμή και pointer στον επόμενο.",
+        ["συνδεδεμένη λίστα", "LinkedList", "node", "κόμβος", "head", "next"],
+        "ready",
+      ),
       L(
         "doubly-linked-lists",
         "Doubly Linked Lists",

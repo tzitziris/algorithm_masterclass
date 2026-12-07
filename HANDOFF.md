@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-07 · κεφάλαιο 14 (matrices) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-07 · κεφάλαιο 15 (linked-lists) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -54,8 +54,13 @@ _Checkpoint: 2026-12-07 · κεφάλαιο 14 (matrices) · branch `main` · ο
   translate για κινήσεις) → `MatricesWorkspace`. Το `GridScene` ταιριάζει σε κάθε μάθημα πλέγματος (BFS σε grid, DP πίνακες).
 - **Μάθημα**: σε καθαρό isometric, μια μακριά οριζόντια σειρά δίπλα σε πλέγμα δεν χωρά καλά. Το πάτωμα 45° κρατά
   τις «οριζόντιες» έννοιες (χρόνος, μνήμη, στήλες) οριζόντιες στην οθόνη.
-- Η ενότητα **Arrays & Strings ολοκληρώθηκε**. **Επόμενο**: το πρώτο μάθημα της ενότητας «Linked Lists» (δες το id στο
-  `curriculum.ts` και στο sidebar της αναφοράς).
+- Η ενότητα **Arrays & Strings ολοκληρώθηκε**.
+- Κεφάλαιο 15 (`linked-lists`) ολοκληρώθηκε (2026-12-07): `src/lib/algorithms/linked-lists/list.ts` (`traceGet`,
+  `traceInsertAfter`, `traceDeleteAfter`, `tracePushFront`· κόμβοι με σταθερή διεύθυνση, κάθε εγγραφή δείκτη ένα βήμα) →
+  `ListScene` (πάτωμα 45° με `Block` = πάνω + μπροστινή όψη· νέος κόμβος μπροστά, διαγραμμένος πίσω· heap από κάτω) →
+  `ListWorkspace` (+ `MemoryTable`). Το `ListScene` είναι η βάση για doubly linked lists, reversal, merge, LRU.
+- **Επόμενο: Κεφάλαιο 16 — `doubly-linked-lists`**, reference `#/doubly-linked-lists/1…N`. Ιδέα: επέκτεινε το
+  `ListScene` με δεύτερο μπλοκ δείκτη (prev) αριστερά της τιμής και βέλη προς τα πίσω κάτω από τα μπροστινά.
 - Για Codex: δες `CODEX.md` (έτοιμο prompt).
 
 ## Πώς ξεκινάς (νέο session, Claude Code ή Codex)

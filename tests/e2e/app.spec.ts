@@ -1224,3 +1224,73 @@ test("matrices: mobile stage without overflow @mobile", async ({ page }) => {
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("linked lists: traverse, insert in three writes, bypass delete, push front, recap", async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/linked-lists/#step-1");
+  const scene = page.getByTestId("list-scene");
+  await expect(scene).toHaveAttribute("data-order", "8,15,23,42");
+  await expect(page.getByTestId("head-chip")).toContainText("0x24");
+  // step 2: two hops to 23
+  await page.getByTestId("timeline-node-2").click();
+  await expect(page.locator('[data-counter="hops"]')).toContainText("2");
+  await expect(scene.getByTestId("node-23")).toHaveAttribute("data-role", "compare");
+  // step 3: new node outside the list
+  await page.getByTestId("timeline-node-3").click();
+  await expect(scene).toHaveAttribute("data-order", "8,15,23,42");
+  await expect(page.getByTestId("fresh-chip")).toContainText("εκτός λίστας");
+  // step 4: its pointer is written first
+  await page.getByTestId("timeline-node-4").click();
+  await expect(scene.getByTestId("node-31")).toHaveAttribute("data-next", "0x2C");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("node.next");
+  // step 5: relinked
+  await page.getByTestId("timeline-node-5").click();
+  await expect(scene).toHaveAttribute("data-order", "8,15,31,23,42");
+  await expect(scene.getByTestId("node-15")).toHaveAttribute("data-next", "0x1C");
+  // step 6: 15 bypassed
+  await page.getByTestId("timeline-node-6").click();
+  await expect(scene).toHaveAttribute("data-order", "8,31,23,42");
+  await expect(scene.getByTestId("node-15")).toHaveAttribute("data-role", "over");
+  // step 7: push front
+  await page.getByTestId("timeline-node-7").click();
+  await expect(scene).toHaveAttribute("data-order", "4,8,31,23,42");
+  await expect(page.getByTestId("head-chip")).toContainText("0x14");
+  // step 8: recap table
+  await page.getByTestId("timeline-node-8").click();
+  await expect(page.getByTestId("cost-table")).toContainText("O(n)");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("linked lists: lab operations and validation, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/linked-lists/playground/");
+  const lab = page.getByTestId("ll-lab");
+  await expect(lab.getByTestId("lab-stats")).toContainText("8 → 15 → 31 → 23 → 42 · 2 εγγραφές");
+  await lab.getByRole("tab", { name: "push_front" }).click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("31 → 8 → 15 → 23 → 42");
+  await lab.getByRole("tab", { name: "get(k)" }).click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("1 άλματα");
+  await lab.getByLabel("Τιμές λίστας", { exact: true }).fill("1, 1");
+  await lab.getByTestId("ll-apply").click();
+  await expect(lab.getByRole("alert")).toBeVisible();
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Ο dummy κόμβος" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("linked lists: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/linked-lists/#step-4");
+  await expect(page.getByTestId("list-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

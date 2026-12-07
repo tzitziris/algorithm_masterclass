@@ -4,6 +4,7 @@ import { dcSearchText } from "./divide-and-conquer";
 import { dynSearchText } from "./dynamic-arrays";
 import { msSearchText } from "./maximum-subarray";
 import { kmpSearchText } from "./kmp";
+import { llSearchText } from "./linked-lists";
 import { mxSearchText } from "./matrices";
 import { miSearchText } from "./merge-intervals";
 import { pmSearchText } from "./pattern-matching";
@@ -29,4 +30,5 @@ export const VISUAL_SEARCH: Record<string, () => { title: string; text: string }
   "pattern-matching": pmSearchText,
   kmp: kmpSearchText,
   matrices: mxSearchText,
+  "linked-lists": llSearchText,
 };

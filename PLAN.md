@@ -44,7 +44,7 @@
 
 ### Linked Lists (`linked-lists`)
 
-- [ ] `linked-lists` — Singly Linked Lists
+- [x] `linked-lists` — Singly Linked Lists — ✅ κόμβοι-κουτιά (τιμή + δείκτης με τη διεύθυνση που κρατά) στο πάτωμα 45°, βέλη δεικτών, heap από κάτω με σύνδεσμο κόμβος → διεύθυνση, διάσχιση με cur, εισαγωγή σε τρεις εγγραφές (νέος κόμβος μπροστά από τη λίστα), διαγραφή με παράκαμψη (κόμβος πίσω από τη λίστα), push front, πίνακας μνήμης και κόστους στο πάνελ, ListLab (2026-12-07)
 - [ ] `doubly-linked-lists` — Doubly Linked Lists
 - [ ] `fast-slow` — Fast & Slow Pointers
 - [ ] `reversing-a-list` — Reversing a List
