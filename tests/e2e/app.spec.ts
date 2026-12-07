@@ -802,3 +802,76 @@ test("sliding window: mobile stage without overflow @mobile", async ({ page }) =
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("prefix sums: naive, build, queries, update and count-k stay in sync", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/prefix-sums/#step-1");
+  const scene = page.getByTestId("prefix-scene");
+  await expect(page.getByTestId("formula-chip")).toContainText("1 + 4 + 1 + 5 = 11");
+  // step 2: build — run fills the staircase
+  await page.keyboard.press("ArrowRight");
+  await expect(scene).toHaveAttribute("data-totals", "3,4,8,9,14,23");
+  await page.getByTestId("run-toggle").click();
+  await expect(page.locator(".code-block .line.is-active")).toContainText("total[k - 1]");
+  await page.getByTestId("run-toggle").click();
+  // step 3: one subtraction
+  await page.getByTestId("timeline-node-3").click();
+  await expect(page.getByTestId("formula-chip")).toContainText("14 − 3 = 11");
+  await expect(page.getByTestId("with-totals")).toContainText("14 − 3 = 11");
+  // step 4: any stretch via i/j
+  await page.getByTestId("timeline-node-4").click();
+  await expect(page.getByTestId("formula-chip")).toContainText("23 − 8 = 15");
+  await page.getByTestId("i-prev").click();
+  await expect(page.getByTestId("i-value")).toHaveText("i = 2");
+  await expect(page.getByTestId("formula-chip")).toContainText("23 − 4 = 19");
+  // step 5: from the start — the sentinel 0
+  await page.getByTestId("timeline-node-5").click();
+  await expect(page.getByTestId("formula-chip")).toContainText("total[3] − 0 = 9");
+  // step 6: update repairs the totals after it
+  await page.getByTestId("timeline-node-6").click();
+  await expect(scene).toHaveAttribute("data-totals", "3,4,10,11,16,25");
+  await expect(page.locator("[data-counter=fixes]")).toContainText("4");
+  // step 7: count stretches with sum k
+  await page.getByTestId("timeline-node-7").click();
+  await expect(page.locator("[data-counter=found]")).toContainText("3");
+  await page.getByTestId("k-next").click();
+  await expect(page.getByTestId("k-value")).toHaveText("k = 6");
+  await expect(page.locator("[data-counter=found]")).toContainText("2");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("prefix sums: lab queries and count, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/prefix-sums/playground/");
+  const lab = page.getByTestId("ps-lab");
+  await expect(lab.getByTestId("lab-stats")).toContainText("άθροισμα [2, 5] = 19");
+  await lab.getByLabel("Είσοδος").fill("1, 1, 1, 1");
+  await lab.getByLabel("Αρχή i").fill("0");
+  await lab.getByLabel("Τέλος j").fill("3");
+  await lab.getByTestId("ps-apply").click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("άθροισμα [0, 3] = 4");
+  await lab.getByRole("tab", { name: "Πόσα κάνουν k" }).click();
+  await lab.getByLabel("Άθροισμα k").fill("2");
+  await lab.getByTestId("ps-apply").click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("κομμάτια με άθροισμα 2: 3");
+  await page.getByTestId("tab-theory").click();
+  await expect(
+    page.getByRole("heading", { name: "Η περίπτωση i = 0 και ο φρουρός" }),
+  ).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("prefix sums: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/prefix-sums/#step-3");
+  await expect(page.getByTestId("prefix-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

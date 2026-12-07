@@ -1,0 +1,223 @@
+Ερωτήσεις κατανόησης, πρόβλεψης, υλοποίησης και interview. Οι απαντήσεις αποθηκεύονται τοπικά· οι λύσεις εμφανίζονται μόνο όταν τις ζητήσεις.
+
+## Πρόβλεψη
+
+<Quiz
+  id="predict-totals"
+  type="predict"
+  question="Ποια είναι τα τρέχοντα σύνολα του [2, 5, 1, 3];"
+  options={["[2, 5, 1, 3]", "[2, 7, 8, 11]", "[2, 7, 6, 4]", "[11, 9, 4, 3]"]}
+  answer={1}
+>
+
+2, 2 + 5 = 7, 7 + 1 = 8, 8 + 3 = **11**.
+
+</Quiz>
+
+<Quiz
+  id="predict-query"
+  type="predict"
+  question="total = [4, 6, 13, 15, 20]. Πόσο είναι το άθροισμα των κελιών 2 έως 4;"
+  options={["14", "16", "20", "7"]}
+  answer={0}
+>
+
+total[4] − total[1] = 20 − 6 = **14**.
+
+</Quiz>
+
+<Quiz
+  id="predict-update"
+  type="predict"
+  question="Σε πίνακα 10 στοιχείων αλλάζει το a[3]. Πόσα totals πρέπει να διορθωθούν;"
+  options={["1", "3", "7", "10"]}
+  answer={2}
+>
+
+Τα total[3] έως total[9]: **7**. Όσο πιο μπροστά η αλλαγή, τόσο περισσότερα.
+
+</Quiz>
+
+<Quiz
+  id="predict-count"
+  type="predict"
+  question="Πόσα κομμάτια του [1, 2, 3] έχουν άθροισμα 3;"
+  options={["1", "2", "3", "0"]}
+  answer={1}
+>
+
+[1, 2] και [3]: **2**. Με τα σύνολα [1, 3, 6]: για j = 1 το 3 − 3 = 0 υπάρχει (φρουρός), για j = 2 το 6 − 3 = 3 υπάρχει (total[1]).
+
+</Quiz>
+
+## Κόστος
+
+<Quiz
+  id="cost-many-queries"
+  type="complexity"
+  question="n = 10⁵ στοιχεία, q = 10⁵ ερωτήσεις αθροίσματος. Ποιο είναι το κόστος χωρίς και με prefix sums (χειρότερη περίπτωση);"
+  options={["Θ(n·q) και Θ(n + q)", "Θ(n + q) και Θ(n·q)", "Θ(q log n) και Θ(q)", "Ίδιο"]}
+  answer={0}
+>
+
+Χωρίς: κάθε ερώτηση έως n προσθέσεις, **10¹⁰**. Με: n για το χτίσιμο + 1 ανά ερώτηση, **2·10⁵**.
+
+</Quiz>
+
+<Quiz
+  id="cost-updates"
+  type="complexity"
+  question="Ερωτήσεις και ενημερώσεις εναλλάσσονται συνεχώς. Ποια δομή ταιριάζει;"
+  options={["Prefix sums", "Fenwick tree ή segment tree", "Ταξινομημένος πίνακας", "HashMap"]}
+  answer={1}
+>
+
+Τα prefix sums κάνουν την ενημέρωση Θ(n). Ένα Fenwick tree δίνει Θ(log n) και στα δύο.
+
+</Quiz>
+
+## Κατανόηση
+
+<Quiz
+  id="concept-negatives"
+  type="concept"
+  question="Γιατί το «κομμάτια με άθροισμα k» λύνεται με prefix sums ακόμη και με αρνητικούς, ενώ το sliding window όχι;"
+  options={["Γιατί οι αρνητικοί αγνοούνται", "Γιατί δεν χρειάζεται μονοτονία: ρωτάμε απλώς αν υπάρχει προηγούμενο σύνολο με συγκεκριμένη τιμή", "Γιατί ο χάρτης ταξινομεί τα σύνολα", "Δεν λύνεται"]}
+  answer={1}
+>
+
+Το sliding window βασίζεται στο ότι το μίκρεμα μειώνει το άθροισμα. Τα prefix sums μετατρέπουν το πρόβλημα σε αναζήτηση ισότητας, που δεν νοιάζεται για πρόσημα.
+
+</Quiz>
+
+<Quiz
+  id="concept-sentinel"
+  type="concept"
+  question="Με πίνακα P n + 1 θέσεων (P[0] = 0, P[k+1] = P[k] + a[k]), πώς γράφεται το άθροισμα a[i..j];"
+  options={["P[j] − P[i]", "P[j + 1] − P[i]", "P[j + 1] − P[i − 1]", "P[j] − P[i − 1]"]}
+  answer={1}
+>
+
+Το P[j + 1] περιέχει τα a[0..j], το P[i] τα a[0..i−1]: **P[j + 1] − P[i]**, χωρίς ειδική περίπτωση για i = 0.
+
+</Quiz>
+
+## Interview
+
+<Quiz
+  id="interview-subarray-k"
+  type="interview"
+  question="«Subarray sum equals k» με αρνητικούς αριθμούς. Ποια είναι η αναμενόμενη λύση;"
+  options={["Sliding window, Θ(n)", "Prefix sums + HashMap με {0: 1}, Θ(n)", "Δύο for, Θ(n²) αρκεί", "Ταξινόμηση + two pointers"]}
+  answer={1}
+>
+
+Για κάθε θέση μετράς πόσα προηγούμενα σύνολα ισούνται με `total − k`. Η ταξινόμηση θα χάλαγε τη συνέχεια των κομματιών.
+
+</Quiz>
+
+<Quiz
+  id="interview-overflow"
+  type="interview"
+  question="Τιμές int έως 10⁹, n = 2·10⁵. Τι τύπο χρησιμοποιείς για τα σύνολα στη Java;"
+  options={["int", "long", "double", "short"]}
+  answer={1}
+>
+
+Το σύνολο φτάνει 2·10¹⁴, πολύ πάνω από το όριο του int (~2,1·10⁹). Το double χάνει ακρίβεια σε μεγάλους ακεραίους: **long**.
+
+</Quiz>
+
+## Υλοποίηση
+
+<Exercise title="Δείκτης ισορροπίας" level="easy">
+
+Βρες τη θέση i όπου το άθροισμα αριστερά της ισούται με το άθροισμα δεξιά της (χωρίς το a[i]), ή −1. Θ(n), Θ(1) επιπλέον μνήμη.
+
+<Solution>
+
+```java
+static int pivotIndex(int[] a) {
+    long total = 0, left = 0;
+    for (int x : a) total += x;
+    for (int i = 0; i < a.length; i++) {
+        if (left == total - left - a[i]) return i;
+        left += a[i];
+    }
+    return -1;
+}
+```
+
+Το `left` είναι το τρέχον σύνολο· το δεξί άθροισμα βγαίνει από το συνολικό με αφαίρεση.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Γινόμενο όλων εκτός του εαυτού" level="medium">
+
+Επίστρεψε πίνακα όπου out[i] = γινόμενο όλων των a[j] με j ≠ i, **χωρίς διαίρεση**, σε Θ(n).
+
+<Solution>
+
+Ένα «prefix» γινόμενο από αριστερά και ένα «suffix» από δεξιά:
+
+```java
+static int[] productExceptSelf(int[] a) {
+    int n = a.length;
+    int[] out = new int[n];
+    out[0] = 1;
+    for (int i = 1; i < n; i++) out[i] = out[i - 1] * a[i - 1];   // γινόμενο αριστερά
+    int right = 1;
+    for (int i = n - 1; i >= 0; i--) { out[i] *= right; right *= a[i]; }  // επί γινόμενο δεξιά
+    return out;
+}
+```
+
+Η ίδια ιδέα με τα prefix sums, με άλλη πράξη.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="2D άθροισμα ορθογωνίου" level="medium">
+
+Γράψε κλάση `Matrix2D` με κατασκευαστή που προϋπολογίζει και `int sum(int r1, int c1, int r2, int c2)` σε Θ(1).
+
+<Solution>
+
+```java
+class Matrix2D {
+    private final long[][] S;  // S[r+1][c+1] = άθροισμα του (0,0)..(r,c), με φρουρούς
+    Matrix2D(int[][] m) {
+        int R = m.length, C = m[0].length;
+        S = new long[R + 1][C + 1];
+        for (int r = 0; r < R; r++)
+            for (int c = 0; c < C; c++)
+                S[r + 1][c + 1] = m[r][c] + S[r][c + 1] + S[r + 1][c] - S[r][c];
+    }
+    long sum(int r1, int c1, int r2, int c2) {
+        return S[r2 + 1][c2 + 1] - S[r1][c2 + 1] - S[r2 + 1][c1] + S[r1][c1];
+    }
+}
+```
+
+Inclusion–exclusion: αφαιρείς δύο λωρίδες και ξαναπροσθέτεις τη γωνία που αφαιρέθηκε δύο φορές.
+
+</Solution>
+
+</Exercise>
+
+## Συχνά λάθη
+
+<Callout kind="mistake" title="Ανάμειξη inclusive και φρουρού">
+
+Αν ο πίνακας έχει φρουρό (n + 1 θέσεις), το άθροισμα είναι P[j + 1] − P[i]· αν όχι, total[j] − total[i − 1]. Η ανάμειξη των δύο δίνει off-by-one.
+
+</Callout>
+
+<Callout kind="mistake" title="Prefix sums με τιμές που αλλάζουν">
+
+Αν ο πίνακας ενημερώνεται, τα σύνολα πρέπει να ξαναχτιστούν ή να διορθωθούν από το σημείο της αλλαγής και μετά.
+
+</Callout>

@@ -4,6 +4,7 @@ import { BigOVisual } from "./BigOVisual";
 import { DivideVisual } from "./DivideVisual";
 import { DynamicVisual } from "./DynamicVisual";
 import { MemoryVisual } from "./MemoryVisual";
+import { PrefixVisual } from "./PrefixVisual";
 import { RecursionVisual } from "./RecursionVisual";
 import { SlidingWindowVisual } from "./SlidingWindowVisual";
 import { TwoPointersVisual } from "./TwoPointersVisual";
@@ -21,4 +22,5 @@ export const VISUALS: Record<string, ComponentType> = {
   "dynamic-arrays": DynamicVisual,
   "two-pointers": TwoPointersVisual,
   "sliding-window": SlidingWindowVisual,
+  "prefix-sums": PrefixVisual,
 };

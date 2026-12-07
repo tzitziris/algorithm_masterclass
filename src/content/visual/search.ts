@@ -3,6 +3,7 @@ import { bigOSearchText } from "./big-o";
 import { dcSearchText } from "./divide-and-conquer";
 import { dynSearchText } from "./dynamic-arrays";
 import { memorySearchText } from "./memory";
+import { psSearchText } from "./prefix-sums";
 import { recursionSearchText } from "./recursion";
 import { swSearchText } from "./sliding-window";
 import { tpSearchText } from "./two-pointers";
@@ -17,4 +18,5 @@ export const VISUAL_SEARCH: Record<string, () => { title: string; text: string }
   "dynamic-arrays": dynSearchText,
   "two-pointers": tpSearchText,
   "sliding-window": swSearchText,
+  "prefix-sums": psSearchText,
 };

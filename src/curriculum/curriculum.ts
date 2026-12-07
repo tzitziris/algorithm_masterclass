@@ -114,10 +114,13 @@ export const SECTIONS: SectionMeta[] = [
         ["κυλιόμενο παράθυρο", "συρόμενο παράθυρο", "υποσυμβολοσειρά", "k διαδοχικά"],
         "ready",
       ),
-      L("prefix-sums", "Prefix Sums", "Προϋπολογισμένα αθροίσματα για ερωτήματα εύρους σε O(1).", [
-        "αθροίσματα προθέματος",
-        "range sum",
-      ]),
+      L(
+        "prefix-sums",
+        "Prefix Sums",
+        "Προϋπολογισμένα αθροίσματα για ερωτήματα εύρους σε O(1).",
+        ["αθροίσματα προθέματος", "range sum", "τρέχον σύνολο", "subarray sum equals k"],
+        "ready",
+      ),
       L("maximum-subarray", "Maximum Subarray", "Ο αλγόριθμος του Kadane.", [
         "Kadane",
         "μέγιστο υποπίνακα",
