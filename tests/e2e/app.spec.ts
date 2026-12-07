@@ -1086,3 +1086,75 @@ test("pattern matching: mobile stage without overflow @mobile", async ({ page })
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("kmp: miss, fallback with known prefix, chain of fallbacks, table build, linear cost", async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/kmp/#step-2");
+  const scene = page.getByTestId("match-scene");
+  await expect(scene).toHaveAttribute("data-verdict", "miss");
+  await expect(page.locator('[data-counter="comparisons"]')).toContainText("5");
+  // step 3: jump +2 with two known letters, lps[3] highlighted
+  await page.getByTestId("timeline-node-3").click();
+  await expect(scene).toHaveAttribute("data-at", "2");
+  await expect(page.getByTestId("shift-chip")).toHaveText("άλμα +2");
+  await expect(page.getByTestId("known-chip")).toContainText("2");
+  await expect(page.getByTestId("lps-table").locator("[data-active=true]")).toHaveAttribute(
+    "data-cell",
+    "3",
+  );
+  await expect(page.locator(".code-block .line.is-active")).toContainText("lps[j - 1]");
+  // step 5: chain of fallbacks ends at 5
+  await page.getByTestId("timeline-node-5").click();
+  await expect(scene).toHaveAttribute("data-at", "5");
+  await expect(scene.locator('[data-slot="3"]')).toHaveAttribute("data-tried", "");
+  // step 6: found with 13 (naive 18)
+  await page.getByTestId("timeline-node-6").click();
+  await expect(page.getByTestId("found-at")).toContainText("5");
+  await expect(page.locator('[data-counter="comparisons"]')).toContainText("13");
+  await expect(page.getByTestId("naive-count")).toContainText("18");
+  // step 7: the table is built under the letters
+  await page.getByTestId("timeline-node-7").click();
+  await expect(page.getByTestId("lps-tile-3")).toHaveAttribute("data-value", "2");
+  await page.getByTestId("run-toggle").click();
+  await expect(page.getByTestId("lps-tile-4")).toHaveAttribute("data-value", "");
+  await page.getByTestId("run-toggle").click();
+  // step 8: worst case of the naive search
+  await page.getByTestId("timeline-node-8").click();
+  await expect(page.locator('[data-counter="comparisons"]')).toContainText("12");
+  await expect(page.getByTestId("naive-count")).toContainText("20");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("kmp: lab table and search, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/kmp/playground/");
+  const lab = page.getByTestId("kmp-lab");
+  await expect(lab.getByTestId("lab-stats")).toContainText("lps = [0, 1, 0, 1, 2, 2, 3]");
+  await lab.getByLabel("Μοτίβο", { exact: true }).fill("abababac");
+  await lab.getByLabel("Κείμενο", { exact: true }).fill("abababababac");
+  await lab.getByTestId("kmp-apply").click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("lps = [0, 0, 1, 2, 3, 4, 5, 0]");
+  await lab.getByRole("tab", { name: "Αναζήτηση" }).click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("βρέθηκε στη θέση 4");
+  await expect(lab.getByTestId("attempt-ladder")).toBeVisible();
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Γιατί O(n + m)" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("kmp: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/kmp/#step-7");
+  await expect(page.getByTestId("match-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

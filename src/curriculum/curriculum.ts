@@ -142,11 +142,13 @@ export const SECTIONS: SectionMeta[] = [
         ["αναζήτηση συμβολοσειράς", "Rabin-Karp", "string search", "κυλιόμενο hash", "indexOf"],
         "ready",
       ),
-      L("kmp", "KMP Search", "Αναζήτηση μοτίβου σε γραμμικό χρόνο με τον πίνακα αποτυχίας.", [
-        "Knuth-Morris-Pratt",
-        "failure function",
-        "LPS",
-      ]),
+      L(
+        "kmp",
+        "KMP Search",
+        "Αναζήτηση μοτίβου σε γραμμικό χρόνο με τον πίνακα αποτυχίας.",
+        ["Knuth-Morris-Pratt", "failure function", "LPS", "πίνακας πτώσης", "prefix function"],
+        "ready",
+      ),
       L("matrices", "2D Arrays", "Πίνακες δύο διαστάσεων, διάσχιση και περιστροφή.", [
         "μήτρα",
         "matrix",

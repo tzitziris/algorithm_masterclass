@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-07 · κεφάλαιο 12 (pattern-matching) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-07 · κεφάλαιο 13 (kmp) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -44,8 +44,12 @@ _Checkpoint: 2026-12-07 · κεφάλαιο 12 (pattern-matching) · branch `mai
   (κείμενο πίσω, έλκηθρο μοτίβου που γλιστρά σε ράγα, υποδοχές θέσεων αρχής, τόξο μετακίνησης/άλματος) →
   `PatternWorkspace` (+ `AttemptLadder`: μία γραμμή ανά δοκιμή, ✓/✗/γνωστό). Το `traceKmp` και το `MatchScene`
   είναι έτοιμα για το επόμενο μάθημα.
-- **Επόμενο: Κεφάλαιο 13 — `kmp` (KMP Search)**, reference `#/kmp/1…N`. Ιδέα: επαναχρησιμοποίησε `MatchScene` +
-  `traceKmp` για την αναζήτηση και φτιάξε ξεχωριστή σκηνή για το χτίσιμο του πίνακα `lps` (μοτίβο απέναντι στον εαυτό του).
+- Κεφάλαιο 13 (`kmp`) ολοκληρώθηκε (2026-12-07): `src/lib/algorithms/kmp/kmp.ts` (`traceLps`, `lpsBrute`· η
+  αναζήτηση είναι το κοινό `traceKmp`) → ξανά `MatchScene` με νέες επιλογές `names` (ονόματα chips/σειρών), `slots`
+  (υποδοχές αρχής) και `table` (πλακάκια τιμών στο πάτωμα κάτω από τα γράμματα· η ράγα μετακινείται μπροστά) →
+  `KmpWorkspace` (+ `LpsTable` στο πάνελ). Τα έγκυρα `Callout kind`: note, tip, warn, mistake, example, analogy, interview.
+- **Επόμενο: Κεφάλαιο 14 — `matrices` (2D Arrays)**, reference `#/matrices/1…N` (έλεγξε το πραγματικό id στο
+  sidebar της αναφοράς). Ιδέα: πλέγμα κύβων στο πάτωμα 45° (όπως το `PairGrid`), row-major διευθύνσεις από το `memory`.
 - Για Codex: δες `CODEX.md` (έτοιμο prompt).
 
 ## Πώς ξεκινάς (νέο session, Claude Code ή Codex)

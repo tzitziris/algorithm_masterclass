@@ -32,7 +32,19 @@ export interface Attempt {
 }
 
 export type Verdict =
-  "start" | "shift" | "match" | "miss" | "found" | "none" | "skip" | "hit" | "roll" | "jump";
+  | "start"
+  | "shift"
+  | "match"
+  | "miss"
+  | "found"
+  | "none"
+  | "skip"
+  | "hit"
+  | "roll"
+  | "jump"
+  | "fall"
+  | "zero"
+  | "done";
 
 export interface MatchState {
   text: string;
@@ -49,6 +61,10 @@ export interface MatchState {
   from?: number;
   /** Rabin–Karp hashes */
   hash?: { window: number; pattern: number };
+  /** KMP: the fallback table (null = not computed yet) */
+  table?: (number | null)[];
+  /** KMP: the table entry just written (build) or just used (search) */
+  tableAt?: number;
 }
 
 export interface MatchRun {
@@ -261,6 +277,7 @@ export function traceKmp(text: string, pattern: string): MatchRun {
     j: null,
     attempts: copyAttempts(attempts),
     found: null,
+    table: [...lps],
     ...p,
   });
   if (m === 0 || m > n) {
@@ -316,12 +333,13 @@ export function traceKmp(text: string, pattern: string): MatchRun {
     last = from;
     if (j > 0) {
       const matched = pattern.slice(0, j);
+      const used = j - 1;
       j = lps[j - 1];
       at = i - j;
       if (at + m > n) break;
       attempts.push({ at, cells: [], known: j });
       r.push({
-        state: snap({ at, verdict: "jump", from }),
+        state: snap({ at, verdict: "jump", from, tableAt: used }),
         line: "jump",
         message:
           j > 0
