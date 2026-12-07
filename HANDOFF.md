@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-06 · κεφάλαιο 7 (two-pointers) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-07 · κεφάλαιο 8 (sliding-window) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -25,8 +25,13 @@ _Checkpoint: 2026-12-06 · κεφάλαιο 7 (two-pointers) · branch `main` ·
 - Κεφάλαιο 7 (`two-pointers`) ολοκληρώθηκε (2026-12-06): `src/lib/algorithms/two-pointers/pointers.ts`
   (`tracePairSum`, `traceReverse`, `traceDedupe`) → `PointerShelf` (κύβοι ύψους ∝ τιμή, ονομασμένοι δείκτες, chip, όριο)
   και `PairGrid` (ισομετρικό + mini) → `TwoPointersWorkspace` (`shelfOf` μετατρέπει κάθε state σε ό,τι ζωγραφίζει η σκηνή).
-- **Επόμενο: Κεφάλαιο 8 — `sliding-window` (Sliding Window)**, reference `#/sliding-window/1…N`. Το `PointerShelf`
-  (δείκτες + `boundary`) είναι η φυσική σκηνή· πρόσθεσε επισήμανση διαστήματος [left, right] πάνω στο slab.
+- Κεφάλαιο 8 (`sliding-window`) ολοκληρώθηκε (2026-12-07): `src/lib/algorithms/sliding-window/window.ts`
+  (`traceFixedWindow`, `traceLongestUnique`) → `WindowShelf` (κύβοι ∝ τιμή ή χαρακτήρες, γυάλινο πλαίσιο, δείκτες, chip)
+  → `SlidingWindowWorkspace` (`sceneOf`, ράβδοι αθροισμάτων `SumBars` στο πάνελ).
+- **Μάθημα**: δεύτερες σειρές στοιχείων μέσα στη σκηνή (π.χ. στήλες αθροισμάτων) συγκρούονται εύκολα με δείκτες/chips
+  στο isometric· προτίμησε ένα κεντρικό διάγραμμα και μικρά γραφήματα στο πάνελ.
+- **Επόμενο: Κεφάλαιο 9 — `prefix-sums` (Prefix Sums)**, reference `#/prefix-sums/1…N`. Το `WindowShelf` ταιριάζει για
+  τα διαστήματα [l, r]· ο πίνακας prefix μπορεί να είναι δεύτερο slab πίσω (με προσοχή στο μάθημα παραπάνω).
 - Για Codex: δες `CODEX.md` (έτοιμο prompt).
 
 ## Πώς ξεκινάς (νέο session, Claude Code ή Codex)

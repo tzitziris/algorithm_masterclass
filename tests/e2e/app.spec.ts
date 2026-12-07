@@ -354,6 +354,8 @@ test("keyboard: skip link, shortcuts dialog, sidebar toggle", async ({ page }) =
 });
 
 test("no external network requests and no broken assets", async ({ page }) => {
+  // visits every route of every ready lesson: grows with the curriculum
+  test.setTimeout(120_000);
   const external: string[] = [];
   const failed: string[] = [];
   page.on("request", (r) => {
@@ -728,6 +730,73 @@ test("two pointers: lab with custom input and tabs", async ({ page }) => {
 test("two pointers: mobile stage without overflow @mobile", async ({ page }) => {
   await page.goto("/learn/two-pointers/#step-4");
   await expect(page.getByTestId("pointer-shelf")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});
+
+test("sliding window: build, slide, best, k and variable window stay in sync", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/sliding-window/#step-2");
+  const shelf = page.getByTestId("window-shelf");
+  await expect(shelf).toHaveAttribute("data-window", "0-2");
+  await expect(page.getByTestId("window-chip")).toContainText("sum = 13");
+  // step 3: slide — one leaves, one enters
+  await page.keyboard.press("ArrowRight");
+  await expect(shelf).toHaveAttribute("data-window", "1-3");
+  await expect(page.getByTestId("window-chip")).toContainText("13 − 4 + 1 = 10");
+  await expect(shelf.locator("[data-role=over]")).toHaveAttribute("data-index", "0");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("a[right - k]");
+  // step 5: to the end, best 17
+  await page.getByTestId("timeline-node-5").click();
+  await expect(page.locator("[data-counter=best]")).toContainText("17");
+  await expect(page.getByTestId("sums").locator("[data-sum]")).toHaveCount(5);
+  // step 6: k changes the work
+  await page.getByTestId("timeline-node-6").click();
+  await page.getByTestId("k-next").click();
+  await expect(page.getByTestId("k-value")).toHaveText("k = 4");
+  await expect(page.locator("[data-counter=ops]")).toContainText("10");
+  await expect(page.locator("[data-counter=naive]")).toContainText("16");
+  // step 7: variable window
+  await page.getByTestId("timeline-node-7").click();
+  await expect(page.locator("[data-counter=best]")).toContainText("3");
+  await page.getByTestId("text-next").click();
+  await expect(page.getByTestId("text-value")).toContainText("pwwkew");
+  await page.getByTestId("run-toggle").click();
+  await expect(page.getByTestId("ptr-left")).toBeAttached();
+  await page.getByTestId("run-toggle").click();
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("sliding window: lab with numbers and text, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/sliding-window/playground/");
+  const lab = page.getByTestId("sw-lab");
+  await expect(lab.getByTestId("lab-stats")).toContainText("καλύτερο 19");
+  await lab.getByLabel("Είσοδος").fill("1, 2, 3, 4, 5");
+  await lab.getByLabel("Πλάτος k").fill("2");
+  await lab.getByTestId("sw-apply").click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("καλύτερο 9");
+  await lab.getByRole("tab", { name: "Χωρίς επανάληψη" }).click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("μέγιστο μήκος 4");
+  await lab.getByLabel("Κείμενο").fill("abba");
+  await lab.getByTestId("sw-apply").click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("μέγιστο μήκος 2");
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Μεταβλητό παράθυρο" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("sliding window: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/sliding-window/#step-3");
+  await expect(page.getByTestId("window-shelf")).toBeInViewport();
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,
   );

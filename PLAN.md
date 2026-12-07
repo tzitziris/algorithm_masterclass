@@ -34,7 +34,7 @@
 - [x] `arrays` — Arrays — ✅ ισομετρικό μπλοκ 7 κελιών με index + διεύθυνση, άλμα a[i], γραμμική αναζήτηση, μετακινήσεις εισαγωγής/διαγραφής, append, γείτονας μνήμης όταν γεμίσει, ArrayLab (2026-12-06)
 - [x] `dynamic-arrays` — Dynamic Arrays — ✅ μία εκτέλεση σε 7 βήματα (γεμάτο μπλοκ, νέο μπλοκ @200, αντιγραφή, αλλαγή δείκτη), σκαλοπάτια κόστους ×2 / ×1.5 / +1, DynamicLab (2026-12-06)
 - [x] `two-pointers` — Two Pointers — ✅ σκάλα κύβων (ύψος ∝ τιμή), ματιές pair sum ως φέτες μίας εκτέλεσης, πλέγμα ζευγών (γραμμή/στήλη ανά ματιά), αντιστροφή, αφαίρεση διπλοτύπων, TwoPointerLab (2026-12-06)
-- [ ] `sliding-window` — Sliding Window
+- [x] `sliding-window` — Sliding Window — ✅ γυάλινο πλαίσιο παραθύρου πάνω σε σκάλα κύβων, φεύγει/μπαίνει, ράβδοι αθροισμάτων, επιλογή k με σύγκριση πράξεων, μεταβλητό παράθυρο χωρίς επανάληψη, SlidingLab (2026-12-07)
 - [ ] `prefix-sums` — Prefix Sums
 - [ ] `maximum-subarray` — Maximum Subarray
 - [ ] `merge-intervals` — Merge Intervals
