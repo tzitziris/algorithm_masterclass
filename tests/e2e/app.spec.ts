@@ -875,3 +875,69 @@ test("prefix sums: mobile stage without overflow @mobile", async ({ page }) => {
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("maximum subarray: Kadane steps, debt drop, all-negative and staircase stay in sync", async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/maximum-subarray/#step-2");
+  const scene = page.getByTestId("run-scene");
+  await expect(page.getByTestId("run-chip")).toContainText("run = 3 · best = 3");
+  // step 3: the run goes into debt and is dropped
+  await page.keyboard.press("ArrowRight");
+  await expect(scene.locator("[data-role=pit]")).toHaveCount(1);
+  await expect(page.getByTestId("col-1")).toContainText("−1 → 0");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("run = 0");
+  // step 5: a dip worth keeping, then a new best
+  await page.getByTestId("timeline-node-5").click();
+  await expect(page.getByTestId("best")).toHaveText("7");
+  await page.getByTestId("run-toggle").click();
+  await expect(page.getByTestId("run")).toBeAttached();
+  await page.getByTestId("run-toggle").click();
+  // step 6: one pass — best stretch 5, −2, 4
+  await page.getByTestId("timeline-node-6").click();
+  await expect(page.getByTestId("run-chip")).toContainText("run = 2 · best = 7");
+  await expect(scene.locator("[data-role=found][data-index]")).toHaveCount(3);
+  // step 7: all negative
+  await page.getByTestId("timeline-node-7").click();
+  await expect(page.getByTestId("best")).toHaveText("-1");
+  await expect(scene.locator("[data-role=pit]")).toHaveCount(4);
+  // step 8: the staircase gives the same answer
+  await page.getByTestId("timeline-node-8").click();
+  await expect(page.getByTestId("best")).toHaveText("7");
+  await expect(page.getByTestId("run-chip")).toContainText("P[2]");
+  await expect(page.getByTestId("run-chip")).toContainText("best = 7");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("maximum subarray: lab presets, custom input and tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/maximum-subarray/playground/");
+  const lab = page.getByTestId("ms-lab");
+  await expect(lab.getByTestId("lab-stats")).toContainText("καλύτερο 6");
+  await lab.getByRole("button", { name: "Όλα αρνητικά" }).click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("καλύτερο -2");
+  await lab.getByLabel("Είσοδος").fill("2, -1, 2, -5, 4");
+  await lab.getByTestId("ms-apply").click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("καλύτερο 4");
+  await lab.getByRole("tab", { name: "Σκάλα" }).click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("μέγιστη άνοδος 4");
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Η παγίδα: όλα αρνητικά" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("maximum subarray: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/maximum-subarray/#step-6");
+  await expect(page.getByTestId("run-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

@@ -3,6 +3,7 @@ import { ArraysVisual } from "./ArraysVisual";
 import { BigOVisual } from "./BigOVisual";
 import { DivideVisual } from "./DivideVisual";
 import { DynamicVisual } from "./DynamicVisual";
+import { MaxSubarrayVisual } from "./MaxSubarrayVisual";
 import { MemoryVisual } from "./MemoryVisual";
 import { PrefixVisual } from "./PrefixVisual";
 import { RecursionVisual } from "./RecursionVisual";
@@ -23,4 +24,5 @@ export const VISUALS: Record<string, ComponentType> = {
   "two-pointers": TwoPointersVisual,
   "sliding-window": SlidingWindowVisual,
   "prefix-sums": PrefixVisual,
+  "maximum-subarray": MaxSubarrayVisual,
 };

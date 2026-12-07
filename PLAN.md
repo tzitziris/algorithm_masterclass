@@ -36,7 +36,7 @@
 - [x] `two-pointers` — Two Pointers — ✅ σκάλα κύβων (ύψος ∝ τιμή), ματιές pair sum ως φέτες μίας εκτέλεσης, πλέγμα ζευγών (γραμμή/στήλη ανά ματιά), αντιστροφή, αφαίρεση διπλοτύπων, TwoPointerLab (2026-12-06)
 - [x] `sliding-window` — Sliding Window — ✅ γυάλινο πλαίσιο παραθύρου πάνω σε σκάλα κύβων, φεύγει/μπαίνει, ράβδοι αθροισμάτων, επιλογή k με σύγκριση πράξεων, μεταβλητό παράθυρο χωρίς επανάληψη, SlidingLab (2026-12-07)
 - [x] `prefix-sums` — Prefix Sums — ✅ σκάλα συνόλων πίσω από τις τιμές, άθροισμα = πράσινη φέτα (διαφορά υψών), φρουρός 0, επιλογή i/j, ενημέρωση O(n), κομμάτια με άθροισμα k (HashMap), PrefixLab (2026-12-07)
-- [ ] `maximum-subarray` — Maximum Subarray
+- [x] `maximum-subarray` — Maximum Subarray — ✅ στήλες dp (καλύτερο run ως εδώ) με κόκκινους λάκκους χρέους, Kadane σε φέτες μίας εκτέλεσης, all-negative παγίδα, ίδια απάντηση ως μέγιστη άνοδος της σκάλας prefix, MaxLab (2026-12-07)
 - [ ] `merge-intervals` — Merge Intervals
 - [ ] `pattern-matching` — Pattern Matching
 - [ ] `kmp` — KMP Search

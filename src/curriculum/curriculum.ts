@@ -121,10 +121,13 @@ export const SECTIONS: SectionMeta[] = [
         ["αθροίσματα προθέματος", "range sum", "τρέχον σύνολο", "subarray sum equals k"],
         "ready",
       ),
-      L("maximum-subarray", "Maximum Subarray", "Ο αλγόριθμος του Kadane.", [
-        "Kadane",
-        "μέγιστο υποπίνακα",
-      ]),
+      L(
+        "maximum-subarray",
+        "Maximum Subarray",
+        "Ο αλγόριθμος του Kadane.",
+        ["Kadane", "μέγιστο υποπίνακα", "μέγιστο άθροισμα", "dynamic programming"],
+        "ready",
+      ),
       L(
         "merge-intervals",
         "Merge Intervals",

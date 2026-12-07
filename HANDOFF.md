@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-07 · κεφάλαιο 9 (prefix-sums) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-07 · κεφάλαιο 10 (maximum-subarray) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -33,8 +33,11 @@ _Checkpoint: 2026-12-07 · κεφάλαιο 9 (prefix-sums) · branch `main` · 
 - Κεφάλαιο 9 (`prefix-sums`) ολοκληρώθηκε (2026-12-07): `src/lib/algorithms/prefix-sums/prefix.ts`
   (`traceNaiveSum`, `traceBuild`, `traceQuery`, `traceUpdate`, `traceCountK`) → `PrefixScene` (τιμές μπροστά, σκάλα
   συνόλων πίσω με φρουρό, φέτα διαφοράς, στάθμη) → `PrefixWorkspace` (επιλογή i/j και k).
-- **Επόμενο: Κεφάλαιο 10 — `maximum-subarray` (Maximum Subarray / Kadane)**, reference `#/maximum-subarray/1…N`.
-  Η σκάλα του `PrefixScene` (με αρνητικές τιμές) δείχνει ωραία ότι το καλύτερο κομμάτι = μέγιστη άνοδος της σκάλας.
+- Κεφάλαιο 10 (`maximum-subarray`) ολοκληρώθηκε (2026-12-07): `src/lib/algorithms/maximum-subarray/kadane.ts`
+  (`traceKadane`, `traceRise`) → `RunScene` (γενική σκηνή: τιμές μπροστά + στήλες πίσω με φέτα/λάκκο/στάθμη) →
+  `MaxSubarrayWorkspace` (`sceneOf`). Το `RunScene` είναι επαναχρησιμοποιήσιμο για κάθε «πίνακας + πίνακας dp».
+- **Επόμενο: Κεφάλαιο 11 — `merge-intervals` (Merge Intervals)**, reference `#/merge-intervals/1…N`. Ιδέα: διαστήματα
+  ως ισομετρικές «σανίδες» πάνω σε άξονα, ταξινόμηση και συγχώνευση με ένα πέρασμα.
 - Για Codex: δες `CODEX.md` (έτοιμο prompt).
 
 ## Πώς ξεκινάς (νέο session, Claude Code ή Codex)
