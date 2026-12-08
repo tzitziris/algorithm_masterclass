@@ -2,18 +2,27 @@
 
 import { useMemo } from "react";
 import { ARR_TONES, type CubeRole } from "@/components/viz/arrays/ArrayShelf";
-import type { IsoTone } from "@/components/viz/iso/IsoBlock";
 import { IsoDefs } from "@/components/viz/iso/IsoDefs";
 import { StageLabel } from "@/components/viz/iso/StageLabel";
 import { useElementSize } from "@/hooks/useElementSize";
 import { hex, order, type ListState } from "@/lib/algorithms/linked-lists/list";
-import { fitCamera, project, type Camera, type Pt } from "@/lib/iso/iso";
+import { fitCamera, type Camera, type Pt } from "@/lib/iso/iso";
 import { cn } from "@/lib/utils";
+import {
+  Block,
+  DARK,
+  FLOOR_H,
+  HeapLabels,
+  HeapSlots,
+  P,
+  pts,
+  SLOT,
+  T_PTR,
+  T_SLAB,
+  type MemoryLayout,
+} from "./floor";
 
-const S2 = Math.SQRT2;
-/** t runs left → right on screen, d toward the viewer, z up */
-const P = (t: number, d: number, z = 0): Pt => project((t + d) / S2, (-t + d) / S2, z);
-const pts = (ps: Pt[]) => ps.map((p) => `${p.x},${p.y}`).join(" ");
+export type { MemoryLayout };
 
 /** node: value block + pointer block side by side along t */
 const VW = 1.0;
@@ -28,79 +37,10 @@ const FRESH_D = 2.2;
 const GONE_D = -2.7;
 /** heap strip */
 const MD = 4.9;
-const SLOT = 1.35;
 const MW = 0.85;
 const MH = 0.45;
-const FLOOR_H = 0.22;
-
-const T_PTR: IsoTone = {
-  top: "var(--surface-2)",
-  left: "var(--iso-cube-left)",
-  right: "var(--iso-cube-right)",
-  edge: "var(--iso-edge)",
-};
-const T_OTHER: IsoTone = {
-  top: "var(--surface-2)",
-  left: "var(--iso-ghost)",
-  right: "var(--iso-ghost)",
-  edge: "var(--iso-edge)",
-};
-const DARK: CubeRole[] = ["move", "compare", "found", "over", "read"];
-
-export interface MemoryLayout {
-  base: number;
-  step: number;
-  slots: number;
-  /** addresses holding unrelated data */
-  other: number[];
-}
 
 export const HEAP: MemoryLayout = { base: 0x10, step: 4, slots: 8, other: [0x20, 0x28] };
-
-/** A box on the 45° floor: front face + top face (the visible ones). */
-function Block({
-  t0,
-  t1,
-  d0,
-  d1,
-  h,
-  tone,
-  z0 = 0,
-  dashed,
-  strokeWidth = 1.3,
-}: {
-  t0: number;
-  t1: number;
-  d0: number;
-  d1: number;
-  h: number;
-  tone: IsoTone;
-  z0?: number;
-  dashed?: boolean;
-  strokeWidth?: number;
-}) {
-  const stroke = {
-    stroke: tone.edge ?? "var(--iso-edge)",
-    strokeWidth,
-    vectorEffect: "non-scaling-stroke" as const,
-    strokeLinejoin: "round" as const,
-    strokeDasharray: dashed ? "4 3" : undefined,
-  };
-  return (
-    <>
-      <polygon
-        points={pts([P(t0, d1, z0), P(t1, d1, z0), P(t1, d1, z0 + h), P(t0, d1, z0 + h)])}
-        fill={tone.left}
-        {...stroke}
-      />
-      <polygon
-        points={pts([P(t0, d0, z0 + h), P(t1, d0, z0 + h), P(t1, d1, z0 + h), P(t0, d1, z0 + h)])}
-        fill={tone.top}
-        {...stroke}
-      />
-    </>
-  );
-}
 
 export interface ListSceneProps {
   state: ListState;
@@ -194,7 +134,6 @@ export function ListScene({ state: s, memory = HEAP, testId = "list-scene" }: Li
     });
 
   const slotT = (addr: number) => memT0 + ((addr - memory.base) / memory.step) * SLOT;
-  const addrNode = new Map(s.nodes.map((n) => [n.addr, n]));
   const lastId = chain.length ? chain[chain.length - 1] : null;
 
   const drawNode = (id: string) => {
@@ -243,7 +182,7 @@ export function ListScene({ state: s, memory = HEAP, testId = "list-scene" }: Li
           dominantBaseline="central"
           fontSize={0.24}
           fontWeight={700}
-          fill={wrote ? "#3a2a00" : "#eef0f5"}
+          fill={wrote ? "#3a2a00" : "#1f232b"}
           style={{ fontFamily: "var(--font-mono)" }}
         >
           {nextAddr}
@@ -319,12 +258,7 @@ export function ListScene({ state: s, memory = HEAP, testId = "list-scene" }: Li
                 d1={ND + 0.45}
                 h={FLOOR_H}
                 z0={-FLOOR_H}
-                tone={{
-                  top: "var(--iso-slab-top)",
-                  left: "var(--iso-slab-left)",
-                  right: "var(--iso-slab-right)",
-                  edge: "var(--iso-edge)",
-                }}
+                tone={T_SLAB}
               />
               {chain.map(drawNode)}
               {arrows.filter((a) => a.id !== s.gone && a.id !== outsideFresh).map(arrowEl)}
@@ -332,94 +266,14 @@ export function ListScene({ state: s, memory = HEAP, testId = "list-scene" }: Li
               {arrows.filter((a) => a.id === outsideFresh).map(arrowEl)}
 
               {/* heap */}
-              <Block
-                t0={memT0 - 0.3}
-                t1={memT0 + memW + 0.3}
-                d0={MD - 0.3}
-                d1={MD + SLOT + 0.3}
-                h={FLOOR_H}
-                z0={-FLOOR_H}
-                tone={{
-                  top: "var(--iso-slab-top)",
-                  left: "var(--iso-slab-left)",
-                  right: "var(--iso-slab-right)",
-                  edge: "var(--iso-edge)",
-                }}
+              <HeapSlots
+                memory={memory}
+                t0={memT0}
+                d={MD}
+                nodes={s.nodes}
+                roleOf={roleOf}
+                dim={s.gone}
               />
-              {Array.from({ length: memory.slots }, (_, i) => {
-                const addr = memory.base + i * memory.step;
-                const n = addrNode.get(addr);
-                const t0 = memT0 + i * SLOT + (SLOT - MW) / 2;
-                const d0 = MD + (SLOT - MW) / 2;
-                const c = P(t0 + MW / 2, d0 + MW, MH / 2);
-                if (n) {
-                  const role = roleOf(n.id);
-                  return (
-                    <g
-                      key={`m${addr}`}
-                      data-slot={hex(addr)}
-                      data-holds={n.v}
-                      className={cn(n.id === s.gone && "opacity-60")}
-                    >
-                      <Block
-                        t0={t0}
-                        t1={t0 + MW}
-                        d0={d0}
-                        d1={d0 + MW}
-                        h={MH}
-                        tone={ARR_TONES[role]}
-                      />
-                      <text
-                        x={c.x}
-                        y={c.y}
-                        textAnchor="middle"
-                        dominantBaseline="central"
-                        fontSize={0.3}
-                        fontWeight={700}
-                        fill={DARK.includes(role) ? "#ffffff" : "#3a2a00"}
-                        style={{ fontFamily: "var(--font-mono)" }}
-                      >
-                        {n.v}
-                      </text>
-                    </g>
-                  );
-                }
-                if (memory.other.includes(addr))
-                  return (
-                    <g key={`m${addr}`} data-slot={hex(addr)} data-holds="other">
-                      <Block t0={t0} t1={t0 + MW} d0={d0} d1={d0 + MW} h={MH} tone={T_OTHER} />
-                      <text
-                        x={c.x}
-                        y={c.y}
-                        textAnchor="middle"
-                        dominantBaseline="central"
-                        fontSize={0.26}
-                        fill="var(--surface)"
-                        style={{ fontFamily: "var(--font-mono)" }}
-                      >
-                        ···
-                      </text>
-                    </g>
-                  );
-                return (
-                  <polygon
-                    key={`m${addr}`}
-                    data-slot={hex(addr)}
-                    data-holds=""
-                    points={pts([
-                      P(t0, d0, 0),
-                      P(t0 + MW, d0, 0),
-                      P(t0 + MW, d0 + MW, 0),
-                      P(t0, d0 + MW, 0),
-                    ])}
-                    fill="none"
-                    stroke="var(--iso-ghost)"
-                    strokeDasharray="3 3"
-                    strokeWidth={1.2}
-                    vectorEffect="non-scaling-stroke"
-                  />
-                );
-              })}
               {/* where each node lives */}
               {s.nodes
                 .filter((n) => pos.has(n.id))
@@ -446,31 +300,7 @@ export function ListScene({ state: s, memory = HEAP, testId = "list-scene" }: Li
             </g>
           </svg>
           <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-            {Array.from({ length: memory.slots }, (_, i) => {
-              const addr = memory.base + i * memory.step;
-              const p = toS(P(memT0 + i * SLOT + SLOT / 2, MD + SLOT + 0.3, -FLOOR_H));
-              return (
-                <div
-                  key={`ma${addr}`}
-                  className="text-muted absolute font-mono text-[10.5px] whitespace-nowrap"
-                  style={{ left: p.x, top: p.y + 2, transform: "translateX(-50%)" }}
-                >
-                  {narrow ? hex(addr).slice(2) : hex(addr)}
-                </div>
-              );
-            })}
-            {!narrow && (
-              <StageLabel
-                x={toS(P(memT0 - 0.3, MD + SLOT / 2, -FLOOR_H / 2)).x}
-                y={toS(P(memT0 - 0.3, MD + SLOT / 2, -FLOOR_H / 2)).y}
-                side="left"
-                leader={12}
-                tone="muted"
-                className="text-[11.5px]"
-              >
-                μνήμη (heap)
-              </StageLabel>
-            )}
+            <HeapLabels memory={memory} t0={memT0} d={MD} toS={toS} narrow={narrow} below />
             {s.head && pos.has(s.head) && (
               <StageLabel
                 x={toS(P(pos.get(s.head)!.t + VW / 2, pos.get(s.head)!.d + ND / 2, NH)).x}

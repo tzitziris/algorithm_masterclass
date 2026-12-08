@@ -1,0 +1,259 @@
+Ερωτήσεις κατανόησης, πρόβλεψης, υλοποίησης και interview. Οι απαντήσεις αποθηκεύονται τοπικά· οι λύσεις εμφανίζονται μόνο όταν τις ζητήσεις.
+
+## Πρόβλεψη
+
+<Quiz
+  id="predict-walk-back"
+  type="predict"
+  question="Λίστα 3 ⇄ 8 ⇄ 1 ⇄ 6. Τι τυπώνει η διάσχιση από το tail μέσω prev;"
+  options={["3, 8, 1, 6", "6, 1, 8, 3", "6, 8, 1, 3", "Μόνο 6"]}
+  answer={1}
+>
+
+Το tail είναι ο 6, και κάθε prev πηγαίνει μία θέση αριστερά: **6, 1, 8, 3**.
+
+</Quiz>
+
+<Quiz
+  id="predict-half-remove"
+  type="predict"
+  question="Λίστα A ⇄ B ⇄ C. Για να αφαιρεθεί ο B, εκτελείται μόνο το B.prev.next = B.next. Τι δίνουν οι δύο αναγνώσεις;"
+  options={[
+    "Μπροστά A → C, πίσω C ← A",
+    "Μπροστά A → C, πίσω C ← B ← A",
+    "Μπροστά A → B → C, πίσω C ← A",
+    "Και οι δύο A, B, C",
+  ]}
+  answer={1}
+>
+
+Ο A παρακάμπτει τον B μπροστά, αλλά ο C.prev δείχνει ακόμη στον B, και ο B.prev στον A. Πίσω η λίστα διαβάζεται **C ← B ← A**: η λίστα είναι ασυνεπής.
+
+</Quiz>
+
+<Quiz
+  id="predict-pop-one"
+  type="predict"
+  question="Λίστα με έναν κόμβο X (head = tail = X). Μετά το pop_back, ποια είναι η σωστή κατάσταση;"
+  options={["head = X, tail = null", "head = null, tail = X", "head = tail = null", "head = tail = X"]}
+  answer={2}
+>
+
+Το tail γίνεται X.prev = null, και επειδή η λίστα έμεινε κενή, και το head πρέπει να γίνει **null**. Αν ξεχαστεί, το head δείχνει σε κόμβο που δεν υπάρχει πια στη λίστα.
+
+</Quiz>
+
+<Quiz
+  id="predict-writes"
+  type="predict"
+  question="Πόσες εγγραφές δεικτών χρειάζεται η εισαγωγή ενός κόμβου ανάμεσα σε δύο υπάρχοντες σε διπλά συνδεδεμένη λίστα;"
+  options={["1", "2", "3", "4"]}
+  answer={3}
+>
+
+**4**: node.prev, node.next, και ένας δείκτης σε κάθε γείτονα (prev.next και next.prev). Η απλά συνδεδεμένη θέλει 2.
+
+</Quiz>
+
+## Κόστος
+
+<Quiz
+  id="cost-remove-held"
+  type="complexity"
+  question="Έχεις αναφορά σε έναν κόμβο στη μέση μιας λίστας n κόμβων. Πόσο κοστίζει η αφαίρεσή του σε απλά και σε διπλά συνδεδεμένη λίστα;"
+  options={["O(1) και O(1)", "O(n) και O(1)", "O(1) και O(n)", "O(n) και O(n)"]}
+  answer={1}
+>
+
+Η απλά συνδεδεμένη χρειάζεται τον προηγούμενο, που βρίσκεται μόνο με διάσχιση από το head: **O(n)**. Η διπλά τον έχει στο node.prev: **O(1)**.
+
+</Quiz>
+
+<Quiz
+  id="cost-remove-object"
+  type="complexity"
+  question="Πόσο κοστίζει το list.remove(Integer.valueOf(42)) σε ένα java.util.LinkedList με n στοιχεία;"
+  options={["Θ(1), γιατί είναι διπλά συνδεδεμένη", "O(n)", "O(log n)", "O(n²)"]}
+  answer={1}
+>
+
+Πρώτα πρέπει να **βρει** τον κόμβο με τιμή 42: διάσχιση O(n). Μόνο η αποσύνδεση είναι O(1). Το O(1) ισχύει όταν ήδη κρατάς τον κόμβο, π.χ. με ListIterator.remove().
+
+</Quiz>
+
+<Quiz
+  id="cost-get-middle"
+  type="complexity"
+  question="Το LinkedList.get(i) της Java ξεκινά από την πιο κοντινή άκρη. Πόσα άλματα κάνει στη χειρότερη περίπτωση για n στοιχεία;"
+  options={["1", "περίπου n/2", "n", "log n"]}
+  answer={1}
+>
+
+Η χειρότερη θέση είναι η μέση: **περίπου n/2** άλματα από οποιαδήποτε άκρη. Παραμένει O(n).
+
+</Quiz>
+
+## Κατανόηση
+
+<Quiz
+  id="understand-sentinel"
+  type="concept"
+  question="Τι κερδίζεις με δύο sentinel κόμβους (ψεύτικος πρώτος και ψεύτικος τελευταίος);"
+  options={[
+    "Ταχύτερη αναζήτηση τιμής",
+    "Κάθε πραγματικός κόμβος έχει πάντα prev και next, άρα insert/remove δεν χρειάζονται έλεγχο για head, tail ή κενή λίστα",
+    "Λιγότερη μνήμη ανά κόμβο",
+    "Η λίστα γίνεται ταξινομημένη",
+  ]}
+  answer={1}
+>
+
+Με sentinels, το remove γίνεται δύο γραμμές χωρίς κανένα if. Το κόστος: δύο επιπλέον κόμβοι για όλη τη λίστα.
+
+</Quiz>
+
+<Quiz
+  id="understand-when"
+  type="concept"
+  question="Ποια χρήση χρειάζεται πραγματικά διπλά συνδεδεμένη λίστα;"
+  options={[
+    "Μια στοίβα (push/pop στην ίδια άκρη)",
+    "Μια LRU cache που αφαιρεί οποιονδήποτε κόμβο βρει μέσω hash map και τον βάζει στην αρχή",
+    "Η σάρωση ενός αρχείου γραμμή-γραμμή",
+    "Μια λίστα που μόνο διαβάζεται με τη σειρά",
+  ]}
+  answer={1}
+>
+
+Η LRU αφαιρεί κόμβους από τη **μέση**, χωρίς να ξέρει τον προηγούμενο. Για στοίβα αρκεί απλά συνδεδεμένη λίστα (ή καλύτερα ArrayDeque).
+
+</Quiz>
+
+## Interview
+
+<Quiz
+  id="interview-lru"
+  type="interview"
+  question="«LRU Cache» με get και put σε O(1): ποιος είναι ο σχεδιασμός;"
+  options={[
+    "Ένας πίνακας ταξινομημένος κατά χρόνο χρήσης",
+    "HashMap από κλειδί σε κόμβο + διπλά συνδεδεμένη λίστα κατά σειρά χρήσης· σε κάθε get/put ο κόμβος μετακινείται στην αρχή, και όταν γεμίσει αφαιρείται ο τελευταίος",
+    "Ένα TreeMap κατά χρόνο",
+    "Μια ουρά προτεραιότητας",
+  ]}
+  answer={1}
+>
+
+Ο map δίνει τον κόμβο σε O(1), η λίστα τον αφαιρεί και τον ξαναβάζει σε O(1), και το tail (ή tail.prev με sentinel) είναι πάντα το λιγότερο πρόσφατο. Έχει δικό του μάθημα σε αυτή την ενότητα.
+
+</Quiz>
+
+## Υλοποίηση
+
+<Exercise title="pop_front και push_front" level="easy">
+
+Υλοποίησε `pushFront(int v)` και `popFront()` για λίστα με `head` και `tail` (χωρίς sentinels), σωστά και για κενή λίστα ή λίστα ενός κόμβου.
+
+<Solution>
+
+```java
+void pushFront(int v) {
+    Node node = new Node(v);
+    node.next = head;
+    if (head == null) tail = node;     // ήταν κενή
+    else head.prev = node;
+    head = node;
+}
+
+int popFront() {
+    if (head == null) throw new NoSuchElementException();
+    int v = head.value;
+    head = head.next;
+    if (head == null) tail = null;     // έμεινε κενή
+    else head.prev = null;
+    return v;
+}
+```
+
+Συμμετρικά με τα push_back/pop_back: κάθε `prev` γίνεται `next`, και το head παίζει τον ρόλο του tail.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Έλεγχος συνέπειας" level="easy">
+
+Γράψε `boolean isValid()` που ελέγχει την αναλλοίωτη ιδιότητα: για κάθε κόμβο, `x.next.prev == x`, και επιπλέον `head.prev == null`, `tail.next == null`, και ο τελευταίος κόμβος της διάσχισης από το head είναι το tail.
+
+<Solution>
+
+```java
+boolean isValid() {
+    if (head == null || tail == null) return head == tail;
+    if (head.prev != null || tail.next != null) return false;
+    Node cur = head;
+    while (cur.next != null) {
+        if (cur.next.prev != cur) return false;   // σπασμένος δείκτης prev
+        cur = cur.next;
+    }
+    return cur == tail;
+}
+```
+
+Τρέξε το μετά από κάθε πράξη σε tests: πιάνει αμέσως τα λάθη «ενημέρωσα μόνο τη μία κατεύθυνση».
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Λίστα με sentinels" level="medium">
+
+Υλοποίησε μια κλάση με δύο sentinels και τις μεθόδους `addFirst(Node)`, `remove(Node)` και `removeLast()`, χωρίς κανέναν έλεγχο για null μέσα στις πράξεις.
+
+<Solution>
+
+```java
+final class DList {
+    final Node head = new Node(0), tail = new Node(0);   // sentinels
+    DList() { head.next = tail; tail.prev = head; }
+
+    void addFirst(Node x) {
+        x.prev = head;
+        x.next = head.next;
+        head.next.prev = x;
+        head.next = x;                 // τελευταίο
+    }
+
+    void remove(Node x) {
+        x.prev.next = x.next;
+        x.next.prev = x.prev;
+    }
+
+    Node removeLast() {
+        Node x = tail.prev;
+        if (x == head) return null;    // κενή
+        remove(x);
+        return x;
+    }
+}
+```
+
+Αυτή είναι σχεδόν αυτούσια η λίστα μιας LRU cache: `addFirst` για κάθε χρήση, `removeLast` όταν γεμίσει.
+
+</Solution>
+
+</Exercise>
+
+## Συχνά λάθη
+
+<Callout kind="mistake" title="Μόνο η μία κατεύθυνση">
+
+Σε κάθε αλλαγή μέτρα τις εγγραφές: αφαίρεση 2, εισαγωγή στη μέση 4, push/pop στην άκρη 2–3. Αν μετράς λιγότερες, η λίστα έμεινε ασυνεπής.
+
+</Callout>
+
+<Callout kind="mistake" title="Ξεχασμένο tail">
+
+Όταν αφαιρείς τον τελευταίο κόμβο ή προσθέτεις μετά από αυτόν, και το tail πρέπει να αλλάξει. Οι sentinels εξαφανίζουν αυτή την περίπτωση.
+
+</Callout>

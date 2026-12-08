@@ -45,7 +45,7 @@
 ### Linked Lists (`linked-lists`)
 
 - [x] `linked-lists` — Singly Linked Lists — ✅ κόμβοι-κουτιά (τιμή + δείκτης με τη διεύθυνση που κρατά) στο πάτωμα 45°, βέλη δεικτών, heap από κάτω με σύνδεσμο κόμβος → διεύθυνση, διάσχιση με cur, εισαγωγή σε τρεις εγγραφές (νέος κόμβος μπροστά από τη λίστα), διαγραφή με παράκαμψη (κόμβος πίσω από τη λίστα), push front, πίνακας μνήμης και κόστους στο πάνελ, ListLab (2026-12-07)
-- [ ] `doubly-linked-lists` — Doubly Linked Lists
+- [x] `doubly-linked-lists` — Doubly Linked Lists — ✅ κόμβοι τριών μερών (prev | τιμή | next, με διευθύνσεις) στο πάτωμα 45°, βέλη next ψηλά / prev χαμηλά (τιρκουάζ), head + tail chips, null και στις δύο άκρες, heap από κάτω (κοινό `floor.tsx` με το `ListScene`), διάσχιση ανάποδα, κόμβος που κρατάς, αφαίρεση σε δύο εγγραφές με ενδιάμεση ασυνέπεια, push/pop back, εισαγωγή στη μέση με 4 εγγραφές, αναγνώσεις μπροστά/πίσω στο πάνελ, DListLab (2026-12-08)
 - [ ] `fast-slow` — Fast & Slow Pointers
 - [ ] `reversing-a-list` — Reversing a List
 - [ ] `merge-sorted-lists` — Merging Sorted Lists

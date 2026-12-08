@@ -174,7 +174,8 @@ export const SECTIONS: SectionMeta[] = [
         "doubly-linked-lists",
         "Doubly Linked Lists",
         "Κόμβοι με pointers και προς τις δύο κατευθύνσεις.",
-        ["διπλά συνδεδεμένη"],
+        ["διπλά συνδεδεμένη", "prev", "tail", "deque", "LinkedList"],
+        "ready",
       ),
       L(
         "fast-slow",

@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-07 · κεφάλαιο 15 (linked-lists) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-08 · κεφάλαιο 16 (doubly-linked-lists) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -59,8 +59,16 @@ _Checkpoint: 2026-12-07 · κεφάλαιο 15 (linked-lists) · branch `main` �
   `traceInsertAfter`, `traceDeleteAfter`, `tracePushFront`· κόμβοι με σταθερή διεύθυνση, κάθε εγγραφή δείκτη ένα βήμα) →
   `ListScene` (πάτωμα 45° με `Block` = πάνω + μπροστινή όψη· νέος κόμβος μπροστά, διαγραμμένος πίσω· heap από κάτω) →
   `ListWorkspace` (+ `MemoryTable`). Το `ListScene` είναι η βάση για doubly linked lists, reversal, merge, LRU.
-- **Επόμενο: Κεφάλαιο 16 — `doubly-linked-lists`**, reference `#/doubly-linked-lists/1…N`. Ιδέα: επέκτεινε το
-  `ListScene` με δεύτερο μπλοκ δείκτη (prev) αριστερά της τιμής και βέλη προς τα πίσω κάτω από τα μπροστινά.
+- Κεφάλαιο 16 (`doubly-linked-lists`) ολοκληρώθηκε (2026-12-08): `src/lib/algorithms/doubly-linked-lists/dlist.ts`
+  (`traceWalkBack`, `traceRemove`, `tracePushBack`, `tracePopBack`, `traceInsertAfter`· `forward`/`backward`/`consistent`·
+  `wrote` με `field` next/prev) → `DListScene` (κόμβοι prev | τιμή | next, βέλη next ψηλά / prev χαμηλά, head/tail chips) →
+  `DListWorkspace` (+ `DMemoryTable`, `Readings` = αναγνώσεις μπροστά/πίσω). Τα κοινά κομμάτια (`P`, `Block`, `HeapSlots`,
+  `HeapLabels`) είναι στο `src/components/viz/linked-lists/floor.tsx` και τα χρησιμοποιούν και οι δύο σκηνές.
+  Το `DListScene` είναι η βάση για το LRU Cache· το `ListScene` για fast/slow, reversal, merge.
+- **Επόμενο: Κεφάλαιο 17 — `fast-slow`** (Fast & Slow Pointers), reference `#/fast-slow/1…N` (επιβεβαίωσε το id στο
+  sidebar της αναφοράς). Πιθανή βάση: `ListScene` με δεύτερο chip δείκτη (slow/fast) και κύκλο.
+- Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο
+  build δεν συμβαίνει.
 - Για Codex: δες `CODEX.md` (έτοιμο prompt).
 
 ## Πώς ξεκινάς (νέο session, Claude Code ή Codex)

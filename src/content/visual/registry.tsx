@@ -5,6 +5,7 @@ import { DivideVisual } from "./DivideVisual";
 import { DynamicVisual } from "./DynamicVisual";
 import { IntervalsVisual } from "./IntervalsVisual";
 import { KmpVisual } from "./KmpVisual";
+import { DListVisual } from "./DListVisual";
 import { ListVisual } from "./ListVisual";
 import { MatricesVisual } from "./MatricesVisual";
 import { MaxSubarrayVisual } from "./MaxSubarrayVisual";
@@ -35,4 +36,5 @@ export const VISUALS: Record<string, ComponentType> = {
   kmp: KmpVisual,
   matrices: MatricesVisual,
   "linked-lists": ListVisual,
+  "doubly-linked-lists": DListVisual,
 };

@@ -1294,3 +1294,92 @@ test("linked lists: mobile stage without overflow @mobile", async ({ page }) => 
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("doubly linked lists: walk back, hold, two-write remove, push/pop back, four-write insert, recap", async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/doubly-linked-lists/#step-1");
+  const scene = page.getByTestId("dlist-scene");
+  await expect(scene).toHaveAttribute("data-order", "5,18,26,40");
+  await expect(page.getByTestId("head-chip")).toContainText("0x2C");
+  await expect(page.getByTestId("tail-chip")).toContainText("0x18");
+  await expect(scene.getByTestId("dnode-18")).toHaveAttribute("data-prev", "0x2C");
+  // step 2: four hops back to null, every node visited
+  await page.getByTestId("timeline-node-2").click();
+  await expect(page.locator('[data-counter="hops"]')).toContainText("4");
+  await expect(scene.getByTestId("dnode-5")).toHaveAttribute("data-role", "found");
+  // step 3: holding 18, both neighbours one read away
+  await page.getByTestId("timeline-node-3").click();
+  await expect(scene.getByTestId("dnode-18")).toHaveAttribute("data-role", "compare");
+  await expect(scene.getByTestId("dnode-26")).toHaveAttribute("data-role", "found");
+  // step 4: skipped forwards only, readings disagree
+  await page.getByTestId("timeline-node-4").click();
+  await expect(scene).toHaveAttribute("data-order", "5,26,40");
+  await expect(page.getByTestId("readings")).toHaveAttribute("data-ok", "false");
+  await expect(page.getByTestId("reading-back")).toContainText("40 ← 26 ← 18 ← 5");
+  await expect(page.getByTestId("gone-chip")).toContainText("μόνο προς τα πίσω");
+  // step 5: skipped backwards too
+  await page.getByTestId("timeline-node-5").click();
+  await expect(page.getByTestId("readings")).toHaveAttribute("data-ok", "true");
+  await expect(scene.getByTestId("dnode-26")).toHaveAttribute("data-prev", "0x2C");
+  await expect(page.getByTestId("gone-chip")).toContainText("κανείς δεν δείχνει εδώ");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("node.next.prev");
+  // step 6: push back 47
+  await page.getByTestId("timeline-node-6").click();
+  await expect(scene).toHaveAttribute("data-order", "5,26,40,47");
+  await expect(page.getByTestId("tail-chip")).toContainText("0x20");
+  // step 7: pop back
+  await page.getByTestId("timeline-node-7").click();
+  await expect(scene).toHaveAttribute("data-order", "5,26,40");
+  await expect(page.getByTestId("tail-value")).toHaveText("0x18");
+  // step 8: insert 31 after 26 with four writes; one step before the end it is visible only backwards
+  await page.getByTestId("timeline-node-8").click();
+  await expect(scene).toHaveAttribute("data-order", "5,26,31,40");
+  await expect(scene.getByTestId("dnode-40")).toHaveAttribute("data-prev", "0x10");
+  await expect(page.locator('[data-counter="writes"]')).toContainText("4");
+  await page.getByRole("button", { name: "Προηγούμενη πράξη" }).click();
+  await expect(scene).toHaveAttribute("data-order", "5,26,40");
+  await expect(page.getByTestId("fresh-chip")).toContainText("μόνο προς τα πίσω");
+  await expect(page.getByTestId("readings")).toHaveAttribute("data-ok", "false");
+  // step 9: recap
+  await page.getByTestId("timeline-node-9").click();
+  await expect(page.getByTestId("cost-table")).toContainText("αδύνατη");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("doubly linked lists: lab operations and validation, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/doubly-linked-lists/playground/");
+  const lab = page.getByTestId("dll-lab");
+  await expect(lab.getByTestId("lab-stats")).toContainText("5 ⇄ 26 ⇄ 40 · 2 εγγραφές");
+  await lab.getByRole("tab", { name: "insert_after(k)" }).click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("5 ⇄ 18 ⇄ 31 ⇄ 26 ⇄ 40 · 4 εγγραφές");
+  await lab.getByRole("tab", { name: "walk_back" }).click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("4 άλματα");
+  await lab.getByRole("tab", { name: "pop_back" }).click();
+  await lab.getByLabel("Τιμές λίστας", { exact: true }).fill("9");
+  await lab.getByTestId("dll-apply").click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("μετά: κενή");
+  await lab.getByLabel("Τιμές λίστας", { exact: true }).fill("1, 1");
+  await lab.getByTestId("dll-apply").click();
+  await expect(lab.getByRole("alert")).toBeVisible();
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Sentinel κόμβοι" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("doubly linked lists: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/doubly-linked-lists/#step-8");
+  await expect(page.getByTestId("dlist-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});
