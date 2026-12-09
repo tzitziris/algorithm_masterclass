@@ -181,7 +181,8 @@ export const SECTIONS: SectionMeta[] = [
         "fast-slow",
         "Fast & Slow Pointers",
         "Ο αλγόριθμος του Floyd για κύκλους και μέσο λίστας.",
-        ["Floyd", "χελώνα και λαγός", "cycle"],
+        ["Floyd", "χελώνα και λαγός", "cycle", "κύκλος", "μέσο λίστας", "tortoise and hare"],
+        "ready",
       ),
       L("reversing-a-list", "Reversing a List", "Αντιστροφή λίστας επί τόπου με τρεις pointers.", [
         "αντιστροφή",

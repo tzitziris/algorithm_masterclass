@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-08 · κεφάλαιο 16 (doubly-linked-lists) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-08 · κεφάλαιο 17 (fast-slow) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -65,8 +65,15 @@ _Checkpoint: 2026-12-08 · κεφάλαιο 16 (doubly-linked-lists) · branch `
   `DListWorkspace` (+ `DMemoryTable`, `Readings` = αναγνώσεις μπροστά/πίσω). Τα κοινά κομμάτια (`P`, `Block`, `HeapSlots`,
   `HeapLabels`) είναι στο `src/components/viz/linked-lists/floor.tsx` και τα χρησιμοποιούν και οι δύο σκηνές.
   Το `DListScene` είναι η βάση για το LRU Cache· το `ListScene` για fast/slow, reversal, merge.
-- **Επόμενο: Κεφάλαιο 17 — `fast-slow`** (Fast & Slow Pointers), reference `#/fast-slow/1…N` (επιβεβαίωσε το id στο
-  sidebar της αναφοράς). Πιθανή βάση: `ListScene` με δεύτερο chip δείκτη (slow/fast) και κύκλο.
+- Κεφάλαιο 17 (`fast-slow`) ολοκληρώθηκε (2026-12-08): `src/lib/algorithms/fast-slow/floyd.ts` (`traceMiddle`,
+  `traceCycle`, `traceEntry`· `shape` = μ/λ/αρχή, `gapOf` = απόσταση fast → slow μέσα στον κύκλο· ένας γύρος = ένα βήμα
+  με `slowTrail`/`fastTrail` = οι δείκτες που ακολούθησε ο καθένας) → `FSScene` (πάτωμα 45° με τα `P`/`Block` του
+  `floor.tsx`· `layoutOf`: σειρά όταν τελειώνει στο null, σχήμα ρ με δαχτυλίδι δύο σειρών όταν έχει κύκλο· πλάγια τόξα
+  για τις ακμές μπρος-πίσω, μπούκλα για κόμβο που δείχνει στον εαυτό του) → `FSWorkspace` (+ `Cursors`, `RoundsTable`).
+  Νέοι τόνοι στο `StageLabel`: `pointer` (τιρκουάζ) και `compare` (πορτοκαλί).
+- **Επόμενο: Κεφάλαιο 18 — `reversing-a-list`** (Reversing a List), reference `#/reversing-a-list/1…N` (επιβεβαίωσε το
+  id στο sidebar της αναφοράς). Πιθανή βάση: `ListScene` (κόμβοι με διευθύνσεις, κάθε εγγραφή δείκτη ένα βήμα) με τρία
+  chips prev/cur/next.
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο
   build δεν συμβαίνει.
 - Για Codex: δες `CODEX.md` (έτοιμο prompt).

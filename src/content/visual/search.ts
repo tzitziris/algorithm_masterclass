@@ -5,6 +5,7 @@ import { dynSearchText } from "./dynamic-arrays";
 import { msSearchText } from "./maximum-subarray";
 import { kmpSearchText } from "./kmp";
 import { dlSearchText } from "./doubly-linked-lists";
+import { fsSearchText } from "./fast-slow";
 import { llSearchText } from "./linked-lists";
 import { mxSearchText } from "./matrices";
 import { miSearchText } from "./merge-intervals";
@@ -33,4 +34,5 @@ export const VISUAL_SEARCH: Record<string, () => { title: string; text: string }
   matrices: mxSearchText,
   "linked-lists": llSearchText,
   "doubly-linked-lists": dlSearchText,
+  "fast-slow": fsSearchText,
 };

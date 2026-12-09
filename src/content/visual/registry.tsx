@@ -3,6 +3,7 @@ import { ArraysVisual } from "./ArraysVisual";
 import { BigOVisual } from "./BigOVisual";
 import { DivideVisual } from "./DivideVisual";
 import { DynamicVisual } from "./DynamicVisual";
+import { FastSlowVisual } from "./FastSlowVisual";
 import { IntervalsVisual } from "./IntervalsVisual";
 import { KmpVisual } from "./KmpVisual";
 import { DListVisual } from "./DListVisual";
@@ -37,4 +38,5 @@ export const VISUALS: Record<string, ComponentType> = {
   matrices: MatricesVisual,
   "linked-lists": ListVisual,
   "doubly-linked-lists": DListVisual,
+  "fast-slow": FastSlowVisual,
 };

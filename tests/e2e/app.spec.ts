@@ -1383,3 +1383,96 @@ test("doubly linked lists: mobile stage without overflow @mobile", async ({ page
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("fast & slow: middle in one pass, even length, loop, gap shrinking, meeting, loop start, recap", async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/fast-slow/#step-1");
+  const scene = page.getByTestId("fs-scene");
+  await expect(scene).toHaveAttribute("data-slow", "4");
+  await expect(scene).toHaveAttribute("data-fast", "4");
+  await expect(scene).toHaveAttribute("data-shape", "5,0");
+  await expect(page.getByTestId("head-chip")).toContainText("head");
+  // step 2: one round, slow 9 and fast 15; the shared first pointer carries both colours
+  await page.getByTestId("timeline-node-2").click();
+  await expect(scene).toHaveAttribute("data-slow", "9");
+  await expect(scene).toHaveAttribute("data-fast", "15");
+  await expect(scene.locator('[data-arrow="4"]')).toHaveAttribute("data-trail", "both");
+  // step 3: the middle
+  await page.getByTestId("timeline-node-3").click();
+  await expect(scene).toHaveAttribute("data-slow", "15");
+  await expect(page.getByTestId("fast-value")).toHaveText("30");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("return slow");
+  // step 4: six nodes, fast falls off to null, slow on the second middle
+  await page.getByTestId("timeline-node-4").click();
+  await expect(scene).toHaveAttribute("data-fast", "null");
+  await expect(scene).toHaveAttribute("data-slow", "22");
+  // step 5: the bug, drawn as a ring
+  await page.getByTestId("timeline-node-5").click();
+  await expect(scene).toHaveAttribute("data-shape", "2,4");
+  await expect(scene.getByTestId("fnode-37")).toHaveAttribute("data-next", "15");
+  await expect(page.getByTestId("shape-text")).toContainText("λ = 4");
+  // steps 6–7: the gap inside the loop goes 2 → 1
+  await page.getByTestId("timeline-node-6").click();
+  await expect(page.getByTestId("gap-badge")).toContainText("2");
+  await page.getByTestId("timeline-node-7").click();
+  await expect(page.getByTestId("gap-badge")).toContainText("1");
+  await expect(scene).toHaveAttribute("data-fast", "15");
+  // step 8: they meet on 30
+  await page.getByTestId("timeline-node-8").click();
+  await expect(scene).toHaveAttribute("data-met", "30");
+  await expect(scene.getByTestId("fnode-30")).toHaveAttribute("data-role", "met");
+  await expect(page.getByTestId("met-chip")).toContainText("συνάντηση");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("return true");
+  // step 9: second phase, they meet again at the start of the loop
+  await page.getByTestId("timeline-node-9").click();
+  await expect(scene).toHaveAttribute("data-entry", "15");
+  await expect(page.getByTestId("entry-chip")).toContainText("αρχή κύκλου");
+  await expect(page.locator('[data-round="2"]')).toContainText("15");
+  await page.getByRole("button", { name: "Προηγούμενη πράξη" }).click();
+  await expect(scene).toHaveAttribute("data-entry", "");
+  // step 10: recap
+  await page.getByTestId("timeline-node-10").click();
+  await expect(page.getByTestId("cost-table")).toContainText("HashSet");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("fast & slow: lab questions and validation, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/fast-slow/playground/");
+  const lab = page.getByTestId("fs-lab");
+  await expect(lab.getByTestId("lab-stats")).toContainText("συνάντηση στο 24 · 4 γύροι");
+  await lab.getByRole("tab", { name: "cycle_start" }).click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("αρχή κύκλου: 16 · 3 άλματα");
+  await lab.getByRole("tab", { name: "middle" }).click();
+  await expect(lab.getByTestId("middle-note")).toBeVisible();
+  await expect(lab.getByTestId("lab-stats")).toContainText("μέσο: 16");
+  await lab.getByLabel("Θέση κύκλου", { exact: true }).fill("");
+  await lab.getByLabel("Τιμές λίστας", { exact: true }).fill("1, 2, 3, 4");
+  await lab.getByTestId("fs-apply").click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("μέσο: 3 · 2 γύροι");
+  await lab.getByRole("tab", { name: "has_cycle" }).click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("κύκλος: όχι");
+  await lab.getByLabel("Θέση κύκλου", { exact: true }).fill("9");
+  await lab.getByTestId("fs-apply").click();
+  await expect(lab.getByRole("alert")).toBeVisible();
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Γιατί συναντιούνται" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("fast & slow: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/fast-slow/#step-8");
+  await expect(page.getByTestId("fs-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});
