@@ -1556,3 +1556,82 @@ test("reversing a list: mobile stage without overflow @mobile", async ({ page })
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("merging sorted lists: dummy, compare and splice, pointer already in line, rest in one write, result", async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/merge-sorted-lists/#step-1");
+  const scene = page.getByTestId("merge-scene");
+  await expect(scene).toHaveAttribute("data-merged", "");
+  await expect(scene.getByTestId("mnode-2-a")).toHaveAttribute("data-lane", "a");
+  // step 2: dummy and tail
+  await page.getByTestId("timeline-node-2").click();
+  await expect(scene).toHaveAttribute("data-tail", "dummy");
+  await expect(page.getByTestId("tail-chip")).toContainText("tail");
+  // step 3: 2 spliced in from A
+  await page.getByTestId("timeline-node-3").click();
+  await expect(scene.getByTestId("mnode-2-a")).toHaveAttribute("data-lane", "r");
+  await expect(scene).toHaveAttribute("data-a", "7");
+  await expect(scene).toHaveAttribute("data-tail", "2");
+  // step 4: 4 from B, 2 now points at 4
+  await page.getByTestId("timeline-node-4").click();
+  await expect(scene.getByTestId("mnode-4-b")).toHaveAttribute("data-lane", "r");
+  await expect(page.getByTestId("merged-so-far")).toContainText("2 → 4 → 5 → 11");
+  // step 5: 5 needs no rewiring; one move back shows the kept write
+  await page.getByTestId("timeline-node-5").click();
+  await page.getByRole("button", { name: "Προηγούμενη πράξη" }).click();
+  await expect(scene.locator('[data-link="4"]')).toHaveAttribute("data-write", "kept");
+  await expect(page.locator('[data-counter="kept"]')).toContainText("1");
+  // step 7: the rest of A in one write
+  await page.getByTestId("timeline-node-7").click();
+  await expect(scene).toHaveAttribute("data-b", "null");
+  await expect(scene.getByTestId("mnode-14-a")).toHaveAttribute("data-lane", "r");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("tail.next");
+  // step 8: the result
+  await page.getByTestId("timeline-node-8").click();
+  await expect(scene).toHaveAttribute("data-merged", "2,4,5,7,9,11,14");
+  await expect(page.getByTestId("head-chip")).toContainText("0x30");
+  await expect(page.locator('[data-counter="comparisons"]')).toContainText("6");
+  await expect(page.locator('[data-counter="writes"]')).toContainText("5");
+  // step 9: recap
+  await page.getByTestId("timeline-node-9").click();
+  await expect(page.getByTestId("cost-table")).toContainText("καμία");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("merging sorted lists: lab with ties and empty lists, validation, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/merge-sorted-lists/playground/");
+  const lab = page.getByTestId("merge-lab");
+  await expect(lab.getByTestId("lab-stats")).toContainText("1 → 2 → 3 → 3 → 3 → 8 → 9");
+  await expect(lab.getByTestId("lab-merge")).toHaveAttribute("data-merged", "1,2,3,3,3,8,9");
+  await lab.getByLabel("Λίστα A", { exact: true }).fill("1, 2, 3");
+  await lab.getByLabel("Λίστα B", { exact: true }).fill("4, 5, 6");
+  await lab.getByTestId("merge-apply").click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("3 συγκρίσεις · 2 δείκτες άλλαξαν");
+  await lab.getByLabel("Λίστα B", { exact: true }).fill("");
+  await lab.getByTestId("merge-apply").click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("1 → 2 → 3 · 0 συγκρίσεις");
+  await lab.getByLabel("Λίστα A", { exact: true }).fill("5, 1");
+  await lab.getByTestId("merge-apply").click();
+  await expect(lab.getByRole("alert")).toBeVisible();
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Ο dummy κόμβος" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("merging sorted lists: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/merge-sorted-lists/#step-6");
+  await expect(page.getByTestId("merge-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

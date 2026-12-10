@@ -11,6 +11,7 @@ import { ListVisual } from "./ListVisual";
 import { MatricesVisual } from "./MatricesVisual";
 import { MaxSubarrayVisual } from "./MaxSubarrayVisual";
 import { MemoryVisual } from "./MemoryVisual";
+import { MergeListsVisual } from "./MergeListsVisual";
 import { PatternVisual } from "./PatternVisual";
 import { PrefixVisual } from "./PrefixVisual";
 import { RecursionVisual } from "./RecursionVisual";
@@ -41,4 +42,5 @@ export const VISUALS: Record<string, ComponentType> = {
   "doubly-linked-lists": DListVisual,
   "fast-slow": FastSlowVisual,
   "reversing-a-list": ReverseVisual,
+  "merge-sorted-lists": MergeListsVisual,
 };

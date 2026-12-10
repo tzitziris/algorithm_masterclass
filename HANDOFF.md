@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-10 · κεφάλαιο 18 (reversing-a-list) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-10 · κεφάλαιο 19 (merge-sorted-lists) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -76,9 +76,14 @@ _Checkpoint: 2026-12-10 · κεφάλαιο 18 (reversing-a-list) · branch `mai
   τη σειρά τους στον πίνακα `nodes` = θέση στη σκηνή) → `RevScene` (σταθερές θέσεις, δείκτες μπρος ψηλά / πίσω από
   πάνω-πίσω, πλακίδια null, chips prev/cur/next, heap από κάτω) → `RevWorkspace` (+ `Halves`). Το `spline` μεταφέρθηκε
   στο `floor.tsx`.
-- **Επόμενο: Κεφάλαιο 19 — `merge-sorted-lists`** (Merging Sorted Lists), reference `#/merge-sorted-lists/1…N`
-  (επιβεβαίωσε το id στο sidebar της αναφοράς). Πιθανή βάση: δύο σειρές κόμβων στο πάτωμα 45° (μία ανά λίστα) και ένας
-  dummy/tail που ράβει την αποτέλεσμα· το `RevScene` (σταθερές θέσεις, βέλη προς όποια κατεύθυνση) είναι καλό σημείο εκκίνησης.
+- Κεφάλαιο 19 (`merge-sorted-lists`) ολοκληρώθηκε (2026-12-10): `src/lib/algorithms/merge-sorted-lists/merge.ts`
+  (`traceMerge` με dummy/tail, `wrote.same` = εγγραφή χωρίς αλλαγή, `col` = στήλη κάθε κόμβου στην τελική σειρά, ids
+  `a0…`/`b0…` ώστε να επιτρέπονται ίσες τιμές) → `MergeScene` (τρεις λωρίδες A / αποτέλεσμα / B, κύβοι μόνο με τιμή)
+  → `MergeWorkspace` (+ `MergeMemory`, `MergeStatus`).
+- **Επόμενο: Κεφάλαιο 20 — `lru-cache`** (LRU Cache), reference `#/lru-cache/1…N` (επιβεβαίωσε το id στο sidebar της
+  αναφοράς). Βάση: `DListScene` (κόμβοι prev | τιμή | next) + ένας hash map (πίνακας κλειδί → κόμβος) δίπλα· sentinels.
+- Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
+  επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο
   build δεν συμβαίνει.
 - Για Codex: δες `CODEX.md` (έτοιμο prompt).

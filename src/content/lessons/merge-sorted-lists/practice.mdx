@@ -1,0 +1,248 @@
+Ερωτήσεις κατανόησης, πρόβλεψης, υλοποίησης και interview. Οι απαντήσεις αποθηκεύονται τοπικά· οι λύσεις εμφανίζονται μόνο όταν τις ζητήσεις.
+
+## Πρόβλεψη
+
+<Quiz
+  id="predict-order"
+  type="predict"
+  question="A = 1 → 6 → 8 και B = 2 → 3 → 9. Με ποια σειρά μπαίνουν οι κόμβοι στο αποτέλεσμα;"
+  options={["1, 2, 3, 6, 8, 9", "1, 6, 8, 2, 3, 9", "1, 2, 6, 3, 8, 9", "2, 3, 9, 1, 6, 8"]}
+  answer={0}
+>
+
+Κάθε φορά μπαίνει ο μικρότερος από τους δύο μπροστινούς: 1 (vs 2), 2 (vs 6), 3 (vs 6), 6 (vs 9), 8 (vs 9), και στο τέλος κολλάει ό,τι έμεινε από τη B: 9. Αποτέλεσμα **1, 2, 3, 6, 8, 9**.
+
+</Quiz>
+
+<Quiz
+  id="predict-comparisons"
+  type="predict"
+  question="Στο ίδιο παράδειγμα, πόσες συγκρίσεις γίνονται;"
+  options={["3", "5", "6", "9"]}
+  answer={1}
+>
+
+Μία σύγκριση για κάθε κόμβο που μπαίνει όσο και οι δύο λίστες έχουν κόμβους: 1, 2, 3, 6, 8, δηλαδή **5**. Ο 9 κολλάει χωρίς σύγκριση.
+
+</Quiz>
+
+<Quiz
+  id="predict-writes"
+  type="predict"
+  question="A = 1 → 2 → 3, B = 4 → 5 → 6. Πόσοι δείκτες αλλάζουν πραγματικά τιμή (μετρώντας και τον δείκτη του dummy);"
+  options={["2", "3", "6", "7"]}
+  answer={0}
+>
+
+dummy → 1 (αλλαγή), 1 → 2 και 2 → 3 (ήταν ήδη έτσι), και στο τέλος 3 → 4 (από null). Μόνο **2** αλλαγές: μία στην αρχή και μία στη ραφή των δύο λιστών.
+
+</Quiz>
+
+<Quiz
+  id="predict-tie"
+  type="predict"
+  question="A = 3(α) και B = 3(β), με τη σύγκριση a.value <= b.value. Ποιο 3 μπαίνει πρώτο;"
+  options={["Το 3(α) από την A", "Το 3(β) από τη B", "Εξαρτάται από τις διευθύνσεις", "Κανένα: πετάγεται σφάλμα"]}
+  answer={0}
+>
+
+Το `<=` δίνει true στην ισοπαλία, οπότε μπαίνει πρώτα το **3(α)**. Οι ίσες τιμές κρατούν τη σειρά «πρώτα η A»: σταθερή συγχώνευση.
+
+</Quiz>
+
+## Κόστος
+
+<Quiz
+  id="cost-merge"
+  type="complexity"
+  question="Συγχώνευση λιστών μήκους n και m με dummy: χρόνος και επιπλέον μνήμη;"
+  options={["O(n · m), O(1)", "O(n + m), O(n + m)", "O(n + m), O(1)", "O(log(n + m)), O(1)"]}
+  answer={2}
+>
+
+Κάθε κόμβος μπαίνει με σταθερή δουλειά: **O(n + m)**. Οι μόνες νέες μεταβλητές είναι ο dummy και ο tail: **O(1)**.
+
+</Quiz>
+
+<Quiz
+  id="cost-k"
+  type="complexity"
+  question="Συγχωνεύεις k λίστες με N κόμβους συνολικά, χρησιμοποιώντας ένα min-heap με τις k αρχές. Πόσο κοστίζει;"
+  options={["O(N)", "O(N log k)", "O(N k)", "O(k log N)"]}
+  answer={1}
+>
+
+Κάθε ένας από τους N κόμβους βγαίνει από το heap και ο επόμενός του μπαίνει: δύο πράξεις O(log k). Σύνολο **O(N log k)**.
+
+</Quiz>
+
+## Κατανόηση
+
+<Quiz
+  id="concept-dummy"
+  type="concept"
+  question="Τι κερδίζεις με τον dummy κόμβο;"
+  options={[
+    "Ταχύτερες συγκρίσεις",
+    "Ο πρώτος κόμβος του αποτελέσματος μπαίνει με τον ίδιο τρόπο όπως όλοι (tail.next = …), χωρίς ειδική περίπτωση για το head",
+    "Λιγότερη μνήμη",
+    "Σταθερότητα στις ισοπαλίες",
+  ]}
+  answer={1}
+>
+
+Χωρίς dummy, πριν από τον πρώτο κόμβο δεν υπάρχει κανείς να γράψει `next`, οπότε χρειάζεται if για το head. Με dummy, ο βρόχος έχει μία μορφή.
+
+</Quiz>
+
+<Quiz
+  id="concept-rest"
+  type="concept"
+  question="Όταν η B αδειάσει, γιατί αρκεί μία εγγραφή για όλους τους κόμβους που έμειναν στην A;"
+  options={[
+    "Γιατί η Java τους αντιγράφει αυτόματα",
+    "Γιατί είναι ήδη ταξινομημένοι και ήδη δεμένοι μεταξύ τους, και όλοι μεγαλύτεροι ή ίσοι από τον tail",
+    "Γιατί είναι πάντα το πολύ ένας",
+    "Δεν αρκεί: χρειάζεται βρόχος",
+  ]}
+  answer={1}
+>
+
+Οι δείκτες τους ήταν σωστοί από την αρχή. Αρκεί ο tail να δείξει στον πρώτο τους.
+
+</Quiz>
+
+## Interview
+
+<Quiz
+  id="interview-sort-list"
+  type="interview"
+  question="«Sort List»: ταξινόμησε μια συνδεδεμένη λίστα σε O(n log n). Ποια είναι η καλύτερη προσέγγιση;"
+  options={[
+    "Quicksort με τυχαίο pivot",
+    "Merge sort: κόψε στη μέση με fast/slow, ταξινόμησε τα δύο μισά αναδρομικά, συγχώνευσε",
+    "Αντιγραφή σε πίνακα, Arrays.sort, ξαναχτίσιμο",
+    "Insertion sort",
+  ]}
+  answer={1}
+>
+
+Το merge sort θέλει μόνο σειριακή πρόσβαση, που η λίστα έχει, και η συγχώνευση λιστών δεν θέλει βοηθητικό πίνακα. Η αντιγραφή σε πίνακα δουλεύει, αλλά με O(n) μνήμη, και ο interviewer συνήθως ζητά να την αποφύγεις.
+
+</Quiz>
+
+<Quiz
+  id="interview-merge-array"
+  type="interview"
+  question="«Merge Sorted Array»: ο nums1 έχει χώρο για m + n στοιχεία (τα πρώτα m ταξινομημένα) και ο nums2 έχει n. Συγχώνευσε επί τόπου στον nums1. Από πού ξεκινάς;"
+  options={[
+    "Από την αρχή των δύο πινάκων",
+    "Από το τέλος: γράφεις τον μεγαλύτερο στη θέση m + n − 1 και πηγαίνεις προς τα πίσω, ώστε να μη σβήσεις στοιχεία που δεν έχεις διαβάσει",
+    "Αντιγράφεις τον nums2 στο τέλος και καλείς sort",
+    "Από τη μέση",
+  ]}
+  answer={1}
+>
+
+Στους πίνακες η θέση είναι η διεύθυνση, άρα γράφοντας από την αρχή θα πατούσες πάνω σε στοιχεία του nums1. Από το τέλος, ο κενός χώρος είναι πάντα μπροστά σου: O(m + n), O(1) μνήμη.
+
+</Quiz>
+
+## Υλοποίηση
+
+<Exercise title="Συγχώνευση χωρίς dummy" level="easy">
+
+Γράψε τη συγχώνευση χωρίς dummy κόμβο. Ποιες ειδικές περιπτώσεις εμφανίζονται;
+
+<Solution>
+
+```java
+Node mergeNoDummy(Node a, Node b) {
+    if (a == null) return b;
+    if (b == null) return a;
+    Node head;
+    if (a.value <= b.value) { head = a; a = a.next; }    // ειδική περίπτωση: ο πρώτος
+    else                    { head = b; b = b.next; }
+    Node tail = head;
+    while (a != null && b != null) {
+        if (a.value <= b.value) { tail.next = a; a = a.next; }
+        else                    { tail.next = b; b = b.next; }
+        tail = tail.next;
+    }
+    tail.next = (a != null) ? a : b;
+    return head;
+}
+```
+
+Δύο ελέγχοι για κενές λίστες και ένα αντίγραφο της σύγκρισης για το head. Ο dummy τα εξαφανίζει όλα.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Merge k Sorted Lists με PriorityQueue" level="medium">
+
+Γράψε `Node mergeK(List<Node> lists)` σε O(N log k).
+
+<Solution>
+
+```java
+Node mergeK(List<Node> lists) {
+    PriorityQueue<Node> pq = new PriorityQueue<>(Comparator.comparingInt(n -> n.value));
+    for (Node h : lists) if (h != null) pq.add(h);
+    Node dummy = new Node(0), tail = dummy;
+    while (!pq.isEmpty()) {
+        Node n = pq.poll();               // ο μικρότερος από τις k αρχές
+        tail.next = n;
+        tail = n;
+        if (n.next != null) pq.add(n.next);
+    }
+    return dummy.next;
+}
+```
+
+Το heap κρατά το πολύ k κόμβους: O(k) μνήμη, και κάθε κόμβος περνά από ένα poll και ένα add.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Sort List (merge sort)" level="medium">
+
+Ταξινόμησε μια συνδεδεμένη λίστα σε O(n log n), χρησιμοποιώντας τη `merge` αυτού του μαθήματος.
+
+<Solution>
+
+```java
+Node sortList(Node head) {
+    if (head == null || head.next == null) return head;
+    Node slow = head, fast = head;
+    while (fast.next != null && fast.next.next != null) {   // πρώτος μεσαίος
+        slow = slow.next;
+        fast = fast.next.next;
+    }
+    Node second = slow.next;
+    slow.next = null;                                        // κόψε
+    return merge(sortList(head), sortList(second));
+}
+```
+
+Ο πρώτος μεσαίος εγγυάται ότι με δύο κόμβους η λίστα κόβεται σε 1 + 1 και όχι σε 2 + 0, που θα έκανε την αναδρομή ατέρμονη.
+
+</Solution>
+
+</Exercise>
+
+## Συχνά λάθη
+
+<Callout kind="mistake" title="Ο tail μένει πίσω">
+
+Μετά από κάθε `tail.next = …` πρέπει `tail = tail.next`. Αλλιώς ξαναγράφεις συνέχεια τον ίδιο δείκτη.
+
+</Callout>
+
+<Callout kind="mistake" title="< αντί για ≤">
+
+Το αποτέλεσμα είναι πάλι ταξινομημένο, αλλά οι ίσες τιμές από τη B περνούν μπροστά από της A: η συγχώνευση δεν είναι πια σταθερή.
+
+</Callout>

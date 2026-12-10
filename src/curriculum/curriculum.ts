@@ -191,9 +191,13 @@ export const SECTIONS: SectionMeta[] = [
         ["αντιστροφή", "reverse", "prev cur next", "επί τόπου", "Reverse Linked List II"],
         "ready",
       ),
-      L("merge-sorted-lists", "Merging Sorted Lists", "Συγχώνευση δύο ταξινομημένων λιστών.", [
-        "συγχώνευση",
-      ]),
+      L(
+        "merge-sorted-lists",
+        "Merging Sorted Lists",
+        "Συγχώνευση δύο ταξινομημένων λιστών.",
+        ["συγχώνευση", "merge", "dummy κόμβος", "Merge Two Sorted Lists", "merge sort"],
+        "ready",
+      ),
       L("lru-cache", "LRU Cache", "Hash map + doubly linked list για O(1) cache.", [
         "cache",
         "LinkedHashMap",
