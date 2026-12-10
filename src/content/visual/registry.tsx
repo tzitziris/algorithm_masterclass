@@ -18,6 +18,7 @@ import { PrefixVisual } from "./PrefixVisual";
 import { RecursionVisual } from "./RecursionVisual";
 import { ReverseVisual } from "./ReverseVisual";
 import { SlidingWindowVisual } from "./SlidingWindowVisual";
+import { StacksVisual } from "./StacksVisual";
 import { TwoPointersVisual } from "./TwoPointersVisual";
 
 /**
@@ -45,4 +46,5 @@ export const VISUALS: Record<string, ComponentType> = {
   "reversing-a-list": ReverseVisual,
   "merge-sorted-lists": MergeListsVisual,
   "lru-cache": LRUVisual,
+  stacks: StacksVisual,
 };

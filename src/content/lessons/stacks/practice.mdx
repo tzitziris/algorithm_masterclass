@@ -1,0 +1,250 @@
+Ερωτήσεις κατανόησης, πρόβλεψης, υλοποίησης και interview. Οι απαντήσεις αποθηκεύονται τοπικά· οι λύσεις εμφανίζονται μόνο όταν τις ζητήσεις.
+
+## Πρόβλεψη
+
+<Quiz
+  id="predict-sequence"
+  type="predict"
+  question="Άδεια στοίβα: push 3, push 8, pop, push 5, push 1, pop, pop. Τι μένει στη στοίβα (από κάτω προς τα πάνω);"
+  options={["3", "3, 5", "8", "3, 8"]}
+  answer={0}
+>
+
+Μετά το push 3, push 8, pop: [3]. Push 5, push 1: [3, 5, 1]. Δύο pop βγάζουν 1 και 5. Μένει **[3]**.
+
+</Quiz>
+
+<Quiz
+  id="predict-popped"
+  type="predict"
+  question="Στο ίδιο σενάριο, με ποια σειρά βγήκαν τα στοιχεία;"
+  options={["8, 1, 5", "8, 5, 1", "3, 8, 5", "1, 5, 8"]}
+  answer={0}
+>
+
+Πρώτο pop: 8 (ήταν στην κορυφή). Μετά, με κορυφή το 1: 1, και τέλος 5. Σειρά **8, 1, 5**.
+
+</Quiz>
+
+<Quiz
+  id="predict-reverse"
+  type="predict"
+  question="Κάνεις push τους χαρακτήρες της λέξης «ΚΑΛΟ» με τη σειρά, και μετά pop μέχρι να αδειάσει. Τι διαβάζεις;"
+  options={["ΚΑΛΟ", "ΟΛΑΚ", "ΚΟΛΑ", "ΛΟΚΑ"]}
+  answer={1}
+>
+
+Η στοίβα δίνει τα στοιχεία με την ανάποδη σειρά: **ΟΛΑΚ**. Ο πιο απλός τρόπος να αντιστρέψεις μια ακολουθία.
+
+</Quiz>
+
+<Quiz
+  id="predict-grow"
+  type="predict"
+  question="Στοίβα πάνω σε πίνακα που ξεκινά με 2 θέσεις και διπλασιάζεται όταν γεμίσει. Μετά από 5 push, πόσες θέσεις έχει ο πίνακας;"
+  options={["5", "6", "8", "10"]}
+  answer={2}
+>
+
+Γεμίζει στις 2 (γίνεται 4) και στις 4 (γίνεται 8). Η πέμπτη push βρίσκει **8** θέσεις.
+
+</Quiz>
+
+## Κόστος
+
+<Quiz
+  id="cost-push"
+  type="complexity"
+  question="Ποιο είναι το κόστος της push σε στοίβα πάνω σε δυναμικό πίνακα;"
+  options={["Πάντα O(1)", "O(1) επιμερισμένο: συνήθως O(1), O(n) όταν ο πίνακας διπλασιάζεται", "O(log n)", "O(n)"]}
+  answer={1}
+>
+
+Οι περισσότερες push είναι μία εγγραφή. Όταν ο πίνακας γεμίσει, αντιγράφονται n στοιχεία. Επειδή αυτό συμβαίνει στα 1, 2, 4, 8, …, οι συνολικές αντιγραφές είναι λιγότερες από 2n: **O(1) επιμερισμένο**.
+
+</Quiz>
+
+<Quiz
+  id="cost-search"
+  type="complexity"
+  question="Θέλεις να ελέγξεις αν το 42 υπάρχει κάπου στη στοίβα, χρησιμοποιώντας μόνο push/pop/peek. Πόσο κοστίζει στη χειρότερη περίπτωση;"
+  options={["O(1)", "O(log n)", "O(n), και πρέπει να ξαναβάλεις όσα έβγαλες", "Αδύνατο"]}
+  answer={2}
+>
+
+Πρέπει να βγάλεις στοιχεία ένα-ένα ως το 42 (ή ως τον πάτο): **O(n)**. Αν το χρειάζεσαι συχνά, η στοίβα δεν είναι η σωστή δομή.
+
+</Quiz>
+
+## Κατανόηση
+
+<Quiz
+  id="concept-callstack"
+  type="concept"
+  question="Η main() καλεί την f(), η f() καλεί την g(). Ποια συνάρτηση τελειώνει πρώτη, και γιατί αυτό είναι στοίβα;"
+  options={[
+    "Η main(), γιατί ξεκίνησε πρώτη",
+    "Η g(), γιατί ξεκίνησε τελευταία: το frame της είναι στην κορυφή και γίνεται pop πρώτο",
+    "Και οι τρεις μαζί",
+    "Εξαρτάται από τον compiler",
+  ]}
+  answer={1}
+>
+
+Η κλήση που ξεκίνησε τελευταία τελειώνει πρώτη: **LIFO**. Γι' αυτό τα frames των κλήσεων κρατιούνται σε στοίβα.
+
+</Quiz>
+
+<Quiz
+  id="concept-java"
+  type="concept"
+  question="Ποια επιλογή προτείνει η ίδια η τεκμηρίωση της Java για στοίβα;"
+  options={["java.util.Stack", "Deque (π.χ. ArrayDeque) με push/pop/peek", "Vector", "ArrayList με add/remove στο 0"]}
+  answer={1}
+>
+
+Η `Stack` είναι παλιά (κληρονομεί από το synchronized `Vector`). Η τεκμηρίωση προτείνει **`Deque`**, συνήθως `ArrayDeque`. (Το `ArrayList` με αφαίρεση από τη θέση 0 είναι O(n).)
+
+</Quiz>
+
+## Interview
+
+<Quiz
+  id="interview-minstack"
+  type="interview"
+  question="«Min Stack»: push, pop, top και getMin, όλα σε O(1). Ποια είναι η ιδέα;"
+  options={[
+    "Ταξινόμηση της στοίβας σε κάθε push",
+    "Δεύτερη στοίβα (ή ζεύγος σε κάθε στοιχείο) με το ελάχιστο μέχρι εκείνο το επίπεδο",
+    "Ένα heap δίπλα στη στοίβα",
+    "Σάρωση σε κάθε getMin",
+  ]}
+  answer={1}
+>
+
+Σε κάθε push αποθηκεύεις και το `min(x, προηγούμενο ελάχιστο)`. Όταν κάνεις pop, το ελάχιστο του επιπέδου από κάτω είναι ήδη εκεί. Όλα O(1).
+
+</Quiz>
+
+<Quiz
+  id="interview-queue"
+  type="interview"
+  question="«Implement Queue using Stacks»: πώς φτιάχνεις ουρά (FIFO) με δύο στοίβες;"
+  options={[
+    "Δεν γίνεται",
+    "Στοίβα in για τις εισαγωγές, στοίβα out για τις εξαγωγές· όταν η out αδειάσει, μεταφέρεις όλη την in σε αυτήν (αντιστρέφοντας τη σειρά)",
+    "Αντιγράφεις τη στοίβα σε κάθε dequeue",
+    "Χρησιμοποιείς μία στοίβα και peek",
+  ]}
+  answer={1}
+>
+
+Η μεταφορά αντιστρέφει τη σειρά, άρα το παλιότερο βγαίνει πρώτο. Κάθε στοιχείο μεταφέρεται μία φορά: O(1) επιμερισμένο ανά πράξη.
+
+</Quiz>
+
+## Υλοποίηση
+
+<Exercise title="Στοίβα με συνδεδεμένη λίστα" level="easy">
+
+Υλοποίησε `LinkedStack` με `push`, `pop`, `peek`, `isEmpty`, χωρίς πίνακα.
+
+<Solution>
+
+```java
+class LinkedStack {
+    private static final class Node { int value; Node next; Node(int v, Node n) { value = v; next = n; } }
+    private Node head;          // η κορυφή
+    private int size;
+
+    void push(int x) { head = new Node(x, head); size++; }
+
+    int pop() {
+        if (head == null) throw new NoSuchElementException("άδεια στοίβα");
+        int v = head.value;
+        head = head.next;
+        size--;
+        return v;
+    }
+
+    int peek() {
+        if (head == null) throw new NoSuchElementException();
+        return head.value;
+    }
+
+    boolean isEmpty() { return head == null; }
+}
+```
+
+Η κορυφή είναι το head: push = πρόσθεση στην αρχή, pop = αφαίρεση από την αρχή. O(1) χωρίς επιμερισμό.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Min Stack" level="medium">
+
+Υλοποίησε στοίβα με `push`, `pop`, `top` και `getMin`, όλα σε O(1).
+
+<Solution>
+
+```java
+class MinStack {
+    private final Deque<int[]> st = new ArrayDeque<>();   // { τιμή, ελάχιστο ως εδώ }
+
+    void push(int x) {
+        int min = st.isEmpty() ? x : Math.min(x, st.peek()[1]);
+        st.push(new int[] { x, min });
+    }
+    void pop()    { st.pop(); }
+    int top()     { return st.peek()[0]; }
+    int getMin()  { return st.peek()[1]; }
+}
+```
+
+Κάθε επίπεδο θυμάται το ελάχιστο όλων όσων είναι από κάτω του, μαζί με το ίδιο. Όταν βγαίνει, το ελάχιστο του προηγούμενου επιπέδου είναι ήδη σωστό.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Αναδρομή σε βρόχο" level="medium">
+
+Γράψε προ-διάταξη (preorder: κόμβος, αριστερό, δεξί) δυαδικού δέντρου χωρίς αναδρομή, με ρητή στοίβα.
+
+<Solution>
+
+```java
+List<Integer> preorder(TreeNode root) {
+    List<Integer> out = new ArrayList<>();
+    Deque<TreeNode> st = new ArrayDeque<>();
+    if (root != null) st.push(root);
+    while (!st.isEmpty()) {
+        TreeNode n = st.pop();
+        out.add(n.val);
+        if (n.right != null) st.push(n.right);   // δεξί πρώτα: βγαίνει τελευταίο
+        if (n.left != null) st.push(n.left);
+    }
+    return out;
+}
+```
+
+Η στοίβα κάνει ό,τι θα έκανε το call stack: κρατά «τι μένει να επισκεφθώ». Το δεξί μπαίνει πρώτο ώστε να βγει μετά το αριστερό.
+
+</Solution>
+
+</Exercise>
+
+## Συχνά λάθη
+
+<Callout kind="mistake" title="pop σε άδεια στοίβα">
+
+Έλεγξε `isEmpty()` πριν, ή χρησιμοποίησε `poll()` και χειρίσου το `null`.
+
+</Callout>
+
+<Callout kind="mistake" title="Λάθος σειρά στο push παιδιών">
+
+Αν θέλεις να επισκεφθείς πρώτα το αριστερό, το βάζεις **τελευταίο** στη στοίβα. Η στοίβα αντιστρέφει τη σειρά.
+
+</Callout>

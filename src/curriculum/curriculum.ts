@@ -212,7 +212,13 @@ export const SECTIONS: SectionMeta[] = [
     title: "Stacks & Queues",
     subtitle: "LIFO, FIFO και οι παραλλαγές τους",
     lessons: [
-      L("stacks", "Stacks", "Last-In-First-Out: push, pop, peek.", ["στοίβα", "LIFO", "Deque"]),
+      L(
+        "stacks",
+        "Stacks",
+        "Last-In-First-Out: push, pop, peek.",
+        ["στοίβα", "LIFO", "Deque", "ArrayDeque", "call stack", "push", "pop"],
+        "ready",
+      ),
       L("balanced-brackets", "Balanced Brackets", "Έλεγχος παρενθέσεων με stack.", [
         "παρενθέσεις",
         "brackets",

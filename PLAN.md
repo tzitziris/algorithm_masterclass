@@ -53,7 +53,7 @@
 
 ### Stacks & Queues (`stacks-queues`)
 
-- [ ] `stacks` — Stacks
+- [x] `stacks` — Stacks — ✅ πύργος κύβων σε βάθρο (καθαρό isometric) μέσα σε διακεκομμένο πλαίσιο = ο πίνακας από κάτω με τους αριθμούς θέσεων [0]…, δίσκος εισόδου με την επόμενη push και δίσκος εξόδου με τα δύο τελευταία pop, chips top/peek/pop/size, push, peek, pop με αντίστροφη σειρά, pop σε άδεια στοίβα (σφάλμα), διπλασιασμός του πίνακα με αντιγραφές, call stack main → render → draw, πάνελ με τις θέσεις του πίνακα, StackLab με σενάριο (2026-12-10)
 - [ ] `balanced-brackets` — Balanced Brackets
 - [ ] `queues` — Queues
 - [ ] `circular-buffer` — Circular Buffer

@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-10 · κεφάλαιο 20 (lru-cache) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-10 · κεφάλαιο 21 (stacks) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -85,8 +85,13 @@ _Checkpoint: 2026-12-10 · κεφάλαιο 20 (lru-cache) · branch `main` · �
   `LRUScene` (buckets του map πίσω, λίστα με sentinels μπροστά, κόμβος εκτός λίστας ακόμη πιο μπροστά) →
   `LRUWorkspace` (+ `CacheState`).
 - Η ενότητα **Linked Lists ολοκληρώθηκε**.
-- **Επόμενο: Κεφάλαιο 21 — `stacks`** (Stacks, ενότητα Stacks & Queues), reference: επιβεβαίωσε το id στο sidebar της
-  αναφοράς. Πιθανή βάση: ισομετρική στοίβα κύβων (δες το CALL STACK του `recursion`) ή σειρά κελιών πίνακα με top.
+- Κεφάλαιο 21 (`stacks`) ολοκληρώθηκε (2026-12-10): `src/lib/algorithms/stacks/stack.ts` (`traceStack` για σενάριο
+  push/pop/peek πάνω σε πίνακα που διπλασιάζεται· οι γραμμές είναι πλήρεις ετικέτες κώδικα, π.χ. `ps-push`, και το
+  workspace βγάζει το εύρος της συνάρτησης από το πρόθεμα· `run.before` = η αρχική κατάσταση για ομαλό παίξιμο) →
+  `StackScene` (καθαρό isometric με `IsoBlock`/`faceTextMatrix`: βάθρο, πύργος, πλαίσιο-πίνακας με θέσεις, δίσκοι
+  εισόδου/εξόδου) → `StackWorkspace` (+ `StackPanel`). Το `StackScene` ταιριάζει και για Balanced Brackets και Monotonic Stack.
+- **Επόμενο: Κεφάλαιο 22 — `balanced-brackets`** (Balanced Brackets), reference `#/balanced-brackets/1…N` (επιβεβαίωσε
+  το id). Πιθανή βάση: η συμβολοσειρά ως σειρά πλακιδίων με δείκτη i + το `StackScene` για τις ανοιχτές παρενθέσεις.
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

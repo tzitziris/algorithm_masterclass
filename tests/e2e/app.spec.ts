@@ -1714,3 +1714,76 @@ test("lru cache: mobile stage without overflow @mobile", async ({ page }) => {
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("stacks: push, peek, pop in reverse order, empty error, array growth, call stack, recap", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/stacks/#step-1");
+  const scene = page.getByTestId("stack-scene");
+  await expect(scene).toHaveAttribute("data-items", "7,15,22");
+  await expect(scene.getByTestId("item-31")).toHaveAttribute("data-where", "in");
+  await expect(page.getByTestId("top-chip")).toContainText("[2]");
+  // step 2: push 31
+  await page.getByTestId("timeline-node-2").click();
+  await expect(scene).toHaveAttribute("data-items", "7,15,22,31");
+  await expect(scene.getByTestId("item-31")).toHaveAttribute("data-where", "stack");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("data[size++]");
+  // step 3: peek
+  await page.getByTestId("timeline-node-3").click();
+  await expect(page.getByTestId("top-chip")).toContainText("peek() → 31");
+  await expect(scene).toHaveAttribute("data-items", "7,15,22,31");
+  // steps 4–5: pops come out in reverse
+  await page.getByTestId("timeline-node-4").click();
+  await expect(scene).toHaveAttribute("data-out", "31");
+  await page.getByTestId("timeline-node-5").click();
+  await expect(scene).toHaveAttribute("data-out", "31,22");
+  await expect(page.getByTestId("popped")).toHaveText("31, 22");
+  // step 6: empty, then an error
+  await page.getByTestId("timeline-node-6").click();
+  await expect(scene).toHaveAttribute("data-items", "");
+  await expect(page.getByTestId("error-chip")).toContainText("άδεια στοίβα");
+  // step 7: the array doubles
+  await page.getByTestId("timeline-node-7").click();
+  await expect(scene).toHaveAttribute("data-cap", "8");
+  await expect(page.locator('[data-counter="copies"]')).toContainText("4");
+  // step 8: call stack
+  await page.getByTestId("timeline-node-8").click();
+  await expect(scene).toHaveAttribute("data-items", "main(),render()");
+  await expect(scene).toHaveAttribute("data-out", "draw()");
+  // step 9: recap
+  await page.getByTestId("timeline-node-9").click();
+  await expect(page.getByTestId("cost-table")).toContainText("ArrayDeque");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("stacks: lab script, growth and errors, validation, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/stacks/playground/");
+  const lab = page.getByTestId("stack-lab");
+  await expect(lab.getByTestId("lab-stats")).toContainText("τελικά: 4, 9 · βγήκαν: 2, 1, 6");
+  await expect(lab.getByTestId("lab-stats")).toContainText("μεγαλώσεις: 1 · σφάλματα: 0");
+  await lab.getByLabel("Αρχικό μέγεθος πίνακα", { exact: true }).fill("1");
+  await lab.getByLabel("Πράξεις", { exact: true }).fill("push 1; push 2; push 3; pop; pop; pop; pop");
+  await lab.getByTestId("stack-apply").click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("βγήκαν: 3, 2, 1 · μεγαλώσεις: 2 · σφάλματα: 1");
+  await lab.getByLabel("Πράξεις", { exact: true }).fill("shift");
+  await lab.getByTestId("stack-apply").click();
+  await expect(lab.getByRole("alert")).toBeVisible();
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Υλοποίηση πάνω σε πίνακα" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("stacks: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/stacks/#step-7");
+  await expect(page.getByTestId("stack-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});
