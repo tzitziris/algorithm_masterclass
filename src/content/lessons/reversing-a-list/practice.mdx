@@ -1,0 +1,245 @@
+Ερωτήσεις κατανόησης, πρόβλεψης, υλοποίησης και interview. Οι απαντήσεις αποθηκεύονται τοπικά· οι λύσεις εμφανίζονται μόνο όταν τις ζητήσεις.
+
+## Πρόβλεψη
+
+<Quiz
+  id="predict-after-two"
+  type="predict"
+  question="Λίστα 1 → 2 → 3 → 4 → 5. Μετά από δύο πλήρεις γύρους του βρόχου (κράτα, γύρνα, προχώρα), πού είναι ο prev και ο cur;"
+  options={["prev = 1, cur = 2", "prev = 2, cur = 3", "prev = 3, cur = 4", "prev = 2, cur = 4"]}
+  answer={1}
+>
+
+Κάθε γύρος γυρίζει έναν κόμβο και προχωρά τους δρομείς κατά ένα. Μετά από δύο γύρους, το γυρισμένο κομμάτι είναι 2 → 1 (prev = **2**) και το ανέγγιχτο 3 → 4 → 5 (cur = **3**).
+
+</Quiz>
+
+<Quiz
+  id="predict-forgot-next"
+  type="predict"
+  question="Λίστα a → b → c. Ο βρόχος γράφει cur.next = prev χωρίς να κρατήσει πρώτα τον next, και μετά cur = cur.next. Τι επιστρέφει;"
+  options={["c → b → a", "a", "b → a", "Μπαίνει σε ατέρμονο βρόχο"]}
+  answer={1}
+>
+
+Στον πρώτο γύρο το a.next γίνεται null, οπότε cur = cur.next = null και ο βρόχος σταματά. Επιστρέφεται μόνο το **a**· οι b και c δεν τους φτάνει κανείς.
+
+</Quiz>
+
+<Quiz
+  id="predict-return"
+  type="predict"
+  question="Όταν τελειώσει ο βρόχος while (cur != null), ποιος είναι το νέο head;"
+  options={["cur", "prev", "next", "το παλιό head"]}
+  answer={1}
+>
+
+Ο cur είναι null και το παλιό head είναι πια το τέλος. Ο **prev** κρατά τον τελευταίο κόμβο που γύρισε, δηλαδή τον αρχικό τελευταίο: το νέο head.
+
+</Quiz>
+
+<Quiz
+  id="predict-between"
+  type="predict"
+  question="Λίστα 1 → 2 → 3 → 4 → 5, reverse_between με l = 1, r = 3 (από 0). Ποιο είναι το αποτέλεσμα;"
+  options={["1 → 4 → 3 → 2 → 5", "4 → 3 → 2 → 1 → 5", "1 → 2 → 4 → 3 → 5", "5 → 4 → 3 → 2 → 1"]}
+  answer={0}
+>
+
+Οι θέσεις 1..3 είναι 2, 3, 4 και γίνονται 4, 3, 2. Ο 1 (before) δείχνει στον 4, και ο 2 (πρώτος του κομματιού) δείχνει στον 5 (after): **1 → 4 → 3 → 2 → 5**.
+
+</Quiz>
+
+## Κόστος
+
+<Quiz
+  id="cost-iterative"
+  type="complexity"
+  question="Πόσο κοστίζει η επαναληπτική αντιστροφή λίστας n κόμβων σε χρόνο και επιπλέον μνήμη;"
+  options={["O(n) και O(n)", "O(n) και O(1)", "O(n log n) και O(1)", "O(n²) και O(1)"]}
+  answer={1}
+>
+
+Ένας γύρος ανά κόμβο, με σταθερή δουλειά: **O(n)**. Μόνο τρεις μεταβλητές: **O(1)**.
+
+</Quiz>
+
+<Quiz
+  id="cost-recursive"
+  type="complexity"
+  question="Και η αναδρομική εκδοχή;"
+  options={["O(n) χρόνος, O(1) μνήμη", "O(n) χρόνος, O(n) μνήμη στοίβας", "O(log n) μνήμη στοίβας", "O(n²) χρόνος"]}
+  answer={1}
+>
+
+Μία κλήση ανά κόμβο, και όλες είναι ανοιχτές ταυτόχρονα πριν αρχίσουν να επιστρέφουν: **O(n)** frames στη στοίβα. Σε πολύ μεγάλη λίστα, `StackOverflowError`.
+
+</Quiz>
+
+## Κατανόηση
+
+<Quiz
+  id="concept-invariant"
+  type="concept"
+  question="Ποια πρόταση ισχύει στην αρχή κάθε γύρου του βρόχου;"
+  options={[
+    "Ο prev και ο cur δείχνουν πάντα σε γειτονικούς κόμβους της αρχικής λίστας",
+    "Ο prev είναι το head του ήδη αντεστραμμένου κομματιού και ο cur το head του ανέγγιχτου· μαζί καλύπτουν όλη τη λίστα",
+    "Ο cur.next δείχνει πάντα στον prev",
+    "Το head δείχνει πάντα στον prev",
+  ]}
+  answer={1}
+>
+
+Αυτή είναι η αναλλοίωτη ιδιότητα. Στο τέλος το ανέγγιχτο κομμάτι είναι άδειο (cur = null), άρα ο prev κρατά όλη τη λίστα ανάποδα. (Η πρώτη επιλογή ισχύει επίσης για την αρχική λίστα, αλλά δεν αρκεί για να αποδείξει ότι το αποτέλεσμα είναι σωστό.)
+
+</Quiz>
+
+<Quiz
+  id="concept-alias"
+  type="concept"
+  question="Η μεταβλητή oldHead δείχνει στο αρχικό head. Μετά από head = reverse(head), τι διαβάζεις από το oldHead;"
+  options={["Όλη τη λίστα στην αρχική σειρά", "Όλη τη λίστα ανάποδα", "Μόνο τον αρχικό πρώτο κόμβο", "Τίποτα: είναι null"]}
+  answer={2}
+>
+
+Η αντιστροφή είναι επί τόπου: ο αρχικός πρώτος κόμβος είναι πια ο τελευταίος και δείχνει στο null. Από το oldHead διαβάζεις **μόνο αυτόν**. Όποιος κρατά παλιές αναφορές βλέπει τη νέα δομή.
+
+</Quiz>
+
+## Interview
+
+<Quiz
+  id="interview-palindrome"
+  type="interview"
+  question="«Palindrome Linked List» με O(1) μνήμη: ποιος είναι ο συνδυασμός;"
+  options={[
+    "Αντιγραφή σε πίνακα και δύο δείκτες",
+    "Στοίβα με όλες τις τιμές",
+    "Fast/slow για το μέσο, αντιστροφή του δεύτερου μισού επί τόπου, σύγκριση των δύο μισών (και, καλή πρακτική, επαναφορά)",
+    "Hash των τιμών",
+  ]}
+  answer={2}
+>
+
+Οι δύο πρώτες λύσεις κοστίζουν O(n) μνήμη. Με fast/slow και αντιστροφή, όλα γίνονται με O(1). Η άσκηση είναι στο μάθημα Fast & Slow Pointers.
+
+</Quiz>
+
+<Quiz
+  id="interview-kgroup"
+  type="interview"
+  question="«Reverse Nodes in k-Group»: λίστα 1 → 2 → 3 → 4 → 5, k = 2. Τι πρέπει να βγει;"
+  options={["2 → 1 → 4 → 3 → 5", "5 → 4 → 3 → 2 → 1", "2 → 1 → 3 → 4 → 5", "1 → 2 → 4 → 3 → 5"]}
+  answer={0}
+>
+
+Κάθε πλήρης ομάδα k κόμβων αντιστρέφεται, και η τελευταία ελλιπής (5) μένει ως έχει: **2 → 1 → 4 → 3 → 5**. Υλοποιείται με reverse between ανά ομάδα και έναν dummy κόμβο.
+
+</Quiz>
+
+## Υλοποίηση
+
+<Exercise title="Αναδρομική αντιστροφή" level="easy">
+
+Γράψε `Node reverseRec(Node head)` αναδρομικά. Εξήγησε τι κάνει η γραμμή `head.next.next = head`.
+
+<Solution>
+
+```java
+Node reverseRec(Node head) {
+    if (head == null || head.next == null) return head;
+    Node newHead = reverseRec(head.next);   // τα υπόλοιπα, ήδη ανάποδα
+    head.next.next = head;                  // ο επόμενός μου (τώρα τέλος) δείχνει σε μένα
+    head.next = null;                       // κι εγώ γίνομαι το νέο τέλος
+    return newHead;
+}
+```
+
+Όταν επιστρέφει η αναδρομή, το `head.next` εξακολουθεί να δείχνει στον κόμβο που ήταν δεύτερος, ο οποίος είναι πια ο τελευταίος της αντεστραμμένης υπο-λίστας. Το `head.next.next = head` τον κάνει να δείχνει πίσω σε εμάς. O(n) χρόνος, O(n) στοίβα.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Reverse Linked List II με dummy" level="medium">
+
+Γράψε `Node reverseBetween(Node head, int left, int right)` με θέσεις **από 1** (όπως στο LeetCode), χρησιμοποιώντας έναν dummy κόμβο ώστε να μη χρειάζεται ειδική περίπτωση για left = 1.
+
+<Solution>
+
+```java
+Node reverseBetween(Node head, int left, int right) {
+    Node dummy = new Node(0);
+    dummy.next = head;
+    Node before = dummy;
+    for (int i = 1; i < left; i++) before = before.next;   // πριν από το κομμάτι
+    Node cur = before.next;
+    Node prev = null;
+    for (int i = left; i <= right; i++) {                   // ο γνωστός βρόχος
+        Node next = cur.next;
+        cur.next = prev;
+        prev = cur;
+        cur = next;
+    }
+    before.next.next = cur;   // ο παλιός πρώτος του κομματιού δείχνει στη συνέχεια
+    before.next = prev;       // ο before δείχνει στον νέο πρώτο
+    return dummy.next;
+}
+```
+
+Εδώ ο prev ξεκινά από το null και η ένωση με τη συνέχεια γίνεται στο τέλος (`before.next.next = cur`). Είναι ισοδύναμο με το να ξεκινά ο prev από τον after, όπως στο Εργαστήριο.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Reorder List" level="hard">
+
+Αναδιάταξε επί τόπου τη λίστα L0 → L1 → … → Ln σε L0 → Ln → L1 → Ln−1 → L2 → …, με O(1) επιπλέον μνήμη.
+
+<Solution>
+
+```java
+void reorderList(Node head) {
+    if (head == null || head.next == null) return;
+    // 1. πρώτος μεσαίος
+    Node slow = head, fast = head;
+    while (fast.next != null && fast.next.next != null) {
+        slow = slow.next;
+        fast = fast.next.next;
+    }
+    // 2. κόψε και αντέστρεψε το δεύτερο μισό
+    Node second = reverse(slow.next);
+    slow.next = null;
+    // 3. πλέξε: ένας από το πρώτο, ένας από το δεύτερο
+    Node first = head;
+    while (second != null) {
+        Node n1 = first.next, n2 = second.next;
+        first.next = second;
+        second.next = n1;
+        first = n1;
+        second = n2;
+    }
+}
+```
+
+Τρία κομμάτια που ξέρεις ήδη: fast/slow, αντιστροφή, και πλέξιμο με δύο δείκτες. O(n) χρόνος, O(1) μνήμη.
+
+</Solution>
+
+</Exercise>
+
+## Συχνά λάθη
+
+<Callout kind="mistake" title="Κράτα, γύρνα, προχώρα">
+
+Η σειρά των τεσσάρων γραμμών του βρόχου μετράει. Αν αλλάξει, είτε χάνεις τη λίστα είτε δημιουργείς κύκλο.
+
+</Callout>
+
+<Callout kind="mistake" title="Επιστροφή του λάθος κόμβου">
+
+Επιστρέφεται ο prev, όχι ο cur (που είναι null) ούτε το παλιό head (που είναι πια το τέλος).
+
+</Callout>

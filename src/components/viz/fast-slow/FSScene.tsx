@@ -5,7 +5,7 @@ import { ARR_TONES } from "@/components/viz/arrays/ArrayShelf";
 import { IsoDefs } from "@/components/viz/iso/IsoDefs";
 import type { IsoTone } from "@/components/viz/iso/IsoBlock";
 import { StageLabel } from "@/components/viz/iso/StageLabel";
-import { Block, FLOOR_H, P, pts, T_SLAB } from "@/components/viz/linked-lists/floor";
+import { Block, FLOOR_H, P, pts, spline, T_SLAB } from "@/components/viz/linked-lists/floor";
 import { useElementSize } from "@/hooks/useElementSize";
 import { shape, valueOf, type FSState } from "@/lib/algorithms/fast-slow/floyd";
 import { fitCamera, type Camera, type Pt } from "@/lib/iso/iso";
@@ -78,30 +78,6 @@ export function layoutOf(s: FSState) {
     order,
     back: lambda && last ? { from: last, to: entry! } : null,
   };
-}
-
-/** Catmull–Rom through the points, sampled. */
-function spline(ps: [number, number, number][], per = 6): Pt[] {
-  const out: Pt[] = [];
-  for (let i = 0; i < ps.length - 1; i++) {
-    const p0 = ps[Math.max(0, i - 1)];
-    const p1 = ps[i];
-    const p2 = ps[i + 1];
-    const p3 = ps[Math.min(ps.length - 1, i + 2)];
-    for (let q = 0; q < per; q++) {
-      const u = q / per;
-      const c = (k: number) =>
-        0.5 *
-        (2 * p1[k] +
-          (-p0[k] + p2[k]) * u +
-          (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * u * u +
-          (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * u * u * u);
-      out.push(P(c(0), c(1), c(2)));
-    }
-  }
-  const e = ps[ps.length - 1];
-  out.push(P(e[0], e[1], e[2]));
-  return out;
 }
 
 /** Arrow from the top of node a to the near edge of node b, arched; `bulge` bends it sideways. */

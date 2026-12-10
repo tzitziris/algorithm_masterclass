@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-08 · κεφάλαιο 17 (fast-slow) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-10 · κεφάλαιο 18 (reversing-a-list) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -71,9 +71,14 @@ _Checkpoint: 2026-12-08 · κεφάλαιο 17 (fast-slow) · branch `main` · �
   `floor.tsx`· `layoutOf`: σειρά όταν τελειώνει στο null, σχήμα ρ με δαχτυλίδι δύο σειρών όταν έχει κύκλο· πλάγια τόξα
   για τις ακμές μπρος-πίσω, μπούκλα για κόμβο που δείχνει στον εαυτό του) → `FSWorkspace` (+ `Cursors`, `RoundsTable`).
   Νέοι τόνοι στο `StageLabel`: `pointer` (τιρκουάζ) και `compare` (πορτοκαλί).
-- **Επόμενο: Κεφάλαιο 18 — `reversing-a-list`** (Reversing a List), reference `#/reversing-a-list/1…N` (επιβεβαίωσε το
-  id στο sidebar της αναφοράς). Πιθανή βάση: `ListScene` (κόμβοι με διευθύνσεις, κάθε εγγραφή δείκτη ένα βήμα) με τρία
-  chips prev/cur/next.
+- Κεφάλαιο 18 (`reversing-a-list`) ολοκληρώθηκε (2026-12-10): `src/lib/algorithms/reversing-a-list/reverse.ts`
+  (`traceReverse`, `traceReverseBroken` = χωρίς next με `lost`, `traceReverseBetween` με before/after· οι κόμβοι κρατούν
+  τη σειρά τους στον πίνακα `nodes` = θέση στη σκηνή) → `RevScene` (σταθερές θέσεις, δείκτες μπρος ψηλά / πίσω από
+  πάνω-πίσω, πλακίδια null, chips prev/cur/next, heap από κάτω) → `RevWorkspace` (+ `Halves`). Το `spline` μεταφέρθηκε
+  στο `floor.tsx`.
+- **Επόμενο: Κεφάλαιο 19 — `merge-sorted-lists`** (Merging Sorted Lists), reference `#/merge-sorted-lists/1…N`
+  (επιβεβαίωσε το id στο sidebar της αναφοράς). Πιθανή βάση: δύο σειρές κόμβων στο πάτωμα 45° (μία ανά λίστα) και ένας
+  dummy/tail που ράβει την αποτέλεσμα· το `RevScene` (σταθερές θέσεις, βέλη προς όποια κατεύθυνση) είναι καλό σημείο εκκίνησης.
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο
   build δεν συμβαίνει.
 - Για Codex: δες `CODEX.md` (έτοιμο prompt).

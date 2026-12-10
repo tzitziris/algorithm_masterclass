@@ -14,6 +14,7 @@ import { MemoryVisual } from "./MemoryVisual";
 import { PatternVisual } from "./PatternVisual";
 import { PrefixVisual } from "./PrefixVisual";
 import { RecursionVisual } from "./RecursionVisual";
+import { ReverseVisual } from "./ReverseVisual";
 import { SlidingWindowVisual } from "./SlidingWindowVisual";
 import { TwoPointersVisual } from "./TwoPointersVisual";
 
@@ -39,4 +40,5 @@ export const VISUALS: Record<string, ComponentType> = {
   "linked-lists": ListVisual,
   "doubly-linked-lists": DListVisual,
   "fast-slow": FastSlowVisual,
+  "reversing-a-list": ReverseVisual,
 };

@@ -1476,3 +1476,83 @@ test("fast & slow: mobile stage without overflow @mobile", async ({ page }) => {
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("reversing a list: three cursors, one write per node, new head, the bug, recap", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/reversing-a-list/#step-1");
+  const scene = page.getByTestId("rev-scene");
+  await expect(scene).toHaveAttribute("data-order", "6,14,23,31");
+  await expect(page.getByTestId("head-chip")).toContainText("0x24");
+  await expect(scene.getByTestId("rnode-6")).toHaveAttribute("data-next", "0x10");
+  // step 2: prev null, cur 6, next 14
+  await page.getByTestId("timeline-node-2").click();
+  await expect(scene).toHaveAttribute("data-prev", "null");
+  await expect(scene).toHaveAttribute("data-cur", "6");
+  await expect(scene).toHaveAttribute("data-next", "14");
+  // step 3: 6's pointer turned to null; from head only 6
+  await page.getByTestId("timeline-node-3").click();
+  await expect(scene.getByTestId("rnode-6")).toHaveAttribute("data-next", "null");
+  await expect(scene).toHaveAttribute("data-order", "6");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("cur.next = prev");
+  // step 4: cursors step along
+  await page.getByTestId("timeline-node-4").click();
+  await expect(scene).toHaveAttribute("data-prev", "6");
+  await expect(scene).toHaveAttribute("data-cur", "14");
+  // step 5: 14 now points back at 6
+  await page.getByTestId("timeline-node-5").click();
+  await expect(scene.getByTestId("rnode-14")).toHaveAttribute("data-next", "0x24");
+  await expect(page.getByTestId("turned")).toHaveText("14 → 6");
+  await expect(page.getByTestId("todo")).toHaveText("23 → 31");
+  // step 7: cur off the end
+  await page.getByTestId("timeline-node-7").click();
+  await expect(scene).toHaveAttribute("data-cur", "null");
+  await expect(scene).toHaveAttribute("data-prev", "31");
+  // step 8: head = prev
+  await page.getByTestId("timeline-node-8").click();
+  await expect(scene).toHaveAttribute("data-order", "31,23,14,6");
+  await expect(page.getByTestId("head-chip")).toContainText("0x18");
+  await expect(page.locator('[data-counter="writes"]')).toContainText("5");
+  // step 9: the bug loses three nodes
+  await page.getByTestId("timeline-node-9").click();
+  await expect(scene).toHaveAttribute("data-order", "6");
+  await expect(page.getByTestId("lost")).toHaveText("14, 23, 31");
+  await expect(page.getByTestId("lost-chip")).toContainText("κανείς");
+  // step 10: recap
+  await page.getByTestId("timeline-node-10").click();
+  await expect(page.getByTestId("cost-table")).toContainText("αναδρομή");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("reversing a list: lab operations and validation, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/reversing-a-list/playground/");
+  const lab = page.getByTestId("rev-lab");
+  await expect(lab.getByTestId("lab-stats")).toContainText("2 → 17 → 13 → 9 → 5 → 21 · 5 εγγραφές");
+  await lab.getByRole("tab", { name: "reverse", exact: true }).click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("21 → 17 → 13 → 9 → 5 → 2 · 7 εγγραφές");
+  await lab.getByRole("tab", { name: "χωρίς next ✗" }).click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("μετά: 2 ·");
+  await lab.getByRole("tab", { name: "reverse(l, r)" }).click();
+  await lab.getByLabel("Θέση l", { exact: true }).fill("3");
+  await lab.getByLabel("Θέση r", { exact: true }).fill("1");
+  await lab.getByTestId("rev-apply").click();
+  await expect(lab.getByRole("alert")).toBeVisible();
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Αναδρομική εκδοχή" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("reversing a list: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/reversing-a-list/#step-6");
+  await expect(page.getByTestId("rev-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

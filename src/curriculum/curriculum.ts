@@ -184,9 +184,13 @@ export const SECTIONS: SectionMeta[] = [
         ["Floyd", "χελώνα και λαγός", "cycle", "κύκλος", "μέσο λίστας", "tortoise and hare"],
         "ready",
       ),
-      L("reversing-a-list", "Reversing a List", "Αντιστροφή λίστας επί τόπου με τρεις pointers.", [
-        "αντιστροφή",
-      ]),
+      L(
+        "reversing-a-list",
+        "Reversing a List",
+        "Αντιστροφή λίστας επί τόπου με τρεις pointers.",
+        ["αντιστροφή", "reverse", "prev cur next", "επί τόπου", "Reverse Linked List II"],
+        "ready",
+      ),
       L("merge-sorted-lists", "Merging Sorted Lists", "Συγχώνευση δύο ταξινομημένων λιστών.", [
         "συγχώνευση",
       ]),
