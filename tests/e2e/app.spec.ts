@@ -1635,3 +1635,82 @@ test("merging sorted lists: mobile stage without overflow @mobile", async ({ pag
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("lru cache: lookup in the map, unhook, to the front, evict, miss, update, recap", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/lru-cache/#step-1");
+  const scene = page.getByTestId("lru-scene");
+  await expect(scene).toHaveAttribute("data-order", "R,M,K");
+  await expect(scene.getByTestId("sentinel-HEAD")).toBeAttached();
+  // step 2: map hit for K
+  await page.getByTestId("timeline-node-2").click();
+  await expect(scene).toHaveAttribute("data-ask", "K:hit");
+  await expect(scene.getByTestId("lnode-K")).toHaveAttribute("data-role", "compare");
+  // step 3: K unhooked
+  await page.getByTestId("timeline-node-3").click();
+  await expect(scene).toHaveAttribute("data-order", "R,M");
+  await expect(page.getByTestId("outside-chip")).toContainText("βγήκε");
+  // step 4: K at the front, get returns 1, 6 pointer writes
+  await page.getByTestId("timeline-node-4").click();
+  await expect(scene).toHaveAttribute("data-order", "K,R,M");
+  await expect(page.getByTestId("result")).toHaveText("1");
+  await expect(page.locator('[data-counter="writes"]')).toContainText("6");
+  // step 5: put X evicts M
+  await page.getByTestId("timeline-node-5").click();
+  await expect(page.getByTestId("gone-chip")).toContainText("εκδιώχθηκε");
+  await expect(scene).toHaveAttribute("data-map", "K,R");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("map.remove");
+  // step 6: X at the front
+  await page.getByTestId("timeline-node-6").click();
+  await expect(scene).toHaveAttribute("data-order", "X,K,R");
+  await expect(page.getByTestId("size")).toHaveText("3 από 3");
+  // step 7: miss
+  await page.getByTestId("timeline-node-7").click();
+  await expect(scene).toHaveAttribute("data-ask", "M:miss");
+  await expect(page.getByTestId("miss-chip")).toContainText("δεν υπάρχει");
+  await expect(page.getByTestId("result")).toHaveText("-1");
+  // step 8: update R
+  await page.getByTestId("timeline-node-8").click();
+  await expect(scene).toHaveAttribute("data-order", "R,X,K");
+  await expect(scene.getByTestId("lnode-R")).toHaveAttribute("data-val", "9");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("addFront");
+  // step 9: recap
+  await page.getByTestId("timeline-node-9").click();
+  await expect(page.getByTestId("cost-table")).toContainText("και τα δύο");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("lru cache: lab script and validation, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/lru-cache/playground/");
+  const lab = page.getByTestId("lru-lab");
+  await expect(lab.getByTestId("lab-stats")).toContainText("τελικά: A, C · get: A→1, B→-1, A→1 · εκδιώξεις: 1");
+  await lab.getByLabel("Πράξεις", { exact: true }).fill("put A 1; put A 5; get A");
+  await lab.getByTestId("lru-apply").click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("τελικά: A · get: A→5 · εκδιώξεις: 0");
+  await lab.getByLabel("Χωρητικότητα", { exact: true }).fill("1");
+  await lab.getByLabel("Πράξεις", { exact: true }).fill("put A 1; put B 2; get A");
+  await lab.getByTestId("lru-apply").click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("get: A→-1 · εκδιώξεις: 1");
+  await lab.getByLabel("Πράξεις", { exact: true }).fill("del A");
+  await lab.getByTestId("lru-apply").click();
+  await expect(lab.getByRole("alert")).toBeVisible();
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Γιατί δύο δομές" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("lru cache: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/lru-cache/#step-5");
+  await expect(page.getByTestId("lru-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

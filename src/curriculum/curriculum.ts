@@ -198,11 +198,13 @@ export const SECTIONS: SectionMeta[] = [
         ["συγχώνευση", "merge", "dummy κόμβος", "Merge Two Sorted Lists", "merge sort"],
         "ready",
       ),
-      L("lru-cache", "LRU Cache", "Hash map + doubly linked list για O(1) cache.", [
-        "cache",
-        "LinkedHashMap",
-        "eviction",
-      ]),
+      L(
+        "lru-cache",
+        "LRU Cache",
+        "Hash map + doubly linked list για O(1) cache.",
+        ["cache", "LinkedHashMap", "eviction", "εκδίωξη", "sentinel", "least recently used"],
+        "ready",
+      ),
     ],
   },
   {

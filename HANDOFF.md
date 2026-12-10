@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-10 · κεφάλαιο 19 (merge-sorted-lists) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-10 · κεφάλαιο 20 (lru-cache) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -80,8 +80,13 @@ _Checkpoint: 2026-12-10 · κεφάλαιο 19 (merge-sorted-lists) · branch `m
   (`traceMerge` με dummy/tail, `wrote.same` = εγγραφή χωρίς αλλαγή, `col` = στήλη κάθε κόμβου στην τελική σειρά, ids
   `a0…`/`b0…` ώστε να επιτρέπονται ίσες τιμές) → `MergeScene` (τρεις λωρίδες A / αποτέλεσμα / B, κύβοι μόνο με τιμή)
   → `MergeWorkspace` (+ `MergeMemory`, `MergeStatus`).
-- **Επόμενο: Κεφάλαιο 20 — `lru-cache`** (LRU Cache), reference `#/lru-cache/1…N` (επιβεβαίωσε το id στο sidebar της
-  αναφοράς). Βάση: `DListScene` (κόμβοι prev | τιμή | next) + ένας hash map (πίνακας κλειδί → κόμβος) δίπλα· sentinels.
+- Κεφάλαιο 20 (`lru-cache`) ολοκληρώθηκε (2026-12-10): `src/lib/algorithms/lru-cache/lru.ts` (`traceOp`/`traceOps`
+  για get/put με βήματα lookup / unlink / front / evict / create / update, `bucketOf`, `modelLRU` για tests) →
+  `LRUScene` (buckets του map πίσω, λίστα με sentinels μπροστά, κόμβος εκτός λίστας ακόμη πιο μπροστά) →
+  `LRUWorkspace` (+ `CacheState`).
+- Η ενότητα **Linked Lists ολοκληρώθηκε**.
+- **Επόμενο: Κεφάλαιο 21 — `stacks`** (Stacks, ενότητα Stacks & Queues), reference: επιβεβαίωσε το id στο sidebar της
+  αναφοράς. Πιθανή βάση: ισομετρική στοίβα κύβων (δες το CALL STACK του `recursion`) ή σειρά κελιών πίνακα με top.
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

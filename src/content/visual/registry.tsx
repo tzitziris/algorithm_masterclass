@@ -8,6 +8,7 @@ import { IntervalsVisual } from "./IntervalsVisual";
 import { KmpVisual } from "./KmpVisual";
 import { DListVisual } from "./DListVisual";
 import { ListVisual } from "./ListVisual";
+import { LRUVisual } from "./LRUVisual";
 import { MatricesVisual } from "./MatricesVisual";
 import { MaxSubarrayVisual } from "./MaxSubarrayVisual";
 import { MemoryVisual } from "./MemoryVisual";
@@ -43,4 +44,5 @@ export const VISUALS: Record<string, ComponentType> = {
   "fast-slow": FastSlowVisual,
   "reversing-a-list": ReverseVisual,
   "merge-sorted-lists": MergeListsVisual,
+  "lru-cache": LRUVisual,
 };

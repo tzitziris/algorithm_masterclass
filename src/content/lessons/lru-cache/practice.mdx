@@ -1,0 +1,253 @@
+Ερωτήσεις κατανόησης, πρόβλεψης, υλοποίησης και interview. Οι απαντήσεις αποθηκεύονται τοπικά· οι λύσεις εμφανίζονται μόνο όταν τις ζητήσεις.
+
+## Πρόβλεψη
+
+<Quiz
+  id="predict-evict"
+  type="predict"
+  question="Χωρητικότητα 2: put(A,1), put(B,2), get(A), put(C,3). Ποιο κλειδί εκδιώκεται;"
+  options={["A", "B", "C", "Κανένα"]}
+  answer={1}
+>
+
+Μετά την get(A), η σειρά (πιο πρόσφατος πρώτος) είναι A, B. Ο λιγότερο πρόσφατος είναι ο **B**, άρα αυτός φεύγει όταν μπαίνει ο C.
+
+</Quiz>
+
+<Quiz
+  id="predict-get-after"
+  type="predict"
+  question="Χωρητικότητα 2: put(A,1), put(B,2), put(C,3), get(A). Τι επιστρέφει η get;"
+  options={["1", "2", "3", "−1"]}
+  answer={3}
+>
+
+Η put(C) βρήκε την cache γεμάτη και έδιωξε τον λιγότερο πρόσφατο, τον A. Η get(A) αστοχεί: **−1**.
+
+</Quiz>
+
+<Quiz
+  id="predict-update"
+  type="predict"
+  question="Χωρητικότητα 2: put(A,1), put(B,2), put(A,5), put(C,3). Ποια κλειδιά μένουν;"
+  options={["A, B", "A, C", "B, C", "A, B, C"]}
+  answer={1}
+>
+
+Η put(A,5) ενημερώνει τον A και τον κάνει πιο πρόσφατο: σειρά A, B. Η put(C) διώχνει τον B. Μένουν **A, C**.
+
+</Quiz>
+
+<Quiz
+  id="predict-order"
+  type="predict"
+  question="Χωρητικότητα 3, σειρά (πιο πρόσφατος πρώτος) C, B, A. Μετά από get(A) και get(B), ποια είναι η σειρά;"
+  options={["C, B, A", "B, A, C", "A, B, C", "B, C, A"]}
+  answer={1}
+>
+
+Η get(A) δίνει A, C, B. Η get(B) δίνει **B, A, C**. Ο C είναι τώρα ο επόμενος που θα φύγει.
+
+</Quiz>
+
+## Κόστος
+
+<Quiz
+  id="cost-get"
+  type="complexity"
+  question="Πόσο κοστίζει μια επιτυχημένη get σε LRU cache με hash map και διπλά συνδεδεμένη λίστα, για χωρητικότητα n;"
+  options={["O(1)", "O(log n)", "O(n)", "O(n log n)"]}
+  answer={0}
+>
+
+Μία αναζήτηση στον map και 6 εγγραφές δεικτών (2 για το remove, 4 για το add_front): **O(1)**, ανεξάρτητα από το n.
+
+</Quiz>
+
+<Quiz
+  id="cost-singly"
+  type="complexity"
+  question="Αν η λίστα ήταν απλά συνδεδεμένη (με map κλειδί → κόμβος), πόσο θα κόστιζε η μετακίνηση ενός κόμβου στην αρχή;"
+  options={["O(1)", "O(log n)", "O(n), γιατί χρειάζεσαι τον προηγούμενο και τον βρίσκεις με διάσχιση", "Αδύνατη"]}
+  answer={2}
+>
+
+Για να βγάλεις έναν κόμβο από απλά συνδεδεμένη λίστα, πρέπει να αλλάξεις τον **προηγούμενο**, που δεν τον ξέρεις: **O(n)**. Γι' αυτό η λίστα είναι διπλά συνδεδεμένη.
+
+</Quiz>
+
+## Κατανόηση
+
+<Quiz
+  id="concept-key-in-node"
+  type="concept"
+  question="Γιατί ο κόμβος της λίστας κρατά και το κλειδί, όχι μόνο την τιμή;"
+  options={[
+    "Για να ταξινομείται η λίστα κατά κλειδί",
+    "Για να ξέρεις, όταν εκδιώκεις τον TAIL.prev, ποια καταχώριση να σβήσεις από τον map",
+    "Για ταχύτερη αναζήτηση",
+    "Δεν χρειάζεται",
+  ]}
+  answer={1}
+>
+
+Στην εκδίωξη έχεις τον κόμβο (TAIL.prev), όχι το κλειδί. Χωρίς το κλειδί μέσα στον κόμβο, θα έπρεπε να ψάξεις τον map για να βρεις ποια καταχώριση δείχνει σε αυτόν: O(n).
+
+</Quiz>
+
+<Quiz
+  id="concept-fifo"
+  type="concept"
+  question="Ένας προγραμματιστής μετακινεί τον κόμβο μπροστά μόνο στην put, όχι στην get. Τι πολιτική υλοποίησε στην πράξη;"
+  options={["LRU", "LFU", "Περίπου FIFO: διώχνει ό,τι γράφτηκε πιο παλιά, όσο κι αν διαβάζεται", "Τυχαία εκδίωξη"]}
+  answer={2}
+>
+
+Χωρίς ενημέρωση στην get, ένα κλειδί που διαβάζεται συνέχεια αλλά γράφτηκε νωρίς θα εκδιωχθεί πρώτο. Αυτό είναι **FIFO** ως προς τις εγγραφές, όχι LRU.
+
+</Quiz>
+
+## Interview
+
+<Quiz
+  id="interview-linkedhashmap"
+  type="interview"
+  question="Πώς φτιάχνεις LRU cache σε λίγες γραμμές με τη Java;"
+  options={[
+    "HashMap με ένα πεδίο timestamp ανά εγγραφή και σάρωση στην εκδίωξη",
+    "LinkedHashMap με accessOrder = true και override του removeEldestEntry ώστε να επιστρέφει size() > capacity",
+    "TreeMap κατά χρόνο",
+    "ConcurrentHashMap",
+  ]}
+  answer={1}
+>
+
+Το `LinkedHashMap` κρατά ήδη διπλά συνδεδεμένη λίστα. Με `accessOrder = true` η `get` μετακινεί την καταχώριση στο τέλος, και το `removeEldestEntry` διώχνει την πρώτη όταν ξεπεράσει το όριο.
+
+</Quiz>
+
+<Quiz
+  id="interview-threads"
+  type="interview"
+  question="Η cache σου θα χρησιμοποιείται από πολλά threads ενός Spring Boot service. Ποια είναι η πιο λογική πρώτη επιλογή;"
+  options={[
+    "Να αφήσεις το LinkedHashMap όπως είναι",
+    "Μια ώριμη βιβλιοθήκη όπως η Caffeine (με @Cacheable), που είναι thread-safe και έχει καλύτερη πολιτική εκδίωξης",
+    "Ένα static HashMap",
+    "Να κάνεις synchronized κάθε μέθοδο της εφαρμογής",
+  ]}
+  answer={1}
+>
+
+Το `LinkedHashMap` δεν είναι thread-safe, και ακόμη και η get του αλλάζει τη δομή (μετακινεί την καταχώριση). Η Caffeine λύνει τον συγχρονισμό και έχει καλύτερο hit rate με W-TinyLFU.
+
+</Quiz>
+
+## Υλοποίηση
+
+<Exercise title="LRU cache από την αρχή" level="medium">
+
+Υλοποίησε `LRUCache(int capacity)` με `int get(int key)` και `void put(int key, int value)` σε O(1), χωρίς `LinkedHashMap`.
+
+<Solution>
+
+Η λύση είναι ο κώδικας της Οπτικής εκμάθησης: `HashMap<Integer, Node>` και διπλά συνδεδεμένη λίστα με δύο sentinels.
+
+```java
+int get(int key) {
+    Node n = map.get(key);
+    if (n == null) return -1;
+    remove(n);
+    addFront(n);
+    return n.value;
+}
+
+void put(int key, int value) {
+    Node n = map.get(key);
+    if (n != null) { n.value = value; remove(n); addFront(n); return; }
+    if (map.size() == capacity) {
+        Node lru = tail.prev;
+        remove(lru);
+        map.remove(lru.key);
+    }
+    n = new Node(key, value);
+    addFront(n);
+    map.put(key, n);
+}
+```
+
+Τα `remove` και `addFront` γράφουν 2 και 4 δείκτες αντίστοιχα, χωρίς ελέγχους για null χάρη στους sentinels.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Με LinkedHashMap" level="easy">
+
+Γράψε μια γενική `LRU<K, V>` με το `LinkedHashMap`. Ποια είναι η μία παράμετρος του constructor που κάνει όλη τη διαφορά;
+
+<Solution>
+
+```java
+class LRU<K, V> extends LinkedHashMap<K, V> {
+    private final int capacity;
+    LRU(int capacity) {
+        super(16, 0.75f, true);     // τρίτη παράμετρος: accessOrder
+        this.capacity = capacity;
+    }
+    @Override
+    protected boolean removeEldestEntry(Map.Entry<K, V> eldest) {
+        return size() > capacity;
+    }
+}
+```
+
+Χωρίς `accessOrder = true`, η σειρά είναι η σειρά εισαγωγής και η cache γίνεται FIFO.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Στατιστικά hit rate" level="easy">
+
+Πρόσθεσε στη δική σου `LRUCache` μετρητές για hits και misses, και μια μέθοδο `double hitRate()`.
+
+<Solution>
+
+```java
+private long hits, misses;
+
+int get(int key) {
+    Node n = map.get(key);
+    if (n == null) { misses++; return -1; }
+    hits++;
+    remove(n);
+    addFront(n);
+    return n.value;
+}
+
+double hitRate() {
+    long total = hits + misses;
+    return total == 0 ? 0 : (double) hits / total;
+}
+```
+
+Το hit rate είναι η πρώτη μετρική που κοιτάς σε μια πραγματική cache (η Caffeine το δίνει με `recordStats()`).
+
+</Solution>
+
+</Exercise>
+
+## Συχνά λάθη
+
+<Callout kind="mistake" title="Μόνο από τη λίστα">
+
+Στην εκδίωξη, σβήσε τον κόμβο **και** από τον map. Αλλιώς ο map δείχνει σε κόμβο που δεν είναι πια στη λίστα.
+
+</Callout>
+
+<Callout kind="mistake" title="Ξεχασμένη μετακίνηση">
+
+Και η get και η put υπάρχοντος κλειδιού πρέπει να φέρνουν τον κόμβο μπροστά.
+
+</Callout>

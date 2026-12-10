@@ -8,6 +8,7 @@ import { dlSearchText } from "./doubly-linked-lists";
 import { fsSearchText } from "./fast-slow";
 import { revSearchText } from "./reversing-a-list";
 import { mergeSearchText } from "./merge-sorted-lists";
+import { lruSearchText } from "./lru-cache";
 import { llSearchText } from "./linked-lists";
 import { mxSearchText } from "./matrices";
 import { miSearchText } from "./merge-intervals";
@@ -39,4 +40,5 @@ export const VISUAL_SEARCH: Record<string, () => { title: string; text: string }
   "fast-slow": fsSearchText,
   "reversing-a-list": revSearchText,
   "merge-sorted-lists": mergeSearchText,
+  "lru-cache": lruSearchText,
 };
