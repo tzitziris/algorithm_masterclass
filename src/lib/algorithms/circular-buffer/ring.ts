@@ -21,8 +21,8 @@ export interface RingState {
   hot?: { cell: number; how: "write" | "read" };
   /** index advanced in this step */
   moved?: "head" | "tail";
-  /** the advance went from the last cell to cell 0 */
-  wrapped?: boolean;
+  /** the advance went from the last cell to cell 0 ("back": from cell 0 to the last one) */
+  wrapped?: boolean | "back";
   result?: string;
   /** value destroyed by an overwrite */
   lost?: string;

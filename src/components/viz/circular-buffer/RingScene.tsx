@@ -182,11 +182,14 @@ export function RingScene({ state: s, testId = "ring-scene" }: RingSceneProps) {
   const same = s.head === s.tail;
   const under = (k: number) => toS(M(tOf(k), EDGE, -SLAB_H));
   const lostAt = s.lost !== undefined ? (s.hot?.cell ?? (s.tail - 1 + n) % n) : null;
+  // under the memory row: from the last cell back to the first, or the other way round
   const jump = (() => {
-    const a = M(tOf(n - 1), EDGE, -SLAB_H);
-    const b = M(tOf(0), EDGE, -SLAB_H);
-    const y = a.y + 0.95;
-    return `M${a.x},${a.y + 0.08} C${a.x},${y} ${a.x - 0.6},${y} ${a.x - 1.2},${y} L${b.x + 1.4},${y} C${b.x + 0.5},${y} ${b.x + 0.62},${y - 0.3} ${b.x + 0.62},${a.y + 0.2}`;
+    const right = M(tOf(n - 1), EDGE, -SLAB_H);
+    const left = M(tOf(0), EDGE, -SLAB_H);
+    const y = right.y + 0.95;
+    const [from, to, dir] = s.wrapped === "back" ? [left, right, -1] : [right, left, 1];
+    const end = to.x + 0.62 * dir;
+    return `M${from.x},${from.y + 0.08} C${from.x},${y} ${from.x - 0.6 * dir},${y} ${from.x - 1.2 * dir},${y} L${to.x + 1.4 * dir},${y} C${to.x + 0.5 * dir},${y} ${end},${y - 0.3} ${end},${to.y + 0.2}`;
   })();
   const ringChip = lostAt !== null ? toS(RP(R_OUT - 0.12, mid(lostAt), H_LIVE)) : null;
 

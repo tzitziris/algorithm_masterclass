@@ -249,10 +249,13 @@ export const SECTIONS: SectionMeta[] = [
         ["ring buffer", "κυκλικός", "κυκλική ουρά", "mod", "head", "tail", "ArrayDeque"],
         "ready",
       ),
-      L("deques", "Deques", "Εισαγωγή και αφαίρεση και από τα δύο άκρα.", [
-        "ArrayDeque",
-        "double-ended queue",
-      ]),
+      L(
+        "deques",
+        "Deques",
+        "Εισαγωγή και αφαίρεση και από τα δύο άκρα.",
+        ["ArrayDeque", "double-ended queue", "addFirst", "removeLast", "παλίνδρομο", "palindrome"],
+        "ready",
+      ),
       L(
         "monotonic-stack",
         "Monotonic Stack",

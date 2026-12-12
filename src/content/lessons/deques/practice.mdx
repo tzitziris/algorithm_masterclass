@@ -1,0 +1,275 @@
+Ερωτήσεις κατανόησης, πρόβλεψης, υλοποίησης και interview. Οι απαντήσεις αποθηκεύονται τοπικά· οι λύσεις εμφανίζονται μόνο όταν τις ζητήσεις.
+
+## Πρόβλεψη
+
+<Quiz
+  id="predict-mixed"
+  type="predict"
+  question="Άδειο deque: addLast 4, addFirst 7, addLast 1, removeFirst, addFirst 9. Τι έχει, από μπροστά προς τα πίσω;"
+  options={["9, 4, 1", "9, 7, 4", "4, 1, 9", "7, 4, 1"]}
+  answer={0}
+>
+
+Μετά τις τρεις προσθέσεις: 7, 4, 1. Φεύγει το 7, μένουν 4, 1. Το 9 μπαίνει μπροστά: **9, 4, 1**.
+
+</Quiz>
+
+<Quiz
+  id="predict-head"
+  type="predict"
+  question="Κυκλικός πίνακας 8 κελιών, head = 0, size = 3. Πού θα είναι ο head μετά από δύο addFirst;"
+  options={["−2", "6", "2", "5"]}
+  answer={1}
+>
+
+Πρώτο βήμα: (0 − 1 + 8) mod 8 = 7. Δεύτερο: (7 − 1 + 8) mod 8 = **6**.
+
+</Quiz>
+
+<Quiz
+  id="predict-java"
+  type="predict"
+  question="Deque<Integer> d = new ArrayDeque<>(); d.push(1); d.add(2); d.push(3); Τι επιστρέφει η d.pop();"
+  options={["1", "2", "3", "Εξαίρεση"]}
+  answer={2}
+>
+
+Η push προσθέτει μπροστά και η add πίσω: 3, 1, 2. Η pop βγάζει από μπροστά: **3**.
+
+</Quiz>
+
+## Πολυπλοκότητα
+
+<Quiz
+  id="cost-single"
+  type="complexity"
+  question="Deque με μονά συνδεδεμένη λίστα, με δείκτες first και last. Ποια πράξη δεν γίνεται σε O(1);"
+  options={["addFirst", "addLast", "removeFirst", "removeLast"]}
+  answer={3}
+>
+
+Μετά την αφαίρεση, ο last πρέπει να δείξει στον **προτελευταίο** κόμβο, και κανείς δεν δείχνει προς τα πίσω. Πρέπει να διασχίσεις τη λίστα: O(n).
+
+</Quiz>
+
+<Quiz
+  id="cost-list"
+  type="complexity"
+  question="Προσθέτεις n στοιχεία με list.add(0, x) σε ArrayList, και n με addFirst σε ArrayDeque. Συνολικό κόστος;"
+  options={["O(n) και O(n)", "O(n²) και O(n)", "O(n²) και O(n²)", "O(n log n) και O(n)"]}
+  answer={1}
+>
+
+Το `add(0, x)` μετακινεί όλα τα υπάρχοντα: 0 + 1 + … + (n − 1) = **O(n²)**. Το addFirst είναι O(1) επιμερισμένο: **O(n)** συνολικά.
+
+</Quiz>
+
+## Κατανόηση
+
+<Quiz
+  id="concept-queue"
+  type="concept"
+  question="Ποιο ζευγάρι πράξεων κάνει το deque να δουλεύει ως ουρά;"
+  options={["addFirst και removeFirst", "addLast και removeLast", "addFirst και removeLast", "Κανένα, χρειάζεται Queue"]}
+  answer={2}
+>
+
+Πρόσθεση στη μία άκρη, αφαίρεση από την **άλλη**. Το addLast με removeFirst δουλεύει εξίσου. Τα δύο πρώτα ζευγάρια δίνουν στοίβα.
+
+</Quiz>
+
+<Quiz
+  id="concept-mod"
+  type="concept"
+  question="Γράφεις head = (head - 1) % data.length στη Java. Πότε σπάει;"
+  options={[
+    "Ποτέ",
+    "Όταν head = 0: δίνει −1 και η πρόσβαση στον πίνακα πετά ArrayIndexOutOfBoundsException",
+    "Όταν ο πίνακας είναι γεμάτος",
+    "Όταν head = data.length − 1",
+  ]}
+  answer={1}
+>
+
+Στη Java το −1 % n είναι −1. Σωστό: `(head - 1 + data.length) % data.length`.
+
+</Quiz>
+
+<Quiz
+  id="concept-when"
+  type="concept"
+  question="Σε ποια περίπτωση η LinkedList είναι καλύτερη από το ArrayDeque;"
+  options={[
+    "Όταν θέλεις πολλές προσθέσεις στις άκρες",
+    "Όταν θέλεις καλύτερη χρήση της cache",
+    "Σχεδόν ποτέ ως στοίβα ή ουρά· έχει νόημα κυρίως όταν αφαιρείς από τη μέση μέσα από iterator, ή όταν χρειάζεσαι null",
+    "Όταν τα στοιχεία είναι ακέραιοι",
+  ]}
+  answer={2}
+>
+
+Στις άκρες, το ArrayDeque είναι συνήθως ταχύτερο και με λιγότερη μνήμη. Η αφαίρεση από τη μέση είναι O(1) στη λίστα μόνο όταν ο iterator είναι **ήδη** εκεί.
+
+</Quiz>
+
+## Interview
+
+<Quiz
+  id="interview-undo"
+  type="interview"
+  question="Undo για τις τελευταίες 50 ενέργειες. Ποια δομή και ποιες πράξεις;"
+  options={[
+    "Στοίβα· όταν φτάσει τις 50, την αδειάζεις",
+    "Deque: addFirst για νέα ενέργεια, removeFirst για undo, και removeLast όταν ξεπεραστούν οι 50",
+    "Ουρά με enqueue και dequeue",
+    "PriorityQueue με χρόνο ως προτεραιότητα",
+  ]}
+  answer={1}
+>
+
+Το undo θέλει στοίβα, αλλά το όριο θέλει να φεύγει η **παλιότερη**, από την άλλη άκρη. Χρειάζεσαι και τις δύο.
+
+</Quiz>
+
+<Quiz
+  id="interview-steal"
+  type="interview"
+  question="Στο work stealing, γιατί οι «κλέφτες» παίρνουν δουλειές από την αντίθετη άκρη από αυτήν όπου δουλεύει ο ιδιοκτήτης;"
+  options={[
+    "Για να τηρείται η σειρά FIFO σε όλο το σύστημα",
+    "Για να συγκρούονται σπάνια με τον ιδιοκτήτη, και γιατί οι παλιότερες δουλειές είναι συνήθως μεγαλύτερες",
+    "Γιατί η άλλη άκρη είναι κλειδωμένη",
+    "Γιατί είναι φθηνότερη η αφαίρεση από εκεί",
+  ]}
+  answer={1}
+>
+
+Σε αναδρομικές εργασίες, ό,τι μπήκε πρώτο είναι μεγάλο κομμάτι που δεν έχει σπάσει ακόμη. Ένα κλέψιμο δίνει έτσι **πολλή** δουλειά.
+
+</Quiz>
+
+## Υλοποίηση
+
+<Exercise title="Design Circular Deque" level="medium">
+
+Υλοποίησε deque σταθερής χωρητικότητας k με `insertFront`, `insertLast`, `deleteFront`, `deleteLast` (επιστρέφουν boolean), `getFront`, `getRear` (−1 αν είναι άδειο), `isEmpty` και `isFull`.
+
+<Solution>
+
+```java
+class MyCircularDeque {
+    private final int[] data;
+    private int head = 0, size = 0;
+
+    MyCircularDeque(int k) { data = new int[k]; }
+
+    private int at(int i) { return (head + i + data.length) % data.length; }  // δέχεται και i = -1
+
+    boolean insertFront(int x) {
+        if (isFull()) return false;
+        head = at(-1);
+        data[head] = x;
+        size++;
+        return true;
+    }
+    boolean insertLast(int x) {
+        if (isFull()) return false;
+        data[at(size)] = x;
+        size++;
+        return true;
+    }
+    boolean deleteFront() {
+        if (isEmpty()) return false;
+        head = at(1);
+        size--;
+        return true;
+    }
+    boolean deleteLast() {
+        if (isEmpty()) return false;
+        size--;
+        return true;
+    }
+    int getFront() { return isEmpty() ? -1 : data[head]; }
+    int getRear()  { return isEmpty() ? -1 : data[at(size - 1)]; }
+    boolean isEmpty() { return size == 0; }
+    boolean isFull()  { return size == data.length; }
+}
+```
+
+Μια βοηθητική `at(i)` συγκεντρώνει όλο το mod σε ένα σημείο.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Περιστροφή" level="easy">
+
+Δίνεται `Deque<Integer> d` και ακέραιος k. Περίστρεψέ το κατά k θέσεις προς τα δεξιά: το τελευταίο στοιχείο πηγαίνει μπροστά, k φορές. Το k μπορεί να είναι μεγαλύτερο από το μέγεθος.
+
+<Solution>
+
+```java
+void rotateRight(Deque<Integer> d, int k) {
+    if (d.isEmpty()) return;
+    k %= d.size();
+    for (int i = 0; i < k; i++) d.addFirst(d.removeLast());
+}
+```
+
+Παράδειγμα: 1, 2, 3, 4, 5 με k = 2 → 4, 5, 1, 2, 3. O(k) μετά το mod. Αν k > n/2, μπορείς να περιστρέψεις αριστερά κατά n − k.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Ιστορικό με όριο" level="medium">
+
+Φτιάξε κλάση `History<T>` με `record(T x)`, `undo()` και `redo()`, που κρατά το πολύ `limit` ενέργειες. Μια νέα ενέργεια μετά από undo σβήνει τις redo.
+
+<Solution>
+
+```java
+class History<T> {
+    private final Deque<T> done = new ArrayDeque<>();     // πιο πρόσφατη μπροστά
+    private final Deque<T> undone = new ArrayDeque<>();
+    private final int limit;
+
+    History(int limit) { this.limit = limit; }
+
+    void record(T x) {
+        done.addFirst(x);
+        if (done.size() > limit) done.removeLast();       // η παλιότερη, από την άλλη άκρη
+        undone.clear();
+    }
+    Optional<T> undo() {
+        T x = done.pollFirst();
+        if (x != null) undone.addFirst(x);
+        return Optional.ofNullable(x);
+    }
+    Optional<T> redo() {
+        T x = undone.pollFirst();
+        if (x != null) done.addFirst(x);
+        return Optional.ofNullable(x);
+    }
+}
+```
+
+Η `undone` είναι απλή στοίβα. Η `done` χρειάζεται πραγματικά δύο άκρες.
+
+</Solution>
+
+</Exercise>
+
+## Συχνά λάθη
+
+<Callout kind="mistake" title="Δύο αφαιρέσεις με ένα στοιχείο">
+
+Στο παλίνδρομο, ο βρόχος συνεχίζει όσο μένουν **πάνω από ένα** στοιχεία. Με συνθήκη `!isEmpty()`, σε λέξη περιττού μήκους η δεύτερη αφαίρεση θα έβρισκε άδειο deque.
+
+</Callout>
+
+<Callout kind="mistake" title="Σύγκριση Integer με !=">
+
+Το `d.removeFirst() != d.removeLast()` σε `Deque<Integer>` συγκρίνει αναφορές. Για τιμές έξω από το −128 … 127 δίνει λάθος αποτέλεσμα. Χρησιμοποίησε `equals`, ή αποθήκευσε πρώτα σε `int`.
+
+</Callout>

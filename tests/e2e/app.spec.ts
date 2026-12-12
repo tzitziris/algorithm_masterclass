@@ -2007,3 +2007,76 @@ test("circular buffer: mobile stage without overflow @mobile", async ({ page }) 
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("deques: four operations, stack and queue, ring stepping back, palindromes, recap", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/deques/#step-1");
+  const scene = page.getByTestId("deque-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  await expect(scene).toHaveAttribute("data-items", "20,30,40");
+  await go(2);
+  await page.getByRole("button", { name: "Προηγούμενη πράξη" }).click();
+  await expect(scene).toHaveAttribute("data-gate", "last:50");
+  await page.getByRole("button", { name: "Επόμενη πράξη" }).click();
+  await expect(scene).toHaveAttribute("data-items", "20,30,40,50");
+  await go(3);
+  await expect(scene).toHaveAttribute("data-items", "10,20,30,40,50");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("data[head] = x");
+  await go(4);
+  await expect(scene).toHaveAttribute("data-out-first", "10");
+  await go(5);
+  await expect(scene).toHaveAttribute("data-out-last", "50");
+  await go(6);
+  await expect(scene).toHaveAttribute("data-out-last", "3");
+  await expect(scene).toHaveAttribute("data-out-first", "1");
+  await expect(page.getByTestId("combos")).toContainText("ουρά");
+  // step 7: the same deque as a circular array
+  await go(7);
+  const ring = page.getByTestId("ring-scene");
+  await expect(ring).toHaveAttribute("data-memory", "20,30,40,50,·,10");
+  await expect(ring).toHaveAttribute("data-queue", "10,20,30,40,50");
+  await expect(ring).toHaveAttribute("data-head", "5");
+  await go(8);
+  await expect(page.getByTestId("cmp-chip")).toHaveText("true");
+  await expect(scene).toHaveAttribute("data-out-first", "Ρ,Α");
+  await go(9);
+  await expect(page.getByTestId("cmp-chip")).toHaveText("Α ≠ Ο");
+  await expect(scene).toHaveAttribute("data-items", "Λ");
+  await expect(page.getByTestId("verdict")).toHaveText("false");
+  await go(10);
+  await expect(page.getByTestId("cost-table")).toContainText("pollFirst");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("deques: lab script, two views, growth, validation, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/deques/playground/");
+  const lab = page.getByTestId("deque-lab");
+  await expect(lab.getByTestId("lab-stats")).toContainText("μέσα: 1, 2, 4, 5 · πίνακας: 8 κελιά");
+  await lab.getByLabel("Πράξεις", { exact: true }).fill("af 1; af 2; af 3");
+  await lab.getByTestId("deque-apply").click();
+  await expect(lab.getByTestId("lab-deque")).toHaveAttribute("data-items", "3,2,1");
+  await lab.getByRole("button", { name: "κυκλικός πίνακας" }).click();
+  await expect(lab.getByTestId("lab-ring")).toHaveAttribute("data-memory", "·,3,2,1");
+  await lab.getByLabel("Πράξεις", { exact: true }).fill("push 3");
+  await lab.getByTestId("deque-apply").click();
+  await expect(lab.getByRole("alert")).toBeVisible();
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Υλοποίηση σε κυκλικό πίνακα" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("deques: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/deques/#step-8");
+  await expect(page.getByTestId("deque-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

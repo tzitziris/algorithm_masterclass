@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-12 · κεφάλαιο 24 (circular-buffer) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-13 · κεφάλαιο 25 (deques) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -104,8 +104,12 @@ _Checkpoint: 2026-12-12 · κεφάλαιο 24 (circular-buffer) · branch `main
   enqueue / put / dequeue, `liveCells` = (head + i) mod cap, `headTurns`/`tailTurns` = συνολικά βήματα ώστε οι δείκτες να
   γυρίζουν μόνο μπροστά) → `RingScene` (δαχτυλίδι από `Wedge` με δική του ελλειπτική προβολή `RP(r, γωνία, z)` + σειρά
   μνήμης με την πλάγια προβολή του `oblique.tsx`) → `RingWorkspace` (+ `RingPanel`).
-- **Επόμενο: Κεφάλαιο 25 — `deques`** (Deques), reference `#/deques/1…N`. Πιθανή βάση: η σκηνή του `queues` ή το
-  `RingScene` με πράξεις και στα δύο άκρα (το ArrayDeque είναι κυκλικός πίνακας).
+- Κεφάλαιο 25 (`deques`) ολοκληρώθηκε (2026-12-13): `src/lib/algorithms/deques/deque.ts` (`traceDeque`, `tracePalindrome`· κάθε
+  state έχει και τα στοιχεία στη ράγα με σταθερή θέση `pos` και ένα `RingState` για τον πίνακα από κάτω) → `DequeScene`
+  (ράγα, αποβάθρες, δίσκοι εξόδου) και ξανά `RingScene` (το `wrapped: "back"` ζωγραφίζει το άλμα προς τα πίσω) →
+  `DequeWorkspace` (+ `DequePanel`).
+- **Επόμενο: Κεφάλαιο 26 — `monotonic-stack`** (Monotonic Stack), reference `#/monotonic-stack/1…N`. Πιθανή βάση: η
+  σύνθεση του `BBScene` (σειρά εισόδου μπροστά, στοίβα πίσω) με στήλες ύψους ∝ τιμή.
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο
