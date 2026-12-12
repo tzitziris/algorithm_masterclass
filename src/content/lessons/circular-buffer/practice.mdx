@@ -1,0 +1,268 @@
+Ερωτήσεις κατανόησης, πρόβλεψης, υλοποίησης και interview. Οι απαντήσεις αποθηκεύονται τοπικά· οι λύσεις εμφανίζονται μόνο όταν τις ζητήσεις.
+
+## Πρόβλεψη
+
+<Quiz
+  id="predict-tail"
+  type="predict"
+  question="Χωρητικότητα 5, head = 3, size = 4. Πού είναι ο tail;"
+  options={["7", "2", "1", "4"]}
+  answer={1}
+>
+
+tail = (head + size) mod cap = (3 + 4) mod 5 = **2**.
+
+</Quiz>
+
+<Quiz
+  id="predict-order"
+  type="predict"
+  question="Ο πίνακας είναι [E, F, B, C, D], γεμάτος, με head = 2. Με ποια σειρά θα βγουν τα στοιχεία;"
+  options={["E, F, B, C, D", "B, C, D, E, F", "D, C, B, F, E", "C, D, E, F, B"]}
+  answer={1}
+>
+
+Ξεκινάς από το κελί 2 και ακολουθείς τον κύκλο: 2, 3, 4, 0, 1. Άρα **B, C, D, E, F**.
+
+</Quiz>
+
+<Quiz
+  id="predict-put"
+  type="predict"
+  question="Χωρητικότητα 3, άδειος. Κάνεις put 1, put 2, put 3, put 4 (η put σβήνει το παλιότερο). Πού είναι ο head και τι επιστρέφει η dequeue;"
+  options={["head = 0, επιστρέφει 4", "head = 1, επιστρέφει 2", "head = 0, επιστρέφει 1", "head = 1, επιστρέφει 4"]}
+  answer={1}
+>
+
+Το 4 γράφτηκε στο κελί 0, πάνω από το 1, και ο head προχώρησε στο **1**, όπου είναι το **2**: το παλιότερο που έμεινε.
+
+</Quiz>
+
+## Πολυπλοκότητα
+
+<Quiz
+  id="cost-worst"
+  type="complexity"
+  question="Η enqueue σε κυκλικό buffer σταθερού μεγέθους κοστίζει:"
+  options={[
+    "O(1) επιμερισμένο, αλλά O(n) στη χειρότερη περίπτωση",
+    "O(1) πάντα",
+    "O(n), γιατί καμιά φορά ο tail γυρίζει στην αρχή",
+    "O(log n)",
+  ]}
+  answer={1}
+>
+
+Η αναδίπλωση είναι ένα mod, όχι μετακίνηση. Χωρίς μεγάλωμα δεν υπάρχει ακριβή πράξη: **O(1) στη χειρότερη περίπτωση**.
+
+</Quiz>
+
+<Quiz
+  id="cost-spare"
+  type="complexity"
+  question="Χρησιμοποιείς την τεχνική με το ένα κενό κελί αντί για μετρητή. Πόσα στοιχεία χωρούν σε πίνακα 8 κελιών;"
+  options={["8", "7", "4", "9"]}
+  answer={1}
+>
+
+Ένα κελί μένει πάντα κενό, ώστε το head = tail να σημαίνει μόνο «άδειος»: **7**.
+
+</Quiz>
+
+## Κατανόηση
+
+<Quiz
+  id="concept-ambiguous"
+  type="concept"
+  question="Γιατί δεν αρκούν οι head και tail για να ξέρεις το μέγεθος;"
+  options={[
+    "Γιατί μπορεί να είναι αρνητικοί",
+    "Γιατί head = tail ισχύει και όταν είναι άδειος και όταν είναι γεμάτος",
+    "Γιατί ο tail αλλάζει σε κάθε dequeue",
+    "Αρκούν πάντα",
+  ]}
+  answer={1}
+>
+
+Η διαφορά τους mod cap έχει cap πιθανές τιμές, ενώ τα πιθανά μεγέθη είναι cap + 1. Τα μεγέθη **0 και cap** συμπίπτουν.
+
+</Quiz>
+
+<Quiz
+  id="concept-resize"
+  type="concept"
+  question="Διπλασιάζεις τον πίνακα ενός γεμάτου buffer με Arrays.copyOf, κρατώντας head και tail όπως ήταν, με head = tail = 2. Τι χαλάει;"
+  options={[
+    "Τίποτα",
+    "Τα στοιχεία στα κελιά 0 και 1 μένουν στην αρχή, ενώ η διάσχιση από τον head περνά τώρα από τα νέα κενά κελιά",
+    "Ο head βγαίνει έξω από τον πίνακα",
+    "Χάνεται το παλιότερο στοιχείο",
+  ]}
+  answer={1}
+>
+
+Με νέο μήκος, το «μετά το τελευταίο παλιό κελί» δεν είναι πια το 0. Πρέπει να αντιγράψεις με τη σειρά της ουράς: `bigger[i] = data[(head + i) % cap]`.
+
+</Quiz>
+
+<Quiz
+  id="concept-negative"
+  type="concept"
+  question="Θέλεις το κελί πριν από τον tail. Ποια έκφραση είναι σωστή στη Java για κάθε tail από 0 έως cap − 1;"
+  options={["(tail - 1) % cap", "(tail - 1 + cap) % cap", "tail - 1", "Math.abs(tail - 1) % cap"]}
+  answer={1}
+>
+
+Για tail = 0, το `(0 - 1) % cap` δίνει −1 στη Java. Προσθέτοντας cap το αποτέλεσμα γίνεται **cap − 1**.
+
+</Quiz>
+
+## Interview
+
+<Quiz
+  id="interview-average"
+  type="interview"
+  question="«Moving Average»: κινητός μέσος των τελευταίων k τιμών μιας ροής, O(1) ανά τιμή. Τι κρατάς;"
+  options={[
+    "Όλες τις τιμές, και αθροίζεις τις τελευταίες k κάθε φορά",
+    "Κυκλικό buffer k θέσεων και το άθροισμά τους: αφαιρείς αυτή που σβήνεις, προσθέτεις τη νέα",
+    "Ένα heap μεγέθους k",
+    "Μόνο το άθροισμα",
+  ]}
+  answer={1}
+>
+
+Χωρίς τον buffer δεν ξέρεις **ποια** τιμή να αφαιρέσεις. Με αυτόν, κάθε νέα τιμή είναι μία αφαίρεση, μία πρόσθεση και μία εγγραφή.
+
+</Quiz>
+
+<Quiz
+  id="interview-power"
+  type="interview"
+  question="Γιατί αρκετές υλοποιήσεις απαιτούν χωρητικότητα που είναι δύναμη του 2;"
+  options={[
+    "Γιατί η μνήμη δεσμεύεται μόνο σε δυνάμεις του 2",
+    "Γιατί τότε το i % cap γράφεται i & (cap - 1), που είναι φθηνότερο",
+    "Γιατί αλλιώς το mod δίνει λάθος αποτέλεσμα",
+    "Για να χωράει ένα κενό κελί",
+  ]}
+  answer={1}
+>
+
+Για cap = 8, το `i & 7` κρατά τα τρία τελευταία bits, δηλαδή το υπόλοιπο με το 8.
+
+</Quiz>
+
+## Υλοποίηση
+
+<Exercise title="Κινητός μέσος" level="easy">
+
+Υλοποίησε `MovingAverage(int k)` με `double next(int x)`: επιστρέφει τον μέσο όρο των τελευταίων k τιμών, ή όλων αν είναι λιγότερες.
+
+<Solution>
+
+```java
+class MovingAverage {
+    private final int[] data;
+    private int next = 0, size = 0;
+    private long sum = 0;
+
+    MovingAverage(int k) { data = new int[k]; }
+
+    double next(int x) {
+        if (size == data.length) sum -= data[next];   // αυτή που σβήνεται
+        else size++;
+        data[next] = x;
+        sum += x;
+        next = (next + 1) % data.length;
+        return (double) sum / size;
+    }
+}
+```
+
+Είναι η `put` του μαθήματος. Δεν χρειάζεται ξεχωριστός head: όταν είναι γεμάτος, το παλιότερο είναι εκεί που θα γράψεις.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Design Circular Queue" level="medium">
+
+Υλοποίησε ουρά χωρητικότητας k με `enQueue`, `deQueue` (επιστρέφουν boolean), `Front`, `Rear` (−1 αν είναι άδεια), `isEmpty` και `isFull`, κρατώντας μόνο head και size.
+
+<Solution>
+
+```java
+class MyCircularQueue {
+    private final int[] data;
+    private int head = 0, size = 0;
+
+    MyCircularQueue(int k) { data = new int[k]; }
+
+    boolean enQueue(int x) {
+        if (isFull()) return false;
+        data[(head + size) % data.length] = x;        // ο tail υπολογίζεται
+        size++;
+        return true;
+    }
+    boolean deQueue() {
+        if (isEmpty()) return false;
+        head = (head + 1) % data.length;
+        size--;
+        return true;
+    }
+    int Front() { return isEmpty() ? -1 : data[head]; }
+    int Rear()  { return isEmpty() ? -1 : data[(head + size - 1) % data.length]; }
+    boolean isEmpty() { return size == 0; }
+    boolean isFull()  { return size == data.length; }
+}
+```
+
+Με δύο μεταβλητές αντί για τρεις, δεν μπορούν να μείνουν ασύμφωνες μεταξύ τους.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Buffer που μεγαλώνει" level="medium">
+
+Άλλαξε την `enqueue` ώστε, όταν ο buffer γεμίσει, να διπλασιάζεται αντί να πετά εξαίρεση.
+
+<Solution>
+
+```java
+void enqueue(int x) {
+    if (size == data.length) {
+        int[] bigger = new int[data.length * 2];
+        int first = data.length - head;                          // από τον head ως το τέλος
+        System.arraycopy(data, head, bigger, 0, first);
+        System.arraycopy(data, 0, bigger, first, head);          // και το κομμάτι από την αρχή
+        data = bigger;
+        head = 0;
+        tail = size;
+    }
+    data[tail] = x;
+    tail = (tail + 1) % data.length;
+    size++;
+}
+```
+
+Δύο αντιγραφές κομματιών αντί για βρόχο με mod. (Το `data` δεν μπορεί πια να είναι final, και η χωρητικότητα πρέπει να είναι τουλάχιστον 1.) Κόστος O(1) επιμερισμένο.
+
+</Solution>
+
+</Exercise>
+
+## Συχνά λάθη
+
+<Callout kind="mistake" title="Αύξηση του size πριν από τον έλεγχο">
+
+Έλεγξε πρώτα αν είναι γεμάτος ή άδειος, και μετά άλλαξε δείκτες και size. Διαφορετικά, μετά από ένα αποτυχημένο enqueue ο buffer έχει χαλάσει.
+
+</Callout>
+
+<Callout kind="mistake" title="Ο tail ως θέση του τελευταίου στοιχείου">
+
+Ο tail δείχνει το επόμενο **ελεύθερο** κελί. Το τελευταίο στοιχείο είναι μία θέση πριν: `(tail - 1 + cap) % cap`.
+
+</Callout>

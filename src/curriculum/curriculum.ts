@@ -242,10 +242,13 @@ export const SECTIONS: SectionMeta[] = [
         ],
         "ready",
       ),
-      L("circular-buffer", "Circular Buffer", "Ουρά σε πίνακα σταθερού μεγέθους που «τυλίγεται».", [
-        "ring buffer",
-        "κυκλικός",
-      ]),
+      L(
+        "circular-buffer",
+        "Circular Buffer",
+        "Ουρά σε πίνακα σταθερού μεγέθους που «τυλίγεται».",
+        ["ring buffer", "κυκλικός", "κυκλική ουρά", "mod", "head", "tail", "ArrayDeque"],
+        "ready",
+      ),
       L("deques", "Deques", "Εισαγωγή και αφαίρεση και από τα δύο άκρα.", [
         "ArrayDeque",
         "double-ended queue",

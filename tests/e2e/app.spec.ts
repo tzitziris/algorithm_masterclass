@@ -1933,3 +1933,77 @@ test("queues: mobile stage without overflow @mobile", async ({ page }) => {
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("circular buffer: write at tail, read at head, wrap, reuse, full vs empty, overwrite, recap", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/circular-buffer/#step-1");
+  const scene = page.getByTestId("ring-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  await expect(scene).toHaveAttribute("data-size", "0");
+  await go(2);
+  await expect(scene).toHaveAttribute("data-queue", "11,22,33,44");
+  await expect(scene).toHaveAttribute("data-tail", "4");
+  await go(3);
+  await expect(scene).toHaveAttribute("data-head", "2");
+  await expect(page.getByTestId("ring-0")).toHaveAttribute("data-role", "stale");
+  // step 4: one ordinary tick on the ring, a jump in memory
+  await go(4);
+  await expect(scene).toHaveAttribute("data-tail", "0");
+  await expect(page.getByTestId("wrap-jump")).toBeVisible();
+  await expect(page.getByTestId("run-message")).toContainText("(5 + 1) mod 6 = 0");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("% data.length");
+  await go(5);
+  await expect(scene).toHaveAttribute("data-memory", "77,22,33,44,55,66");
+  await expect(scene).toHaveAttribute("data-queue", "33,44,55,66,77");
+  await expect(page.getByTestId("formula-table")).toContainText("(2 + i) mod 6");
+  // steps 6–7: same pointers, different size
+  await go(6);
+  await expect(page.getByTestId("error-chip")).toContainText("γεμάτος");
+  await expect(scene).toHaveAttribute("data-head", "2");
+  await expect(scene).toHaveAttribute("data-tail", "2");
+  await go(7);
+  await expect(scene).toHaveAttribute("data-head", "2");
+  await expect(scene).toHaveAttribute("data-tail", "2");
+  await expect(page.getByTestId("size-value")).toHaveText("0");
+  await expect(page.getByTestId("full-vs-empty")).toBeVisible();
+  await go(8);
+  await expect(scene).toHaveAttribute("data-queue", "44,55,66,77,88,99");
+  await expect(page.getByTestId("lost-chip")).toContainText("33");
+  await go(9);
+  await expect(page.getByTestId("cost-table")).toContainText("κυκλικός");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("circular buffer: lab capacity and script, validation, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/circular-buffer/playground/");
+  const lab = page.getByTestId("ring-lab");
+  await expect(lab.getByTestId("lab-ring")).toHaveAttribute("data-queue", "5,6,8");
+  await expect(lab.getByTestId("lab-stats")).toContainText("χάθηκαν: 3 · σφάλματα: 1");
+  await lab.getByLabel("Χωρητικότητα", { exact: true }).fill("3");
+  await lab.getByLabel("Πράξεις", { exact: true }).fill("put 1; put 2; put 3; put 4; put 5");
+  await lab.getByTestId("ring-apply").click();
+  await expect(lab.getByTestId("lab-ring")).toHaveAttribute("data-memory", "4,5,3");
+  await expect(lab.getByTestId("lab-ring")).toHaveAttribute("data-queue", "3,4,5");
+  await lab.getByLabel("Χωρητικότητα", { exact: true }).fill("20");
+  await lab.getByTestId("ring-apply").click();
+  await expect(lab.getByRole("alert")).toBeVisible();
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Άδειος ή γεμάτος;" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("circular buffer: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/circular-buffer/#step-5");
+  await expect(page.getByTestId("ring-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

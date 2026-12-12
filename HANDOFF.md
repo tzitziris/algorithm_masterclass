@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-12 · κεφάλαιο 23 (queues) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-12 · κεφάλαιο 24 (circular-buffer) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -100,8 +100,12 @@ _Checkpoint: 2026-12-12 · κεφάλαιο 23 (queues) · branch `main` · οι
   κρατά τη στήλη του· το `shift(d)` αναιρεί την κλίση ώστε οι στήλες να είναι κατακόρυφες) → `QueueWorkspace`
   (+ `QueuePanel`). Η πλάγια προβολή (`P`, `Block`, `TONES`, `ON_SLAB`) μεταφέρθηκε στο `src/components/viz/iso/oblique.tsx`
   και τη χρησιμοποιεί και το `BBScene`.
-- **Επόμενο: Κεφάλαιο 24 — `circular-buffer`** (Circular Buffer), reference `#/circular-buffer/1…N`. Ο πίνακας όπου
-  μετακινείται ο front αντί για τα στοιχεία· το μάθημα Queues (βήμα 7) τελειώνει ακριβώς σε αυτό το ερώτημα.
+- Κεφάλαιο 24 (`circular-buffer`) ολοκληρώθηκε (2026-12-12): `src/lib/algorithms/circular-buffer/ring.ts` (`traceRing` για
+  enqueue / put / dequeue, `liveCells` = (head + i) mod cap, `headTurns`/`tailTurns` = συνολικά βήματα ώστε οι δείκτες να
+  γυρίζουν μόνο μπροστά) → `RingScene` (δαχτυλίδι από `Wedge` με δική του ελλειπτική προβολή `RP(r, γωνία, z)` + σειρά
+  μνήμης με την πλάγια προβολή του `oblique.tsx`) → `RingWorkspace` (+ `RingPanel`).
+- **Επόμενο: Κεφάλαιο 25 — `deques`** (Deques), reference `#/deques/1…N`. Πιθανή βάση: η σκηνή του `queues` ή το
+  `RingScene` με πράξεις και στα δύο άκρα (το ArrayDeque είναι κυκλικός πίνακας).
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

@@ -21,6 +21,7 @@ import { SlidingWindowVisual } from "./SlidingWindowVisual";
 import { StacksVisual } from "./StacksVisual";
 import { BracketsVisual } from "./BracketsVisual";
 import { QueuesVisual } from "./QueuesVisual";
+import { RingVisual } from "./RingVisual";
 import { TwoPointersVisual } from "./TwoPointersVisual";
 
 /**
@@ -51,4 +52,5 @@ export const VISUALS: Record<string, ComponentType> = {
   stacks: StacksVisual,
   "balanced-brackets": BracketsVisual,
   queues: QueuesVisual,
+  "circular-buffer": RingVisual,
 };

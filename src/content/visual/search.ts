@@ -12,6 +12,7 @@ import { lruSearchText } from "./lru-cache";
 import { stackSearchText } from "./stacks";
 import { bbSearchText } from "./balanced-brackets";
 import { queueSearchText } from "./queues";
+import { rbSearchText } from "./circular-buffer";
 import { llSearchText } from "./linked-lists";
 import { mxSearchText } from "./matrices";
 import { miSearchText } from "./merge-intervals";
@@ -47,4 +48,5 @@ export const VISUAL_SEARCH: Record<string, () => { title: string; text: string }
   stacks: stackSearchText,
   "balanced-brackets": bbSearchText,
   queues: queueSearchText,
+  "circular-buffer": rbSearchText,
 };
