@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-13 · κεφάλαιο 25 (deques) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-13 · κεφάλαιο 26 (monotonic-stack) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -108,8 +108,11 @@ _Checkpoint: 2026-12-13 · κεφάλαιο 25 (deques) · branch `main` · οι
   state έχει και τα στοιχεία στη ράγα με σταθερή θέση `pos` και ένα `RingState` για τον πίνακα από κάτω) → `DequeScene`
   (ράγα, αποβάθρες, δίσκοι εξόδου) και ξανά `RingScene` (το `wrapped: "back"` ζωγραφίζει το άλμα προς τα πίσω) →
   `DequeWorkspace` (+ `DequePanel`).
-- **Επόμενο: Κεφάλαιο 26 — `monotonic-stack`** (Monotonic Stack), reference `#/monotonic-stack/1…N`. Πιθανή βάση: η
-  σύνθεση του `BBScene` (σειρά εισόδου μπροστά, στοίβα πίσω) με στήλες ύψους ∝ τιμή.
+- Κεφάλαιο 26 (`monotonic-stack`) ολοκληρώθηκε (2026-12-13): `src/lib/algorithms/monotonic-stack/monotonic.ts`
+  (`traceNextGreater` με mode value/days, `traceScan`, `countComparisons` για μεγάλα n, `nearest` = ορισμός των 4 παραλλαγών)
+  → `MSScene` (στήλες, πυραμίδα στοίβας πίσω, πλακίδια απαντήσεων μπροστά, βέλη στο ύψος της στήλης) → `MSWorkspace`.
+- **Επόμενο: Κεφάλαιο 27 — `monotonic-queue`** (Monotonic Queue, τελευταίο της ενότητας Stacks & Queues), reference
+  `#/monotonic-queue/1…N`. Πιθανή βάση: οι στήλες του `MSScene` με πλαίσιο παραθύρου και deque στη θέση της στοίβας.
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

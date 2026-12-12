@@ -23,6 +23,7 @@ import { BracketsVisual } from "./BracketsVisual";
 import { QueuesVisual } from "./QueuesVisual";
 import { RingVisual } from "./RingVisual";
 import { DequesVisual } from "./DequesVisual";
+import { MonotonicStackVisual } from "./MonotonicStackVisual";
 import { TwoPointersVisual } from "./TwoPointersVisual";
 
 /**
@@ -55,4 +56,5 @@ export const VISUALS: Record<string, ComponentType> = {
   queues: QueuesVisual,
   "circular-buffer": RingVisual,
   deques: DequesVisual,
+  "monotonic-stack": MonotonicStackVisual,
 };

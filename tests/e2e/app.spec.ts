@@ -2080,3 +2080,72 @@ test("deques: mobile stage without overflow @mobile", async ({ page }) => {
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("monotonic stack: scan, waiting, invariant, pops with answers, leftovers, days, variants", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/monotonic-stack/#step-1");
+  const scene = page.getByTestId("ms-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  await expect(scene).toHaveAttribute("data-answers", "·,·,·,·,·,·,·");
+  await go(2);
+  await expect(page.locator('[data-counter="cmp"]')).toContainText("12");
+  await expect(page.getByTestId("cost-compare")).toContainText("499.500");
+  await go(3);
+  await expect(scene).toHaveAttribute("data-stack", "6");
+  await go(4);
+  await expect(scene).toHaveAttribute("data-stack", "6,4,2");
+  // step 5: 5 answers 2 and 4, stops at 6
+  await go(5);
+  await expect(scene).toHaveAttribute("data-stack", "6,5");
+  await expect(scene).toHaveAttribute("data-answers", "·,5,5,·,·,·,·");
+  await page.getByRole("button", { name: "Προηγούμενη πράξη" }).click();
+  await expect(page.getByTestId("compare-chip")).toContainText("6 ≥ 5");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("while");
+  await go(6);
+  await expect(scene).toHaveAttribute("data-stack", "9");
+  // a level line has a zero-height box, which Playwright never counts as visible
+  await expect(page.locator('[data-sight="0-5"]')).toHaveCount(1);
+  await go(7);
+  await expect(scene).toHaveAttribute("data-answers", "9,5,5,9,9,—,—");
+  await expect(page.getByTestId("bar-6")).toHaveAttribute("data-role", "move");
+  await go(8);
+  await expect(page.locator('[data-counter="push"]')).toContainText("7");
+  await go(9);
+  await expect(scene).toHaveAttribute("data-answers", "5,2,1,2,1,0");
+  await go(10);
+  await expect(page.getByTestId("cost-table")).toContainText("προηγούμενο μικρότερο");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("monotonic stack: lab values, ways, presets, validation, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/monotonic-stack/playground/");
+  const lab = page.getByTestId("ms-lab");
+  const scene = lab.getByTestId("lab-ms");
+  await expect(scene).toHaveAttribute("data-answers", "7,8,6,4,6,8,—,—");
+  await lab.getByRole("button", { name: "στοίβα, απόσταση" }).click();
+  await expect(scene).toHaveAttribute("data-answers", "1,5,3,1,1,1,0,0");
+  await lab.getByRole("button", { name: "φθίνουσα" }).click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("με στοίβα: 6 · με σάρωση: 21");
+  await lab.getByLabel("Τιμές", { exact: true }).fill("1, x");
+  await lab.getByTestId("ms-apply").click();
+  await expect(lab.getByRole("alert")).toBeVisible();
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Γιατί η απάντηση είναι σωστή" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("monotonic stack: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/monotonic-stack/#step-6");
+  await expect(page.getByTestId("ms-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

@@ -260,7 +260,8 @@ export const SECTIONS: SectionMeta[] = [
         "monotonic-stack",
         "Monotonic Stack",
         "Stack που διατηρεί μονότονη σειρά: next greater element.",
-        ["μονότονη στοίβα", "next greater"],
+        ["μονότονη στοίβα", "next greater", "daily temperatures", "ιστόγραμμα", "stock span"],
+        "ready",
       ),
       L("monotonic-queue", "Monotonic Queue", "Μέγιστο κυλιόμενου παραθύρου σε O(n).", [
         "μονότονη ουρά",
