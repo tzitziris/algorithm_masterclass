@@ -10,6 +10,7 @@ import { revSearchText } from "./reversing-a-list";
 import { mergeSearchText } from "./merge-sorted-lists";
 import { lruSearchText } from "./lru-cache";
 import { stackSearchText } from "./stacks";
+import { bbSearchText } from "./balanced-brackets";
 import { llSearchText } from "./linked-lists";
 import { mxSearchText } from "./matrices";
 import { miSearchText } from "./merge-intervals";
@@ -43,4 +44,5 @@ export const VISUAL_SEARCH: Record<string, () => { title: string; text: string }
   "merge-sorted-lists": mergeSearchText,
   "lru-cache": lruSearchText,
   stacks: stackSearchText,
+  "balanced-brackets": bbSearchText,
 };

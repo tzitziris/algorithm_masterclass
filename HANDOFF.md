@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-10 · κεφάλαιο 21 (stacks) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-12 · κεφάλαιο 22 (balanced-brackets) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -90,8 +90,13 @@ _Checkpoint: 2026-12-10 · κεφάλαιο 21 (stacks) · branch `main` · οι
   workspace βγάζει το εύρος της συνάρτησης από το πρόθεμα· `run.before` = η αρχική κατάσταση για ομαλό παίξιμο) →
   `StackScene` (καθαρό isometric με `IsoBlock`/`faceTextMatrix`: βάθρο, πύργος, πλαίσιο-πίνακας με θέσεις, δίσκοι
   εισόδου/εξόδου) → `StackWorkspace` (+ `StackPanel`). Το `StackScene` ταιριάζει και για Balanced Brackets και Monotonic Stack.
-- **Επόμενο: Κεφάλαιο 22 — `balanced-brackets`** (Balanced Brackets), reference `#/balanced-brackets/1…N` (επιβεβαίωσε
-  το id). Πιθανή βάση: η συμβολοσειρά ως σειρά πλακιδίων με δείκτη i + το `StackScene` για τις ανοιχτές παρενθέσεις.
+- Κεφάλαιο 22 (`balanced-brackets`) ολοκληρώθηκε (2026-12-12): `src/lib/algorithms/balanced-brackets/brackets.ts`
+  (`traceBrackets`: στοίβα με **θέσεις**, `pairs`, `verdict` ok/wrong/none/left, γράμματα προσπερνιούνται) → `BBScene`
+  (πλάγια προβολή `P(t, d, z)` με τρεις ορατές όψεις: κείμενο οριζόντια μπροστά, πύργος πίσω· οι κύβοι κρατούν τη σειρά
+  τους στο DOM ώστε να γλιστρούν· γραμμές ζευγαριών ανά επίπεδο φωλιάσματος) → `BBWorkspace` (+ `BBPanel`). Η σκηνή
+  «σειρά εισόδου μπροστά + στοίβα πίσω» ταιριάζει και στο monotonic stack. Νέος τόνος `done` (πράσινο) στο `StageLabel`.
+- **Επόμενο: Κεφάλαιο 23 — `queues`** (Queues), reference `#/queues/1…N` (επιβεβαίωσε
+  το id). Πιθανή βάση: οριζόντια σειρά κύβων με την πλάγια προβολή του `BBScene`, με head και tail στα δύο άκρα.
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

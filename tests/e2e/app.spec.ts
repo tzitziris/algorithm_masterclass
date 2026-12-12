@@ -1787,3 +1787,76 @@ test("stacks: mobile stage without overflow @mobile", async ({ page }) => {
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("balanced-brackets: push, match, empty at the end, three failures, real code, recap", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/balanced-brackets/#step-1");
+  const scene = page.getByTestId("bb-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  await expect(scene).toHaveAttribute("data-text", "{[()]()}");
+  await expect(scene).toHaveAttribute("data-stack", "");
+  await go(3);
+  await expect(scene).toHaveAttribute("data-stack", "{[(");
+  await expect(page.getByTestId("owed")).toHaveText(") ] }");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("open.push");
+  // step 4: the closer asks the top, then the pair closes
+  await go(4);
+  await page.getByRole("button", { name: "Προηγούμενη πράξη" }).click();
+  await expect(page.getByTestId("check-chip")).toContainText("ταιριάζουν");
+  await expect(page.getByTestId("char-2")).toHaveAttribute("data-role", "compare");
+  await page.getByRole("button", { name: "Επόμενη πράξη" }).click();
+  await expect(scene).toHaveAttribute("data-pairs", "2-3");
+  await expect(page.getByTestId("char-2")).toHaveAttribute("data-where", "text");
+  await go(6);
+  await expect(scene).toHaveAttribute("data-pairs", "2-3,1-4,5-6,0-7");
+  await expect(page.getByTestId("verdict-chip")).toContainText("true");
+  // the three failures
+  await go(7);
+  await expect(scene).toHaveAttribute("data-verdict", "wrong");
+  await expect(page.getByTestId("check-chip")).toContainText("δεν ταιριάζουν");
+  await expect(page.getByTestId("counts")).toContainText("Λάθος συμπέρασμα");
+  await go(8);
+  await expect(page.getByTestId("verdict-chip")).toContainText("τίποτα να κλείσει");
+  await go(9);
+  await expect(scene).toHaveAttribute("data-verdict", "left");
+  await expect(page.getByTestId("top-chip")).toContainText("δεν έκλεισε");
+  await go(10);
+  await expect(scene).toHaveAttribute("data-pairs", "3-5,1-6");
+  await go(11);
+  await expect(scene).toHaveAttribute("data-stack", "((((");
+  await expect(page.getByTestId("cost-table")).toContainText("O(n)");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("balanced-brackets: lab text, presets, validation, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/balanced-brackets/playground/");
+  const lab = page.getByTestId("bb-lab");
+  await expect(lab.getByTestId("lab-stats")).toContainText("αποτέλεσμα: false · διαβάστηκαν 6 από 8");
+  await lab.getByLabel("Κείμενο", { exact: true }).fill("a[b(c)]");
+  await lab.getByTestId("bb-apply").click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("αποτέλεσμα: true");
+  await lab.getByRole("button", { name: "((", exact: true }).click();
+  await expect(lab.getByTestId("lab-message")).toContainText("έμειναν 2 ανοιχτές");
+  await lab.getByLabel("Κείμενο", { exact: true }).fill("abc");
+  await lab.getByTestId("bb-apply").click();
+  await expect(lab.getByRole("alert")).toBeVisible();
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Γιατί στοίβα" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("balanced-brackets: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/balanced-brackets/#step-5");
+  await expect(page.getByTestId("bb-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

@@ -219,10 +219,13 @@ export const SECTIONS: SectionMeta[] = [
         ["στοίβα", "LIFO", "Deque", "ArrayDeque", "call stack", "push", "pop"],
         "ready",
       ),
-      L("balanced-brackets", "Balanced Brackets", "Έλεγχος παρενθέσεων με stack.", [
-        "παρενθέσεις",
-        "brackets",
-      ]),
+      L(
+        "balanced-brackets",
+        "Balanced Brackets",
+        "Έλεγχος παρενθέσεων με stack.",
+        ["παρενθέσεις", "brackets", "valid parentheses", "αγκύλες", "φώλιασμα", "parser"],
+        "ready",
+      ),
       L("queues", "Queues", "First-In-First-Out: enqueue, dequeue.", ["ουρά", "FIFO"]),
       L("circular-buffer", "Circular Buffer", "Ουρά σε πίνακα σταθερού μεγέθους που «τυλίγεται».", [
         "ring buffer",

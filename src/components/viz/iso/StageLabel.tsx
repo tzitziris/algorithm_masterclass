@@ -10,7 +10,7 @@ interface Props {
   side?: Side;
   /** Leader length in pixels. */
   leader?: number;
-  tone?: "ink" | "accent" | "muted" | "hot" | "danger" | "pointer" | "compare";
+  tone?: "ink" | "accent" | "muted" | "hot" | "danger" | "pointer" | "compare" | "done";
   dim?: boolean;
   /** Horizontal offset (px) of an up/down chip relative to its leader. */
   shift?: number;
@@ -27,6 +27,7 @@ const TONE: Record<NonNullable<Props["tone"]>, string> = {
   danger: "bg-[var(--viz-swap)] text-white",
   pointer: "bg-[var(--viz-pointer)] text-white dark:text-[#0f1114]",
   compare: "bg-[var(--viz-compare)] text-[#2b1a00]",
+  done: "bg-[#1f7a3c] text-white",
 };
 
 /**
