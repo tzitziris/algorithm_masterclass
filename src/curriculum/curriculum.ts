@@ -226,7 +226,22 @@ export const SECTIONS: SectionMeta[] = [
         ["παρενθέσεις", "brackets", "valid parentheses", "αγκύλες", "φώλιασμα", "parser"],
         "ready",
       ),
-      L("queues", "Queues", "First-In-First-Out: enqueue, dequeue.", ["ουρά", "FIFO"]),
+      L(
+        "queues",
+        "Queues",
+        "First-In-First-Out: enqueue, dequeue.",
+        [
+          "ουρά",
+          "FIFO",
+          "enqueue",
+          "dequeue",
+          "offer",
+          "poll",
+          "BlockingQueue",
+          "παραγωγός καταναλωτής",
+        ],
+        "ready",
+      ),
       L("circular-buffer", "Circular Buffer", "Ουρά σε πίνακα σταθερού μεγέθους που «τυλίγεται».", [
         "ring buffer",
         "κυκλικός",

@@ -1,0 +1,252 @@
+Ερωτήσεις κατανόησης, πρόβλεψης, υλοποίησης και interview. Οι απαντήσεις αποθηκεύονται τοπικά· οι λύσεις εμφανίζονται μόνο όταν τις ζητήσεις.
+
+## Πρόβλεψη
+
+<Quiz
+  id="predict-sequence"
+  type="predict"
+  question="Άδεια ουρά: enqueue 3, enqueue 8, dequeue, enqueue 5, enqueue 1, dequeue. Τι μένει, από τον front προς τον rear;"
+  options={["3, 8", "5, 1", "3, 5", "8, 1"]}
+  answer={1}
+>
+
+Το πρώτο dequeue βγάζει το 3 και το δεύτερο το 8: τα δύο παλιότερα. Μένουν **5, 1**. (Μια στοίβα θα κρατούσε 3, 5.)
+
+</Quiz>
+
+<Quiz
+  id="predict-both"
+  type="predict"
+  question="Βάζεις 1, 2, 3 σε ουρά. Τα βγάζεις ένα-ένα και τα κάνεις push σε στοίβα. Μετά αδειάζεις τη στοίβα. Τι διαβάζεις;"
+  options={["1, 2, 3", "3, 2, 1", "2, 1, 3", "Εξαρτάται από την υλοποίηση"]}
+  answer={1}
+>
+
+Η ουρά κρατά τη σειρά (1, 2, 3), και η στοίβα την αντιστρέφει: **3, 2, 1**. Έτσι αντιστρέφεις μια ουρά.
+
+</Quiz>
+
+<Quiz
+  id="predict-pointers"
+  type="predict"
+  question="Η ουρά έχει ένα μόνο στοιχείο. Πόσοι δείκτες από τους front και rear αλλάζουν σε ένα dequeue;"
+  options={["Κανένας", "Μόνο ο front", "Μόνο ο rear", "Και οι δύο"]}
+  answer={3}
+>
+
+Ο front γίνεται `front.next`, δηλαδή null, και ο κώδικας πρέπει να κάνει null **και τον rear**.
+
+</Quiz>
+
+## Πολυπλοκότητα
+
+<Quiz
+  id="cost-drain"
+  type="complexity"
+  question="Αδειάζεις ένα ArrayList με n στοιχεία καλώντας remove(0) μέχρι να τελειώσουν. Πόσο κοστίζει συνολικά;"
+  options={["O(n)", "O(n log n)", "O(n²)", "O(1)"]}
+  answer={2}
+>
+
+Κάθε αφαίρεση μετακινεί όλα τα υπόλοιπα: (n − 1) + (n − 2) + … = n(n − 1)/2. **O(n²)**.
+
+</Quiz>
+
+<Quiz
+  id="cost-norear"
+  type="complexity"
+  question="Συνδεδεμένη ουρά που κρατά μόνο τον front, χωρίς rear. Τι χαλάει;"
+  options={[
+    "Τίποτα, ο rear είναι απλώς ευκολία",
+    "Η enqueue γίνεται O(n), γιατί πρέπει να βρει το τέλος",
+    "Η dequeue γίνεται O(n)",
+    "Η σειρά FIFO χάνεται",
+  ]}
+  answer={1}
+>
+
+Η dequeue χρειάζεται μόνο τον front. Η enqueue όμως θα διέσχιζε όλη την αλυσίδα για να βρει τον τελευταίο: **O(n)**.
+
+</Quiz>
+
+## Κατανόηση
+
+<Quiz
+  id="concept-direction"
+  type="concept"
+  question="Σε μονά συνδεδεμένη ουρά, προς τα πού πρέπει να δείχνουν τα next;"
+  options={[
+    "Από τον rear προς τον front",
+    "Από τον front προς τον rear",
+    "Δεν έχει σημασία",
+    "Και προς τις δύο κατευθύνσεις, αλλιώς δεν γίνεται O(1)",
+  ]}
+  answer={1}
+>
+
+Όταν φεύγει ο front, πρέπει να ξέρεις ποιος είναι ο επόμενος. Αν τα βέλη πήγαιναν ανάποδα, θα έπρεπε να ψάξεις τον κόμβο που δείχνει σε αυτόν: O(n).
+
+</Quiz>
+
+<Quiz
+  id="concept-java"
+  type="concept"
+  question="Ποιο ζευγάρι μεθόδων κάνει ένα ArrayDeque να συμπεριφέρεται ως ουρά;"
+  options={["push και pop", "push και poll", "offer και poll", "offer και pollLast"]}
+  answer={2}
+>
+
+Το `offer` βάζει στο τέλος και το `poll` βγάζει από την αρχή: **FIFO**. Τα `push` και `poll` δουλεύουν στο ίδιο άκρο, άρα δίνουν στοίβα, όπως και τα `offer` και `pollLast`.
+
+</Quiz>
+
+<Quiz
+  id="concept-bounded"
+  type="concept"
+  question="Ένας executor δέχεται 100 tasks το δευτερόλεπτο και ολοκληρώνει 80, μόνιμα. Η ουρά του δεν έχει όριο. Τι θα συμβεί;"
+  options={[
+    "Θα ισορροπήσει σε κάποιο μέγεθος",
+    "Μεγαλώνει κατά 20 tasks το δευτερόλεπτο, η αναμονή μεγαλώνει, και στο τέλος τελειώνει η μνήμη",
+    "Θα απορρίψει 20 tasks το δευτερόλεπτο",
+    "Τα tasks θα τρέξουν πιο γρήγορα",
+  ]}
+  answer={1}
+>
+
+Η ουρά απορροφά **προσωρινές** αυξήσεις, όχι μόνιμη υπερφόρτωση. Με όριο και πολιτική απόρριψης, το πρόβλημα φαίνεται νωρίς αντί να κρύβεται.
+
+</Quiz>
+
+## Interview
+
+<Quiz
+  id="interview-stacks"
+  type="interview"
+  question="«Implement Queue using Stacks» με στοίβες in και out. Γιατί η dequeue είναι O(1) επιμερισμένο;"
+  options={[
+    "Γιατί οι στοίβες είναι πάντα μικρές",
+    "Γιατί κάθε στοιχείο μετακινείται από την in στην out το πολύ μία φορά σε όλη του τη ζωή",
+    "Δεν είναι, είναι O(n) πάντα",
+    "Γιατί η μεταφορά γίνεται στο παρασκήνιο",
+  ]}
+  answer={1}
+>
+
+Μια dequeue μπορεί να μεταφέρει n στοιχεία, αλλά καθένα πληρώνει συνολικά δύο push και δύο pop. Για n πράξεις, O(n) δουλειά: **O(1) κατά μέσο όρο**.
+
+</Quiz>
+
+<Quiz
+  id="interview-recent"
+  type="interview"
+  question="«Number of Recent Calls»: ping(t) επιστρέφει πόσα requests έγιναν στο διάστημα [t − 3000, t]. Τα t έρχονται αυξανόμενα. Ποια λύση ταιριάζει;"
+  options={[
+    "Ταξινομημένος πίνακας και δυαδική αναζήτηση σε κάθε κλήση",
+    "Ουρά: βάζεις το t πίσω, βγάζεις από μπροστά όσα είναι παλιότερα από t − 3000, και επιστρέφεις το μέγεθος",
+    "Στοίβα με όλα τα t",
+    "HashMap από t σε πλήθος",
+  ]}
+  answer={1}
+>
+
+Τα παλιότερα είναι πάντα μπροστά. Κάθε t μπαίνει και βγαίνει από μία φορά, άρα **O(1) επιμερισμένο** ανά κλήση.
+
+</Quiz>
+
+## Υλοποίηση
+
+<Exercise title="Ουρά με δύο στοίβες" level="medium">
+
+Υλοποίησε ουρά ακεραίων με `enqueue`, `dequeue` και `isEmpty`, χρησιμοποιώντας μόνο δύο στοίβες.
+
+<Solution>
+
+```java
+class TwoStackQueue {
+    private final Deque<Integer> in = new ArrayDeque<>();
+    private final Deque<Integer> out = new ArrayDeque<>();
+
+    void enqueue(int x) { in.push(x); }
+
+    int dequeue() {
+        if (out.isEmpty())
+            while (!in.isEmpty()) out.push(in.pop());   // αντιστροφή: το παλιότερο πάνω-πάνω
+        return out.pop();                               // NoSuchElementException αν είναι άδεια
+    }
+
+    boolean isEmpty() { return in.isEmpty() && out.isEmpty(); }
+}
+```
+
+Η μεταφορά γίνεται **μόνο** όταν αδειάσει η out. Αν μεταφέρεις νωρίτερα, τα νεότερα στοιχεία κάθονται πάνω από τα παλιότερα και η σειρά χαλάει.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Αντίστροφα τα πρώτα k" level="easy">
+
+Δίνεται `Queue<Integer> q` και `k`, με 0 ≤ k ≤ μέγεθος. Αντίστρεψε τα πρώτα k στοιχεία και άφησε τα υπόλοιπα στη σειρά τους. Παράδειγμα: 1, 2, 3, 4, 5 με k = 3 → 3, 2, 1, 4, 5.
+
+<Solution>
+
+```java
+void reverseFirstK(Queue<Integer> q, int k) {
+    Deque<Integer> st = new ArrayDeque<>();
+    for (int i = 0; i < k; i++) st.push(q.poll());
+    while (!st.isEmpty()) q.offer(st.pop());              // 4, 5, 3, 2, 1
+    for (int i = q.size() - k; i > 0; i--) q.offer(q.poll()); // γύρνα τα υπόλοιπα πίσω
+}
+```
+
+Η στοίβα αντιστρέφει τα k, και μετά περιστρέφεις την ουρά κατά n − k θέσεις. O(n) χρόνος, O(k) μνήμη.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Δέντρο ανά επίπεδο" level="medium">
+
+Επέστρεψε τις τιμές δυαδικού δέντρου ως λίστα επιπέδων: πρώτα η ρίζα, μετά τα παιδιά της, και ούτω καθεξής.
+
+<Solution>
+
+```java
+List<List<Integer>> levels(TreeNode root) {
+    List<List<Integer>> out = new ArrayList<>();
+    Queue<TreeNode> q = new ArrayDeque<>();
+    if (root != null) q.offer(root);
+    while (!q.isEmpty()) {
+        int size = q.size();                  // όσοι είναι σε αυτό το επίπεδο
+        List<Integer> level = new ArrayList<>(size);
+        for (int i = 0; i < size; i++) {
+            TreeNode n = q.poll();
+            level.add(n.val);
+            if (n.left != null) q.offer(n.left);
+            if (n.right != null) q.offer(n.right);
+        }
+        out.add(level);
+    }
+    return out;
+}
+```
+
+Το μέγεθος διαβάζεται **πριν** από τον βρόχο, γιατί μέσα στον βρόχο μπαίνουν ήδη στην ουρά τα παιδιά του επόμενου επιπέδου.
+
+</Solution>
+
+</Exercise>
+
+## Συχνά λάθη
+
+<Callout kind="mistake" title="q.size() μέσα στη συνθήκη του for">
+
+Στη διάσχιση ανά επίπεδο, το `i < q.size()` αλλάζει όσο προσθέτεις παιδιά. Κράτησέ το σε μεταβλητή.
+
+</Callout>
+
+<Callout kind="mistake" title="Ξεχασμένο rear = null">
+
+Δοκίμασε κάθε δική σου υλοποίηση με enqueue, dequeue, enqueue, dequeue. Αν το δεύτερο dequeue αποτύχει, αυτή είναι η αιτία.
+
+</Callout>

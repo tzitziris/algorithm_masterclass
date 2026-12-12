@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-12 · κεφάλαιο 22 (balanced-brackets) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-12 · κεφάλαιο 23 (queues) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -95,8 +95,13 @@ _Checkpoint: 2026-12-12 · κεφάλαιο 22 (balanced-brackets) · branch `ma
   (πλάγια προβολή `P(t, d, z)` με τρεις ορατές όψεις: κείμενο οριζόντια μπροστά, πύργος πίσω· οι κύβοι κρατούν τη σειρά
   τους στο DOM ώστε να γλιστρούν· γραμμές ζευγαριών ανά επίπεδο φωλιάσματος) → `BBWorkspace` (+ `BBPanel`). Η σκηνή
   «σειρά εισόδου μπροστά + στοίβα πίσω» ταιριάζει και στο monotonic stack. Νέος τόνος `done` (πράσινο) στο `StageLabel`.
-- **Επόμενο: Κεφάλαιο 23 — `queues`** (Queues), reference `#/queues/1…N` (επιβεβαίωσε
-  το id). Πιθανή βάση: οριζόντια σειρά κύβων με την πλάγια προβολή του `BBScene`, με head και tail στα δύο άκρα.
+- Κεφάλαιο 23 (`queues`) ολοκληρώθηκε (2026-12-12): `src/lib/algorithms/queues/queue.ts` (`traceQueue` = συνδεδεμένη
+  ουρά με front/rear, `traceArrayDequeue` = πίνακας με ολισθήσεις, `arrayMoves`) → `QueueScene` (τρία ράφια· κάθε στοιχείο
+  κρατά τη στήλη του· το `shift(d)` αναιρεί την κλίση ώστε οι στήλες να είναι κατακόρυφες) → `QueueWorkspace`
+  (+ `QueuePanel`). Η πλάγια προβολή (`P`, `Block`, `TONES`, `ON_SLAB`) μεταφέρθηκε στο `src/components/viz/iso/oblique.tsx`
+  και τη χρησιμοποιεί και το `BBScene`.
+- **Επόμενο: Κεφάλαιο 24 — `circular-buffer`** (Circular Buffer), reference `#/circular-buffer/1…N`. Ο πίνακας όπου
+  μετακινείται ο front αντί για τα στοιχεία· το μάθημα Queues (βήμα 7) τελειώνει ακριβώς σε αυτό το ερώτημα.
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

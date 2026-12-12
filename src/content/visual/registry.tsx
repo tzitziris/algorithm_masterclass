@@ -20,6 +20,7 @@ import { ReverseVisual } from "./ReverseVisual";
 import { SlidingWindowVisual } from "./SlidingWindowVisual";
 import { StacksVisual } from "./StacksVisual";
 import { BracketsVisual } from "./BracketsVisual";
+import { QueuesVisual } from "./QueuesVisual";
 import { TwoPointersVisual } from "./TwoPointersVisual";
 
 /**
@@ -49,4 +50,5 @@ export const VISUALS: Record<string, ComponentType> = {
   "lru-cache": LRUVisual,
   stacks: StacksVisual,
   "balanced-brackets": BracketsVisual,
+  queues: QueuesVisual,
 };

@@ -1860,3 +1860,76 @@ test("balanced-brackets: mobile stage without overflow @mobile", async ({ page }
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("queues: enqueue, peek, dequeue in arrival order, empty error, array shifts, jobs, recap", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/queues/#step-1");
+  const scene = page.getByTestId("queue-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  await expect(scene).toHaveAttribute("data-items", "10,20,30");
+  await expect(scene).toHaveAttribute("data-input", "40");
+  // step 2: first the link, then the rear pointer
+  await go(2);
+  await page.getByRole("button", { name: "Προηγούμενη πράξη" }).click();
+  await expect(scene).toHaveAttribute("data-items", "10,20,30,40");
+  await expect(scene).toHaveAttribute("data-rear", "30");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("rear.next = node");
+  await page.getByRole("button", { name: "Επόμενη πράξη" }).click();
+  await expect(scene).toHaveAttribute("data-rear", "40");
+  await go(3);
+  await expect(page.getByTestId("front-chip")).toContainText("front → 10");
+  await go(4);
+  await expect(scene).toHaveAttribute("data-out", "10");
+  await expect(scene).toHaveAttribute("data-front", "20");
+  await expect(page.getByTestId("qitem-20")).toHaveAttribute("data-col", "1");
+  await go(5);
+  await expect(page.getByTestId("panel-out")).toHaveText("1020");
+  await expect(page.getByTestId("order-compare")).toContainText("40, 30, 20, 10");
+  await go(6);
+  await expect(page.getByTestId("error-chip")).toContainText("άδεια ουρά");
+  await expect(page.getByTestId("rear-value")).toHaveText("null");
+  await go(7);
+  await expect(scene).toHaveAttribute("data-kind", "array");
+  await expect(page.locator('[data-counter="moves"]')).toContainText("3");
+  await expect(page.getByTestId("qitem-20")).toHaveAttribute("data-col", "0");
+  await expect(page.getByTestId("cost-compare")).toContainText("999");
+  await go(8);
+  await expect(scene).toHaveAttribute("data-out", "doc,img");
+  await expect(scene).toHaveAttribute("data-items", "pdf,zip");
+  await go(9);
+  await expect(page.getByTestId("cost-table")).toContainText("ArrayDeque");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("queues: lab script, errors, validation, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/queues/playground/");
+  const lab = page.getByTestId("queue-lab");
+  await expect(lab.getByTestId("lab-queue")).toHaveAttribute("data-out", "4,9,2");
+  await expect(lab.getByTestId("lab-stats")).toContainText("6 μετακινήσεις");
+  await lab.getByLabel("Πράξεις", { exact: true }).fill("offer 1; poll; poll; offer 2");
+  await lab.getByTestId("queue-apply").click();
+  await expect(lab.getByTestId("lab-stats")).toContainText("σφάλματα: 1");
+  await expect(lab.getByTestId("lab-queue")).toHaveAttribute("data-items", "2");
+  await lab.getByLabel("Πράξεις", { exact: true }).fill("push 3");
+  await lab.getByTestId("queue-apply").click();
+  await expect(lab.getByRole("alert")).toBeVisible();
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Υλοποίηση με κόμβους" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("queues: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/queues/#step-5");
+  await expect(page.getByTestId("queue-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});
