@@ -2219,3 +2219,94 @@ test("monotonic queue: mobile stage without overflow @mobile", async ({ page }) 
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("hash tables: list, hash, bucket, hit, miss, update, spread, clash, recap", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/hash-tables/#step-1");
+  const scene = page.getByTestId("ht-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  const prev = page.getByRole("button", { name: "Προηγούμενη πράξη" });
+  await expect(scene).toHaveAttribute("data-slots", ",,,,,,,");
+  await go(2);
+  await expect(scene).toHaveAttribute("data-mode", "list");
+  await expect(page.locator('[data-counter="cmp"]')).toContainText("4");
+  await go(3);
+  await expect(scene).toHaveAttribute("data-hash", "101380");
+  await prev.click();
+  await prev.click();
+  await expect(scene).toHaveAttribute("data-hash", "3267");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("31 * h");
+  await go(4);
+  await expect(scene).toHaveAttribute("data-slots", ",,,,fig,,,");
+  await expect(page.getByTestId("mod-chip")).toContainText("101380 mod 8 = 4");
+  await go(5);
+  await expect(scene).toHaveAttribute("data-slots", "tea,,,,fig,egg,jam,");
+  await go(6);
+  await expect(page.getByTestId("verdict-chip")).toContainText("egg → 18");
+  await expect(page.locator('[data-counter="look"]')).toContainText("1");
+  await go(7);
+  await expect(page.getByTestId("verdict-chip")).toContainText("fig ≠ ham");
+  await go(8);
+  await expect(scene).toHaveAttribute("data-slots", "tea,,,,fig,egg,,");
+  await expect(page.getByTestId("contents")).toContainText("tea=28");
+  await go(9);
+  const piles = page.getByTestId("piles-scene");
+  await expect(piles).toHaveAttribute("data-fn", "poly");
+  for (let i = 0; i < 3; i++) await prev.click();
+  await expect(piles).toHaveAttribute("data-piles", "0,0,0,12,12,0,0,0");
+  await go(10);
+  await expect(page.getByTestId("verdict-chip")).toContainText("σύγκρουση");
+  await go(11);
+  await expect(page.getByTestId("cost-table")).toContainText("O(log n)");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("hash tables: a deep link opens the code at the active line", async ({ page }) => {
+  await page.goto("/learn/hash-tables/#step-3");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("return h");
+  await page.waitForTimeout(800);
+  await expect(page.locator(".code-block .line.is-active")).toBeInViewport();
+});
+
+test("hash tables: labs, clash, validation, spread, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/hash-tables/playground/");
+  const lab = page.getByTestId("ht-lab");
+  const scene = lab.getByTestId("lab-ht");
+  await expect(scene).toHaveAttribute("data-slots", "tea,,,,fig,egg,jam,");
+  await lab.getByLabel("Κλειδί", { exact: true }).fill("oat");
+  await lab.getByTestId("ht-put").click();
+  await expect(scene).toHaveAttribute("data-slots", "tea,,oat,,fig,egg,jam,");
+  await lab.getByTestId("ht-remove").click();
+  await expect(scene).toHaveAttribute("data-slots", "tea,,,,fig,egg,jam,");
+  await lab.getByLabel("Κλειδί", { exact: true }).fill("ham");
+  await lab.getByTestId("ht-put").click();
+  await expect(lab.getByTestId("lab-message")).toContainText("Σύγκρουση");
+  await lab.getByLabel("Κλειδί", { exact: true }).fill("δύο λέξεις");
+  await lab.getByTestId("ht-get").click();
+  await expect(lab.getByRole("alert")).toBeVisible();
+  const spread = page.getByTestId("spread-lab");
+  await spread.getByRole("button", { name: "πολυώνυμο" }).click();
+  await expect(spread.getByTestId("spread-stats")).toContainText("8 σε χρήση, 4 λέξεις");
+  await spread.getByLabel("Λέξεις", { exact: true }).fill("μέλι τσάι ρύζι");
+  await spread.getByTestId("spread-apply").click();
+  await expect(spread.getByTestId("spread-stats")).toContainText("3 λέξεις σε 8 κάδους");
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Γιατί O(1), και πότε όχι" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("hash tables: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/hash-tables/#step-7");
+  await expect(page.getByTestId("ht-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

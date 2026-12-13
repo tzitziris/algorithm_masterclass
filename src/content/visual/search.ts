@@ -16,6 +16,7 @@ import { rbSearchText } from "./circular-buffer";
 import { dequeSearchText } from "./deques";
 import { monotonicStackSearchText } from "./monotonic-stack";
 import { mqSearchText } from "./monotonic-queue";
+import { htSearchText } from "./hash-tables";
 import { llSearchText } from "./linked-lists";
 import { mxSearchText } from "./matrices";
 import { miSearchText } from "./merge-intervals";
@@ -55,4 +56,5 @@ export const VISUAL_SEARCH: Record<string, () => { title: string; text: string }
   deques: dequeSearchText,
   "monotonic-stack": monotonicStackSearchText,
   "monotonic-queue": mqSearchText,
+  "hash-tables": htSearchText,
 };

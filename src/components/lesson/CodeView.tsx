@@ -91,6 +91,9 @@ export function CodeView({
         top: Math.max(0, top - (activeLine ? root.clientHeight / 3 : 12)),
         behavior: "smooth",
       });
+    } else {
+      // Already visible: stop a smooth scroll still running toward an earlier line.
+      root.scrollTo({ top: root.scrollTop, behavior: "instant" });
     }
   }, [activeLine, focusFrom, focusTo, managed, lang, code.html]);
 

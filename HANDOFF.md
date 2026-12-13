@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-13 · κεφάλαιο 27 (monotonic-queue) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-13 · κεφάλαιο 28 (hash-tables) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -115,8 +115,14 @@ _Checkpoint: 2026-12-13 · κεφάλαιο 27 (monotonic-queue) · branch `main
   max/min, `traceWindowScan`, `countWindowComparisons`) → `MQScene` (υποψήφιοι στην ίδια στήλη με τις τιμές, πλαίσιο
   παραθύρου· `expired` = έφυγε από μπροστά, `popped` = νικήθηκε από πίσω) → `MQWorkspace`.
 - Η ενότητα **Stacks & Queues ολοκληρώθηκε** (κεφάλαια 21–27).
-- **Επόμενο: Κεφάλαιο 28 — `hash-tables`** (Hash Tables, πρώτο της ενότητας Hashing), reference `#/hash-tables/1…N`
-  (επιβεβαίωσε το id στο `curriculum.ts`). Το `LRUScene` έχει ήδη μια σειρά από buckets που ίσως βοηθήσει.
+- Κεφάλαιο 28 (`hash-tables`) ολοκληρώθηκε (2026-12-13): `src/lib/algorithms/hash-tables/table.ts` (`traceTable` = σειρά
+  πράξεων put/get/remove με έναν χώρο ανά κάδο, `spell` = ποιες πράξεις δείχνουν το hash γράμμα γράμμα, οι μετρητές
+  μηδενίζουν σε κάθε πράξη· `traceListFind`, `hash` = `String.hashCode`, `bucketOf`, `HASHES`, `distribute`, `spread`) →
+  `HTScene` (κάδοι πίσω, πλάκα HASH μπροστά, `route` = ορθογώνια διαδρομή) και `PilesScene` (πύργοι λέξεων) → `HTWorkspace`.
+  Η σύγκρουση μόνο ανιχνεύεται (`clash`): η λύση της είναι το επόμενο κεφάλαιο.
+- Το `CodeView` σταματά πλέον μια ομαλή κύλιση που τρέχει ακόμη όταν η νέα γραμμή είναι ήδη ορατή (αφορά όλα τα μαθήματα).
+- **Επόμενο: Κεφάλαιο 29 — `collision-handling`** (Collision Handling), reference `#/collision-handling/1…N`
+  (επιβεβαίωσε το id στο `curriculum.ts`). Το `ham` συγκρούεται με το `fig` στον κάδο 4: μπορεί να συνεχίσει το ίδιο παράδειγμα.
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

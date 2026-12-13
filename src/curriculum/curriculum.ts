@@ -281,7 +281,8 @@ export const SECTIONS: SectionMeta[] = [
         "hash-tables",
         "Hash Tables",
         "Hash functions και buckets για O(1) αναζήτηση κατά μέσο όρο.",
-        ["πίνακας κατακερματισμού", "HashMap", "hash function"],
+        ["πίνακας κατακερματισμού", "HashMap", "hash function", "κάδος", "hashCode"],
+        "ready",
       ),
       L("collision-handling", "Collision Handling", "Chaining και open addressing.", [
         "συγκρούσεις",

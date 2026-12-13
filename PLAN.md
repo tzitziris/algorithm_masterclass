@@ -63,7 +63,7 @@
 
 ### Hashing (`hashing`)
 
-- [ ] `hash-tables` — Hash Tables
+- [x] `hash-tables` — Hash Tables — ✅ κάδοι και πλάκα HASH με διαδρομή προς έναν κάδο, πραγματικό πολυωνυμικό hash γράμμα γράμμα, put / get / remove, κλειδί που λείπει σε άδειο και σε γεμάτο κάδο, σύγκρουση, σύγκριση τεσσάρων hash functions με μετρήσεις, HTLab και SpreadLab (2026-12-13)
 - [ ] `collision-handling` — Collision Handling
 - [ ] `resizing` — Resizing & Rehashing
 - [ ] `sets-and-maps` — Sets & Maps
