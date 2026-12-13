@@ -2645,3 +2645,96 @@ test("bloom filters: mobile stage without overflow @mobile", async ({ page }) =>
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("binary trees: build, leaves, depth, subtree, height, growth, sparse, chain, shapes, heights", async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/binary-trees/#step-1");
+  const scene = page.getByTestId("bt-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  const prev = page.getByRole("button", { name: "Προηγούμενη πράξη" });
+  await expect(scene).toHaveAttribute("data-nodes", "ΑΒΓ");
+  await expect(scene.locator('[data-testid^="null-"]')).toHaveCount(4);
+  await prev.click();
+  await expect(scene).toHaveAttribute("data-nodes", "ΑΒ");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("parent.left = child");
+  await go(2);
+  await expect(scene).toHaveAttribute("data-marked", "ΔΕΖΗ");
+  await go(3);
+  await expect(scene).toHaveAttribute("data-path", "ΑΒΕ");
+  await expect(page.getByTestId("value-chip")).toContainText("βάθος 2");
+  await go(4);
+  await expect(scene).toHaveAttribute("data-returned", "Δ1,Ε1,Β3");
+  await expect(page.getByTestId("node-Γ")).toHaveAttribute("data-role", "off");
+  await expect(page.locator('[data-counter="calls"]')).toContainText("7");
+  await go(5);
+  await expect(page.getByTestId("value-chip")).toContainText("επιστρέφει 3");
+  await prev.click();
+  await expect(page.getByTestId("value-chip")).toContainText("επιστρέφει 1");
+  await expect(scene).toHaveAttribute("data-path", "ΑΓ");
+  await go(6);
+  await expect(scene.locator('[data-testid^="node-"]')).toHaveCount(15);
+  await go(7);
+  await expect(scene.locator('[data-testid^="slot-"]')).toHaveCount(10);
+  await go(8);
+  await expect(page.getByTestId("value-chip")).toContainText("βάθος 6");
+  await go(9);
+  const shape = (id: string) => page.locator(`[data-shape="${id}"]`);
+  await expect(shape("balanced")).toHaveAttribute("data-ok", "false");
+  await prev.click();
+  await expect(shape("balanced")).toHaveAttribute("data-ok", "true");
+  await expect(shape("full")).toHaveAttribute("data-ok", "false");
+  await go(10);
+  await expect(page.getByTestId("height-scene")).toHaveAttribute("data-tall", "31");
+  await expect(page.getByTestId("height-scene")).toHaveAttribute("data-low", "5");
+  await go(11);
+  await expect(page.getByTestId("height-table")).toContainText("999.999");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("binary trees: build a tree by hand, measure it, levels, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/binary-trees/playground/");
+  const lab = page.getByTestId("bt-lab");
+  const scene = lab.getByTestId("lab-bt");
+  const shape = (id: string) => lab.locator(`[data-shape="${id}"]`);
+  await lab.getByRole("button", { name: "perfect" }).click();
+  await expect(scene).toHaveAttribute("data-nodes", "ΑΒΔΕΓΖΗ");
+  // a node takes its subtree with it, and its children's places are not offered any more
+  await lab.getByRole("button", { name: "Κόμβος Β: αφαίρεση του υποδέντρου" }).click();
+  await expect(scene).toHaveAttribute("data-nodes", "ΑΓΖΗ");
+  await expect(shape("balanced")).toHaveAttribute("data-ok", "false");
+  await expect(lab.getByRole("button", { name: "Άδεια θέση: βάθος 2, θέση 1" })).toHaveCount(0);
+  // the same from the keyboard
+  await lab.getByRole("button", { name: "Άδεια θέση: βάθος 1, θέση 1" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(scene).toHaveAttribute("data-nodes", /Β/);
+  await expect(shape("full")).toHaveAttribute("data-ok", "true");
+  await lab.getByTestId("bt-size").click();
+  await expect(lab.getByTestId("lab-message")).toContainText("1 + 1 + 3 = 5");
+  await lab.getByTestId("bt-height").click();
+  await expect(lab.getByTestId("lab-message")).toContainText("= 2");
+  const level = page.getByTestId("level-lab");
+  await level.getByRole("slider", { name: "Πλήθος κόμβων" }).fill("8");
+  await expect(level.getByTestId("lab-levels")).toHaveAttribute("data-levels", "1,2,4,1");
+  await expect(level.getByTestId("level-stats")).toContainText("Μικρότερο ύψος 3, μεγαλύτερο 7");
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Ο ορισμός είναι αναδρομικός" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("binary trees: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/binary-trees/#step-6");
+  await expect(page.getByTestId("bt-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

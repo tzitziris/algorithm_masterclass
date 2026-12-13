@@ -1,0 +1,341 @@
+"use client";
+
+import type { CubeRole } from "@/components/viz/arrays/ArrayShelf";
+import { Block, KD, KT, ON_SLAB, P, SHEAR, TONES } from "@/components/viz/iso/oblique";
+import { Frame, OFF_INK, R, T_OFF, type Chip } from "@/components/viz/iso/shelf";
+import { DARK, pts, T_SLAB } from "@/components/viz/linked-lists/floor";
+import { slotCol, type Layout, type Side, type Tree } from "@/lib/algorithms/trees/tree";
+import type { Pt } from "@/lib/iso/iso";
+
+/**
+ * Distance between columns. Two nodes of a level are at least two columns
+ * apart, so columns may be narrower than a node; small trees spread out.
+ */
+const pitch = (cols: number) => Math.max(0.78, Math.min(1.6, 7.6 / cols));
+const CW = 1.12;
+const CD = 0.9;
+const BH = 0.92;
+const SLAB_H = 0.4;
+const EDGE = CD / 2 + 0.16;
+const MONO = { fontFamily: "var(--font-mono)" };
+const MOVE = { transition: "transform 0.55s cubic-bezier(0.35, 0.7, 0.3, 1)" };
+
+export type NodeRole = CubeRole | "off";
+export interface NodeChip extends Omit<Chip, "p"> {
+  /** node the chip points at */
+  node: string;
+}
+
+/**
+ * TreeScene: every depth is a shelf, the root at the back and the leaves in
+ * front, so the depth of a node is the shelf it stands on. Pointers run from
+ * the foot of a node to the top of its child. Built for the whole Trees
+ * section: the caller decides roles, badges and which pointers stand out.
+ */
+export function TreeScene({
+  tree,
+  layout,
+  roleOf,
+  hotEdge,
+  badgeOf,
+  ghosts,
+  nulls,
+  empty,
+  chips = [],
+  onSlot,
+  onNode,
+  label,
+  data,
+  testId = "tree-scene",
+}: {
+  tree: Tree;
+  layout: Layout;
+  roleOf(id: string): NodeRole;
+  /** the pointer that leads to this node stands out */
+  hotEdge?(child: string): boolean;
+  /** small number on the corner of a node, e.g. what its call returned */
+  badgeOf?(id: string): string | undefined;
+  /** outline the places of a perfect tree that are empty */
+  ghosts?: boolean;
+  /** draw the pointers that are null */
+  nulls?: boolean;
+  /** the null pointer being followed */
+  empty?: { parent: string; side: Side };
+  chips?: NodeChip[];
+  /** make empty places clickable (needs `ghosts`): returns nothing where no node can stand */
+  onSlot?(depth: number, pos: number): (() => void) | undefined;
+  /** make nodes clickable; returns the action's name, or nothing when there is none */
+  onNode?(id: string): { name: string; run(): void } | undefined;
+  label: string;
+  data?: Record<`data-${string}`, string>;
+  testId?: string;
+}) {
+  const { cols, rows, at } = layout;
+  /** many levels stand closer together */
+  const air = rows > 5 ? 0.28 : 0.62;
+  const GAP = (BH + SLAB_H + air) / KD + EDGE + CD / 2;
+  const sp = pitch(cols);
+  const width = Math.max(cols * sp, 5.4);
+  const t = (col: number) => width / 2 + (col - (cols - 1) / 2) * sp;
+  const t0 = (narrow: boolean) => -(narrow ? 0.25 : 1.75);
+  const t1 = width + 0.35;
+  const depths = Array.from({ length: rows }, (_, k) => k);
+
+  const foot = (id: string, side?: Side) =>
+    R(
+      at[id].depth * GAP,
+      t(at[id].col) + (side ? (side === "left" ? -0.26 : 0.26) : 0),
+      CD / 2,
+      0.02,
+    );
+  const head = (id: string) => R(at[id].depth * GAP, t(at[id].col), -CD / 2 + 0.16, BH);
+
+  const arrow = (a: Pt, b: Pt, hot: boolean, key: string) => {
+    const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+    const u = { x: (b.x - a.x) / len, y: (b.y - a.y) / len };
+    const q = { x: b.x - u.x * 0.26, y: b.y - u.y * 0.26 };
+    const color = hot ? "var(--accent)" : "var(--text-2)";
+    return (
+      <g key={key} data-testid={key} data-hot={hot}>
+        <line
+          x1={a.x}
+          y1={a.y}
+          x2={q.x}
+          y2={q.y}
+          stroke={color}
+          strokeWidth={hot ? 3.4 : 1.8}
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+        />
+        <polygon
+          points={`${b.x},${b.y} ${q.x - u.y * 0.13},${q.y + u.x * 0.13} ${q.x + u.y * 0.13},${q.y - u.x * 0.13}`}
+          fill={color}
+        />
+      </g>
+    );
+  };
+  /** a pointer that leads nowhere: a short wire with an end plate */
+  const stub = (id: string, side: Side) => {
+    const a = foot(id, side);
+    const b = { x: a.x + (side === "left" ? -0.12 : 0.12), y: a.y + 0.62 };
+    const hot = empty?.parent === id && empty.side === side;
+    const color = hot ? "var(--viz-swap)" : "var(--muted)";
+    return (
+      <g key={`null-${id}-${side}`} data-testid={`null-${id}-${side}`} data-hot={hot}>
+        <line
+          x1={a.x}
+          y1={a.y}
+          x2={b.x}
+          y2={b.y}
+          stroke={color}
+          strokeWidth={hot ? 3 : 1.6}
+          vectorEffect="non-scaling-stroke"
+        />
+        <line
+          x1={b.x - 0.17}
+          y1={b.y}
+          x2={b.x + 0.17}
+          y2={b.y}
+          stroke={color}
+          strokeWidth={hot ? 3.4 : 2.2}
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      </g>
+    );
+  };
+  const press = (run: () => void) => ({
+    role: "button",
+    tabIndex: 0,
+    onClick: run,
+    onKeyDown: (e: React.KeyboardEvent) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      e.stopPropagation();
+      run();
+    },
+    style: { cursor: "pointer" },
+  });
+
+  const ids = Object.keys(tree.nodes).filter((id) => at[id]);
+  const byDepth = (k: number) =>
+    ids.filter((id) => at[id].depth === k).sort((a, b) => at[a].col - at[b].col);
+  const taken = new Set(ids.map((id) => `${at[id].depth}:${at[id].col}`));
+  const parentOf = Object.fromEntries(
+    ids.flatMap((id) =>
+      (["left", "right"] as const).flatMap((side) => {
+        const child = tree.nodes[id][side];
+        return child ? [[child, { id, side }]] : [];
+      }),
+    ),
+  ) as Record<string, { id: string; side: Side } | undefined>;
+
+  return (
+    <Frame
+      testId={testId}
+      data={data}
+      label={label}
+      chips={chips
+        .filter((c) => at[c.node])
+        .map(({ node, ...c }) => ({
+          ...c,
+          p: R(at[node].depth * GAP, t(at[node].col), 0, BH),
+        }))}
+      bounds={(narrow) => ({
+        minX: P(t0(narrow), EDGE).x,
+        maxX: P(t1, -EDGE).x,
+        minY: P(0, -CD / 2, BH).y,
+        maxY: R((rows - 1) * GAP, 0, EDGE, -SLAB_H).y + (nulls ? 0.4 : 0),
+      })}
+    >
+      {(narrow) =>
+        depths.map((k) => {
+          const row = k * GAP;
+          const off = (SHEAR * row) / KT;
+          const c = R(row, t0(narrow) + 0.18, EDGE, -SLAB_H / 2);
+          return (
+            <g key={k}>
+              <Block
+                t0={t0(narrow) + off}
+                t1={t1 + off}
+                d0={row - EDGE}
+                d1={row + EDGE}
+                h={SLAB_H}
+                z0={-SLAB_H}
+                tone={T_SLAB}
+              />
+              {!narrow && (
+                <text
+                  x={c.x}
+                  y={c.y}
+                  dominantBaseline="central"
+                  fontSize={rows > 5 ? 0.37 : 0.29}
+                  fontWeight={700}
+                  fill={ON_SLAB}
+                >
+                  βάθος {k}
+                </text>
+              )}
+              {ghosts &&
+                Array.from({ length: 2 ** k }, (_, pos) => {
+                  const col = slotCol(rows - 1, k, pos);
+                  if (taken.has(`${k}:${col}`)) return null;
+                  const x = t(col);
+                  const add = onSlot?.(k, pos);
+                  const free = add !== undefined;
+                  return (
+                    <polygon
+                      key={pos}
+                      points={pts([
+                        R(row, x - CW / 2, -CD / 2),
+                        R(row, x + CW / 2, -CD / 2),
+                        R(row, x + CW / 2, CD / 2),
+                        R(row, x - CW / 2, CD / 2),
+                      ])}
+                      fill={free ? "var(--accent)" : "none"}
+                      fillOpacity={free ? 0.12 : undefined}
+                      stroke={free ? "var(--accent)" : "var(--iso-ghost)"}
+                      strokeDasharray="4 4"
+                      strokeWidth={1.3}
+                      vectorEffect="non-scaling-stroke"
+                      data-testid={`slot-${k}-${pos}`}
+                      {...(free && {
+                        ...press(add),
+                        "aria-label": `Άδεια θέση: βάθος ${k}, θέση ${pos + 1}`,
+                      })}
+                    />
+                  );
+                })}
+              {byDepth(k).map((id) => {
+                const parent = parentOf[id];
+                return parent && at[parent.id].depth === k - 1
+                  ? arrow(foot(parent.id, parent.side), head(id), !!hotEdge?.(id), `edge-${id}`)
+                  : null;
+              })}
+              {byDepth(k).map((id) => {
+                const n = tree.nodes[id];
+                const role = roleOf(id);
+                const badge = badgeOf?.(id);
+                const p = R(row, t(at[id].col), 0);
+                const f = P(0, CD / 2, BH / 2);
+                const b = P(0.4, -CD / 4, BH);
+                const action = onNode?.(id);
+                return (
+                  <g
+                    key={id}
+                    style={{ ...MOVE, transform: `translate(${p.x}px, ${p.y}px)` }}
+                    data-testid={`node-${id}`}
+                    data-role={role}
+                  >
+                    <g
+                      className="iso-enter"
+                      {...(action && { ...press(action.run), "aria-label": action.name })}
+                    >
+                      <Block
+                        t0={-CW / 2}
+                        t1={CW / 2}
+                        d0={-CD / 2}
+                        d1={CD / 2}
+                        h={BH}
+                        tone={role === "off" ? T_OFF : TONES[role]}
+                        hatch={role === "plain"}
+                      />
+                      <text
+                        x={f.x}
+                        y={f.y}
+                        textAnchor="middle"
+                        dominantBaseline="central"
+                        fontSize={Math.min(0.62, (CW * KT - 0.14) / (n.value.length * 0.62))}
+                        fontWeight={700}
+                        fill={
+                          role === "off" ? OFF_INK : DARK.includes(role) ? "#ffffff" : "#2b2416"
+                        }
+                        style={MONO}
+                      >
+                        {n.value}
+                      </text>
+                      {badge !== undefined && (
+                        <g data-testid={`badge-${id}`}>
+                          <circle
+                            cx={b.x}
+                            cy={b.y}
+                            r={0.31}
+                            fill="#1f7a3c"
+                            stroke="var(--surface)"
+                            strokeWidth={1.6}
+                            vectorEffect="non-scaling-stroke"
+                          />
+                          <text
+                            x={b.x}
+                            y={b.y}
+                            textAnchor="middle"
+                            dominantBaseline="central"
+                            fontSize={badge.length > 1 ? 0.32 : 0.4}
+                            fontWeight={700}
+                            fill="#ffffff"
+                            style={MONO}
+                          >
+                            {badge}
+                          </text>
+                        </g>
+                      )}
+                    </g>
+                  </g>
+                );
+              })}
+              {byDepth(k).flatMap((id) =>
+                (["left", "right"] as const)
+                  .filter(
+                    (side) =>
+                      tree.nodes[id][side] === null &&
+                      (nulls || (empty?.parent === id && empty.side === side)),
+                  )
+                  .map((side) => stub(id, side)),
+              )}
+            </g>
+          );
+        })
+      }
+    </Frame>
+  );
+}

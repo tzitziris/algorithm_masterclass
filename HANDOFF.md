@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-14 · κεφάλαιο 32 (bloom-filters) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-14 · κεφάλαιο 33 (binary-trees) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -144,8 +144,15 @@ _Checkpoint: 2026-12-14 · κεφάλαιο 32 (bloom-filters) · branch `main` 
   `BFWorkspace`.
 - Τα ράφια με μπλοκ που ταξιδεύουν μεταφέρθηκαν στο κοινό `src/components/viz/iso/shelf.tsx`· τα χρησιμοποιούν τα κεφάλαια 31 και 32.
 - Η ενότητα **Hashing ολοκληρώθηκε** (κεφάλαια 28–32).
-- **Επόμενο: Κεφάλαιο 33 — `binary-trees`** (Binary Trees), το πρώτο της ενότητας Trees, reference `#/binary-trees/1…N`.
-  Χρειάζεται νέα σκηνή δέντρου, που θα τη χρησιμοποιήσουν και τα επόμενα μαθήματα της ενότητας.
+- Κεφάλαιο 33 (`binary-trees`) ολοκληρώθηκε (2026-12-14). **Κοινά για όλη την ενότητα Trees**:
+  `src/lib/algorithms/trees/tree.ts` (`Tree` με σταθερά ids, `fromSlots`, `chain`, `attach`, `levels`, `under`, `heightOf`,
+  ορισμοί σχημάτων, `slotLayout` = θέσεις perfect δέντρου ώστε οι κόμβοι να μη μετακινούνται, `inorderLayout` = μία στήλη ανά
+  κόμβο για οποιοδήποτε σχήμα) και `src/components/viz/trees/TreeScene.tsx` (ένα ράφι ανά βάθος· ρόλοι, τονισμένες ακμές,
+  σήματα, κενές θέσεις, null, ετικέτες, κλικ σε κόμβους και θέσεις).
+  Του μαθήματος: `src/lib/algorithms/binary-trees/measure.ts` (`traceBuild`, `traceWalk`, `traceMeasure`, `traceGrow`,
+  `traceShapes`, `minHeight`, `perLevel`) → `BTScene` (κατάσταση → ρόλοι) → `BTWorkspace`.
+- **Επόμενο: Κεφάλαιο 34 — `tree-traversals`** (Tree Traversals), reference `#/tree-traversals/1…N`. Το `TreeScene` και το μοτίβο
+  του `traceMeasure` (ανοιχτές κλήσεις στο `path`) είναι έτοιμα· θα χρειαστεί σειρά εξόδου και ουρά/στοίβα δίπλα στο δέντρο.
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

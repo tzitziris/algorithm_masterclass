@@ -71,7 +71,7 @@
 
 ### Trees (`trees`)
 
-- [ ] `binary-trees` — Binary Trees
+- [x] `binary-trees` — Binary Trees — ✅ κάθε βάθος ένα ράφι, κόμβοι με δείκτες και null, φύλλα, δρόμος και βάθος, αναδρομικό μέγεθος υποδέντρου και ύψος με ό,τι επέστρεψε κάθε κλήση, 15 κόμβοι ανά επίπεδο, αραιό δέντρο, αλυσίδα, full / complete / perfect / balanced, ύψος log n έναντι n, BTLab με κλικ και LevelLab (2026-12-14)
 - [ ] `tree-traversals` — Tree Traversals
 - [ ] `lowest-common-ancestor` — Lowest Common Ancestor
 - [ ] `binary-search-trees` — Binary Search Trees

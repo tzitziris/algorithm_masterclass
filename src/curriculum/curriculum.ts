@@ -319,10 +319,13 @@ export const SECTIONS: SectionMeta[] = [
     title: "Trees",
     subtitle: "Ιεραρχικές δομές",
     lessons: [
-      L("binary-trees", "Binary Trees", "Κόμβοι με έως δύο παιδιά, ύψος και βάθος.", [
-        "δυαδικό δέντρο",
-        "δέντρα",
-      ]),
+      L(
+        "binary-trees",
+        "Binary Trees",
+        "Κόμβοι με έως δύο παιδιά, ύψος και βάθος.",
+        ["δυαδικό δέντρο", "δέντρα", "ρίζα", "φύλλο", "ύψος", "βάθος", "υποδέντρο"],
+        "ready",
+      ),
       L("tree-traversals", "Tree Traversals", "Preorder, inorder, postorder, level-order.", [
         "διάσχιση",
         "BFS",
