@@ -17,6 +17,7 @@ import { dequeSearchText } from "./deques";
 import { monotonicStackSearchText } from "./monotonic-stack";
 import { mqSearchText } from "./monotonic-queue";
 import { rsSearchText } from "./resizing";
+import { bfSearchText } from "./bloom-filters";
 import { smSearchText } from "./sets-and-maps";
 import { chSearchText } from "./collision-handling";
 import { htSearchText } from "./hash-tables";
@@ -63,4 +64,5 @@ export const VISUAL_SEARCH: Record<string, () => { title: string; text: string }
   "collision-handling": chSearchText,
   resizing: rsSearchText,
   "sets-and-maps": smSearchText,
+  "bloom-filters": bfSearchText,
 };

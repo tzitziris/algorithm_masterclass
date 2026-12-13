@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * Building blocks of scenes made of rows: slabs standing one behind the other
+ * on the oblique floor, with labelled blocks that travel between them.
+ */
 import { useMemo, type ReactNode } from "react";
 import type { CubeRole } from "@/components/viz/arrays/ArrayShelf";
 import { IsoDefs } from "@/components/viz/iso/IsoDefs";
@@ -44,9 +48,11 @@ export interface Chip {
   p: Pt;
   text: string;
   tone: "danger" | "hot" | "done" | "compare" | "muted" | "accent" | "ink";
+  /** leader length in pixels, to lift a chip over its neighbour */
+  leader?: number;
 }
 
-/** Stage frame shared by the scenes of the lesson: camera, SVG root and chips over it. */
+/** Stage frame of a scene of shelves: camera, SVG root and chips over it. */
 export function Frame({
   bounds,
   label,
@@ -107,7 +113,7 @@ export function Frame({
                   x={x}
                   y={c.p.y * cam.s + cam.ty}
                   side="up"
-                  leader={13}
+                  leader={c.leader ?? 13}
                   shift={Math.max(8 + half - x, 0) - Math.max(x + half + 8 - size.width, 0)}
                   tone={c.tone}
                   className="font-mono text-[12.5px] font-semibold"
@@ -148,7 +154,7 @@ export function Shelf({
   back?: number;
   colOf?(k: number): number;
   width?: number;
-  hot?: number;
+  hot?: number | number[];
   /** text under each cell; none: no text */
   names?(k: number): string;
 }) {
@@ -179,7 +185,7 @@ export function Shelf({
         </text>
       )}
       {Array.from({ length: cells }, (_, k) => {
-        const on = hot === k;
+        const on = Array.isArray(hot) ? hot.includes(k) : hot === k;
         const i = R(row, colOf(k), EDGE, -SLAB_H / 2);
         const t = colOf(k);
         return (

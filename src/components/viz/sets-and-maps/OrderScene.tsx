@@ -3,7 +3,20 @@
 import { ON_SLAB, P } from "@/components/viz/iso/oblique";
 import { BUCKETS } from "@/lib/algorithms/hash-tables/table";
 import { entries, type OrderState } from "@/lib/algorithms/sets-and-maps/keyed";
-import { BH, CD, chainGap, colT, EDGE, Frame, Piece, R, rowGap, Shelf, SLAB_H, SP } from "./parts";
+import {
+  BH,
+  CD,
+  chainGap,
+  colT,
+  EDGE,
+  Frame,
+  Piece,
+  R,
+  rowGap,
+  Shelf,
+  SLAB_H,
+  SP,
+} from "@/components/viz/iso/shelf";
 
 const ROW = rowGap(BH, 0.4);
 

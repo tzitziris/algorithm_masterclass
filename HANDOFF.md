@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-14 · κεφάλαιο 31 (sets-and-maps) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-14 · κεφάλαιο 32 (bloom-filters) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -136,10 +136,16 @@ _Checkpoint: 2026-12-14 · κεφάλαιο 31 (sets-and-maps) · branch `main` 
   `mode: set | count | pair | group` και κοινό `recorder` για όλους τους βρόχους· `traceAsk`, `traceUnique`, `traceCommon`,
   `traceCount`, `tracePair`, `traceGroup`, `traceOrders`, `traceFloor`· ο μετρητής `list` = συγκρίσεις αν ήταν λίστα) →
   `SMScene` (είσοδος μπροστά, πίνακας πίσω, `fit` = κατάσταση που κρατά σταθερή την κάμερα), `OrderScene`, `TierScene`, με
-  κοινά κομμάτια στο `parts.tsx` (`Frame`, `Shelf`, `Piece`, `T_OFF`, `chainGap`) → `SMWorkspace`. Η ιστορία δίνει σε κάθε
+  κοινά κομμάτια στο `viz/iso/shelf.tsx` (`Frame`, `Shelf`, `Piece`, `T_OFF`, `chainGap`) → `SMWorkspace`. Η ιστορία δίνει σε κάθε
   βήμα ένα `play` (σκηνή + trace).
-- **Επόμενο: Κεφάλαιο 32 — `bloom-filters`** (Bloom Filters), reference `#/bloom-filters/1…N`. Είναι το τελευταίο της
-  ενότητας Hashing. Τα `Frame`, `Shelf` και `Piece` του `parts.tsx` ίσως ταιριάζουν· αν χρησιμοποιηθούν, να πάνε στο `viz/iso`.
+- Κεφάλαιο 32 (`bloom-filters`) ολοκληρώθηκε (2026-12-14): `src/lib/algorithms/bloom-filters/bloom.ts` (`bitsOf` = (hashCode + i · fnv)
+  mod m, `traceFilter` για add / check / ask / remove, `filterWith`, `measuredRate`, `theoryRate`, `bestK`, `bitsFor`) →
+  `BFScene` (αιτήματα, φίλτρο, βάση· το κλειδί ταξιδεύει ως τη βάση μόνο στο «ίσως») και `RateScene` (πάνω στο `BarRows`) →
+  `BFWorkspace`.
+- Τα ράφια με μπλοκ που ταξιδεύουν μεταφέρθηκαν στο κοινό `src/components/viz/iso/shelf.tsx`· τα χρησιμοποιούν τα κεφάλαια 31 και 32.
+- Η ενότητα **Hashing ολοκληρώθηκε** (κεφάλαια 28–32).
+- **Επόμενο: Κεφάλαιο 33 — `binary-trees`** (Binary Trees), το πρώτο της ενότητας Trees, reference `#/binary-trees/1…N`.
+  Χρειάζεται νέα σκηνή δέντρου, που θα τη χρησιμοποιήσουν και τα επόμενα μαθήματα της ενότητας.
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

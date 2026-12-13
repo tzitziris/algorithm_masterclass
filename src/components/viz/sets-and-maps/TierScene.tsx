@@ -4,7 +4,7 @@ import type { CubeRole } from "@/components/viz/arrays/ArrayShelf";
 import { Block, P, TONES } from "@/components/viz/iso/oblique";
 import { DARK, T_SLAB } from "@/components/viz/linked-lists/floor";
 import type { FloorState, Tier } from "@/lib/algorithms/sets-and-maps/keyed";
-import { CD, EDGE, Frame, OFF_INK, SLAB_H, T_OFF, type Chip } from "./parts";
+import { CD, EDGE, Frame, OFF_INK, SLAB_H, T_OFF, type Chip } from "@/components/viz/iso/shelf";
 
 const W = 1.5;
 const tOf = (k: number) => k * W;

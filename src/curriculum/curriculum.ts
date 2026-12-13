@@ -305,10 +305,13 @@ export const SECTIONS: SectionMeta[] = [
         ["σύνολο", "λεξικό", "διπλότυπα", "μέτρηση", "Two Sum", "ομαδοποίηση", "TreeMap"],
         "ready",
       ),
-      L("bloom-filters", "Bloom Filters", "Πιθανοτική δομή: «σίγουρα όχι» ή «ίσως».", [
-        "πιθανοτική",
-        "false positive",
-      ]),
+      L(
+        "bloom-filters",
+        "Bloom Filters",
+        "Πιθανοτική δομή: «σίγουρα όχι» ή «ίσως».",
+        ["πιθανοτική", "false positive", "ψευδώς θετικό", "bit", "cache penetration"],
+        "ready",
+      ),
     ],
   },
   {

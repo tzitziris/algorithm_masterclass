@@ -2561,3 +2561,87 @@ test("sets and maps: mobile stage without overflow @mobile", async ({ page }) =>
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("bloom filters: direct, add, shared, no, maybe, false positive, service, removal, rates", async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/bloom-filters/#step-1");
+  const scene = page.getByTestId("bf-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  const prev = page.getByRole("button", { name: "Προηγούμενη πράξη" });
+  await expect(page.locator('[data-counter="trips"]')).toContainText("3");
+  await go(2);
+  await expect(scene).toHaveAttribute("data-bits", "000100100000");
+  await go(3);
+  await expect(scene).toHaveAttribute("data-bits", "000100111100");
+  await expect(page.getByTestId("bit-chip")).toContainText("bit 8: ήταν ήδη 1");
+  await go(4);
+  await expect(page.getByTestId("answer-chip")).toContainText("σίγουρα όχι");
+  await prev.click();
+  await expect(page.getByTestId("bit-chip")).toContainText("bit 2: 0");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("!bits[index");
+  await go(5);
+  await expect(page.getByTestId("answer-chip")).toContainText("πιασμένο");
+  await go(6);
+  await expect(page.getByTestId("answer-chip")).toContainText("ψευδώς θετικό");
+  await expect(page.getByTestId("setter-3")).toContainText("maria");
+  await go(7);
+  await expect(page.locator('[data-counter="trips"]')).toContainText("2");
+  await expect(scene).toHaveAttribute("data-requests", /maria:hit.*irene:wasted/);
+  await go(8);
+  await expect(scene).toHaveAttribute("data-wrong", "negative");
+  await expect(page.getByTestId("verdict")).toContainText("λάθος!");
+  await go(9);
+  await expect(page.getByTestId("rate-scene")).toBeVisible();
+  await expect(page.getByTestId("fill-table")).toContainText("32");
+  await go(10);
+  await expect(page.getByTestId("hash-table")).toContainText("8 bit/κλειδί");
+  await go(11);
+  await expect(page.getByTestId("budget-table")).toContainText("1,25 MB");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("bloom filters: labs, wrong removal, validation, rates, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/bloom-filters/playground/");
+  const lab = page.getByTestId("bf-lab");
+  const scene = lab.getByTestId("lab-bf");
+  const name = lab.getByLabel("Όνομα", { exact: true });
+  await expect(scene).toHaveAttribute("data-wrong", "positive");
+  await name.fill("nikos");
+  await lab.getByTestId("bf-remove").click();
+  await name.fill("eleni");
+  await lab.getByTestId("bf-ask").click();
+  await expect(scene).toHaveAttribute("data-wrong", "negative");
+  await name.fill("zoe");
+  await lab.getByTestId("bf-remove").click();
+  await expect(lab.getByRole("alert")).toContainText("δεν υπάρχει");
+  // another size rebuilds the filter from the stored names
+  await lab.getByRole("button", { name: "16 bit" }).click();
+  await expect(scene).toHaveAttribute("data-db", "maria,eleni");
+  await expect(scene).toHaveAttribute("data-bits", /^[01]{16}$/);
+  const rate = page.getByTestId("rate-lab");
+  await rate.getByRole("slider", { name: "Bit ανά κλειδί" }).fill("8");
+  await rate.getByRole("slider", { name: "Πλήθος hash functions" }).fill("6");
+  await expect(rate.getByTestId("rate-stats")).toContainText("περίπου 6");
+  await expect(rate.getByTestId("rate-stats")).toContainText("1 MB");
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Διαλέγοντας m και k" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("bloom filters: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/bloom-filters/#step-7");
+  await expect(page.getByTestId("bf-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

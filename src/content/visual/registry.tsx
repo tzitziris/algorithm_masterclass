@@ -6,6 +6,7 @@ import { DynamicVisual } from "./DynamicVisual";
 import { FastSlowVisual } from "./FastSlowVisual";
 import { IntervalsVisual } from "./IntervalsVisual";
 import { ResizingVisual } from "./ResizingVisual";
+import { BloomVisual } from "./BloomVisual";
 import { SetsMapsVisual } from "./SetsMapsVisual";
 import { CollisionVisual } from "./CollisionVisual";
 import { HashTablesVisual } from "./HashTablesVisual";
@@ -67,4 +68,5 @@ export const VISUALS: Record<string, ComponentType> = {
   "collision-handling": CollisionVisual,
   resizing: ResizingVisual,
   "sets-and-maps": SetsMapsVisual,
+  "bloom-filters": BloomVisual,
 };

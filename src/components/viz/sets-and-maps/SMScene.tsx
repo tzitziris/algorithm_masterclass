@@ -25,7 +25,7 @@ import {
   SLAB_H,
   SP,
   type Chip,
-} from "./parts";
+} from "@/components/viz/iso/shelf";
 
 /** air between a stored entry and the block that asks about it */
 const HOVER = 0.6;
