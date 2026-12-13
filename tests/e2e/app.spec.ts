@@ -2310,3 +2310,81 @@ test("hash tables: mobile stage without overflow @mobile", async ({ page }) => {
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("collision handling: chains, probing, wrap-around, wrong removal, tombstone, load", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/collision-handling/#step-1");
+  const scene = page.getByTestId("ch-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  const prev = page.getByRole("button", { name: "Προηγούμενη πράξη" });
+  await expect(page.getByTestId("verdict-chip")).toContainText("fig ≠ ham");
+  await go(2);
+  await expect(scene).toHaveAttribute("data-table", "tea,,,,fig>ham,egg,,");
+  await go(3);
+  await expect(scene).toHaveAttribute("data-table", "tea,,,,fig>ham>pea,egg,,");
+  await expect(page.locator('[data-counter="cmp"]')).toContainText("3");
+  await go(4);
+  await expect(scene).toHaveAttribute("data-table", "tea,,,,fig>pea,egg,,");
+  await go(5);
+  await expect(scene).toHaveAttribute("data-table", "tea,,,,fig,egg,ham,");
+  await expect(scene).toHaveAttribute("data-looks", "4,5,6");
+  await go(6);
+  await expect(page.getByTestId("verdict-chip")).toContainText("pea: δεν υπάρχει");
+  await go(7);
+  await expect(scene).toHaveAttribute("data-looks", "4,5,6,7,0,1");
+  await go(8);
+  await expect(page.getByTestId("lost-chip")).toContainText("είναι εδώ");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("return null");
+  await go(9);
+  await expect(scene).toHaveAttribute("data-looks", "6,7,0,1,2");
+  await prev.click();
+  await expect(scene).toHaveAttribute("data-table", "tea,gin,,,fig,egg,✕,pea");
+  await go(10);
+  const load = page.getByTestId("load-scene");
+  await expect(load).toHaveAttribute("data-probe-max", "29");
+  for (let i = 0; i < 3; i++) await prev.click();
+  await expect(load).toHaveAttribute("data-probe-max", "3");
+  await go(11);
+  await expect(page.getByTestId("compare-table")).toContainText("ταφόπλακα");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("collision handling: labs, ways, lost key, validation, load, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/collision-handling/playground/");
+  const lab = page.getByTestId("ch-lab");
+  const scene = lab.getByTestId("lab-ch");
+  await expect(scene).toHaveAttribute("data-table", "tea,,,,fig>ham,egg,,");
+  await lab.getByRole("button", { name: "όλα στον κάδο 4" }).click();
+  await expect(scene).toHaveAttribute("data-table", ",,,,fig>ham>pea>gin>pie,,,");
+  await lab.getByRole("button", { name: "probing, λάθος διαγραφή" }).click();
+  await expect(scene).toHaveAttribute("data-table", "pie,,,,fig,ham,pea,gin");
+  await lab.getByTestId("ch-remove").click();
+  await lab.getByLabel("Κλειδί", { exact: true }).fill("pie");
+  await lab.getByTestId("ch-get").click();
+  await expect(lab.getByTestId("lab-message")).toContainText("Λάθος");
+  await lab.getByLabel("Κλειδί", { exact: true }).fill("μεγάλο κλειδί");
+  await lab.getByTestId("ch-put").click();
+  await expect(lab.getByRole("alert")).toBeVisible();
+  const load = page.getByTestId("load-lab");
+  await load.getByLabel("Πλήθος κλειδιών").fill("31");
+  await expect(load.getByTestId("lab-load")).toHaveAttribute("data-probe-max", "32");
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Γιατί χρειάζεται ταφόπλακα" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("collision handling: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/collision-handling/#step-7");
+  await expect(page.getByTestId("ch-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

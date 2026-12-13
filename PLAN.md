@@ -64,7 +64,7 @@
 ### Hashing (`hashing`)
 
 - [x] `hash-tables` — Hash Tables — ✅ κάδοι και πλάκα HASH με διαδρομή προς έναν κάδο, πραγματικό πολυωνυμικό hash γράμμα γράμμα, put / get / remove, κλειδί που λείπει σε άδειο και σε γεμάτο κάδο, σύγκρουση, σύγκριση τεσσάρων hash functions με μετρήσεις, HTLab και SpreadLab (2026-12-13)
-- [ ] `collision-handling` — Collision Handling
+- [x] `collision-handling` — Collision Handling — ✅ αλυσίδες μπροστά από τους κάδους, linear probing με λωρίδα και αριθμημένες ματιές, αναδίπλωση, λάθος διαγραφή και ταφόπλακα, κόστος ανά πληρότητα με πραγματικές μετρήσεις, CHLab και LoadLab (2026-12-13)
 - [ ] `resizing` — Resizing & Rehashing
 - [ ] `sets-and-maps` — Sets & Maps
 - [ ] `bloom-filters` — Bloom Filters

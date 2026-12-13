@@ -5,6 +5,7 @@ import { DivideVisual } from "./DivideVisual";
 import { DynamicVisual } from "./DynamicVisual";
 import { FastSlowVisual } from "./FastSlowVisual";
 import { IntervalsVisual } from "./IntervalsVisual";
+import { CollisionVisual } from "./CollisionVisual";
 import { HashTablesVisual } from "./HashTablesVisual";
 import { KmpVisual } from "./KmpVisual";
 import { DListVisual } from "./DListVisual";
@@ -61,4 +62,5 @@ export const VISUALS: Record<string, ComponentType> = {
   "monotonic-stack": MonotonicStackVisual,
   "monotonic-queue": MonotonicQueueVisual,
   "hash-tables": HashTablesVisual,
+  "collision-handling": CollisionVisual,
 };

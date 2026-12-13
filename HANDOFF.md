@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-13 · κεφάλαιο 28 (hash-tables) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-13 · κεφάλαιο 29 (collision-handling) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -121,8 +121,13 @@ _Checkpoint: 2026-12-13 · κεφάλαιο 28 (hash-tables) · branch `main` ·
   `HTScene` (κάδοι πίσω, πλάκα HASH μπροστά, `route` = ορθογώνια διαδρομή) και `PilesScene` (πύργοι λέξεων) → `HTWorkspace`.
   Η σύγκρουση μόνο ανιχνεύεται (`clash`): η λύση της είναι το επόμενο κεφάλαιο.
 - Το `CodeView` σταματά πλέον μια ομαλή κύλιση που τρέχει ακόμη όταν η νέα γραμμή είναι ήδη ορατή (αφορά όλα τα μαθήματα).
-- **Επόμενο: Κεφάλαιο 29 — `collision-handling`** (Collision Handling), reference `#/collision-handling/1…N`
-  (επιβεβαίωσε το id στο `curriculum.ts`). Το `ham` συγκρούεται με το `fig` στον κάδο 4: μπορεί να συνεχίσει το ίδιο παράδειγμα.
+- Κεφάλαιο 29 (`collision-handling`) ολοκληρώθηκε (2026-12-13): `src/lib/algorithms/collision-handling/collisions.ts`
+  (`traceChain`, `traceProbe` με `naive` = λάθος διαγραφή, `TOMB`, `trail` = όλοι οι κάδοι που κοιτάχτηκαν με τη σειρά,
+  `lost` = το κλειδί υπάρχει αλλά δεν βρέθηκε· `randomKeys`, `loadProfile`, `longestRun`, `meanCosts`) → `CHScene`
+  (λωρίδα κλειδιού, κάδοι, αλυσίδες μπροστά ή κύβοι μέσα) και `LoadScene` (μία στήλη ανά κάδο, δύο σειρές) → `CHWorkspace`.
+- **Επόμενο: Κεφάλαιο 30 — `resizing`** (Resizing & Rehashing), reference `#/resizing/1…N`
+  (επιβεβαίωσε το id στο `curriculum.ts`). Τα `bucketOf(key, m)`, `loadProfile` και το `CHScene` (δέχεται οποιοδήποτε m)
+  είναι έτοιμα. Το `GrowScene` των dynamic arrays δείχνει ήδη μετακίνηση από παλιό σε νέο πίνακα.
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

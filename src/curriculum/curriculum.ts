@@ -284,11 +284,13 @@ export const SECTIONS: SectionMeta[] = [
         ["πίνακας κατακερματισμού", "HashMap", "hash function", "κάδος", "hashCode"],
         "ready",
       ),
-      L("collision-handling", "Collision Handling", "Chaining και open addressing.", [
-        "συγκρούσεις",
-        "chaining",
-        "linear probing",
-      ]),
+      L(
+        "collision-handling",
+        "Collision Handling",
+        "Chaining και open addressing.",
+        ["συγκρούσεις", "chaining", "linear probing", "tombstone", "load factor"],
+        "ready",
+      ),
       L("resizing", "Resizing & Rehashing", "Load factor και αναδιάταξη όταν γεμίζει ο πίνακας.", [
         "load factor",
         "rehash",
