@@ -263,10 +263,13 @@ export const SECTIONS: SectionMeta[] = [
         ["μονότονη στοίβα", "next greater", "daily temperatures", "ιστόγραμμα", "stock span"],
         "ready",
       ),
-      L("monotonic-queue", "Monotonic Queue", "Μέγιστο κυλιόμενου παραθύρου σε O(n).", [
-        "μονότονη ουρά",
-        "sliding window maximum",
-      ]),
+      L(
+        "monotonic-queue",
+        "Monotonic Queue",
+        "Μέγιστο κυλιόμενου παραθύρου σε O(n).",
+        ["μονότονη ουρά", "sliding window maximum", "μέγιστο παραθύρου", "deque"],
+        "ready",
+      ),
     ],
   },
   {

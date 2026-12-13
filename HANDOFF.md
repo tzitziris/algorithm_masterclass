@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-13 · κεφάλαιο 26 (monotonic-stack) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-13 · κεφάλαιο 27 (monotonic-queue) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -111,8 +111,12 @@ _Checkpoint: 2026-12-13 · κεφάλαιο 26 (monotonic-stack) · branch `main
 - Κεφάλαιο 26 (`monotonic-stack`) ολοκληρώθηκε (2026-12-13): `src/lib/algorithms/monotonic-stack/monotonic.ts`
   (`traceNextGreater` με mode value/days, `traceScan`, `countComparisons` για μεγάλα n, `nearest` = ορισμός των 4 παραλλαγών)
   → `MSScene` (στήλες, πυραμίδα στοίβας πίσω, πλακίδια απαντήσεων μπροστά, βέλη στο ύψος της στήλης) → `MSWorkspace`.
-- **Επόμενο: Κεφάλαιο 27 — `monotonic-queue`** (Monotonic Queue, τελευταίο της ενότητας Stacks & Queues), reference
-  `#/monotonic-queue/1…N`. Πιθανή βάση: οι στήλες του `MSScene` με πλαίσιο παραθύρου και deque στη θέση της στοίβας.
+- Κεφάλαιο 27 (`monotonic-queue`) ολοκληρώθηκε (2026-12-13): `src/lib/algorithms/monotonic-queue/window.ts` (`traceWindow` για
+  max/min, `traceWindowScan`, `countWindowComparisons`) → `MQScene` (υποψήφιοι στην ίδια στήλη με τις τιμές, πλαίσιο
+  παραθύρου· `expired` = έφυγε από μπροστά, `popped` = νικήθηκε από πίσω) → `MQWorkspace`.
+- Η ενότητα **Stacks & Queues ολοκληρώθηκε** (κεφάλαια 21–27).
+- **Επόμενο: Κεφάλαιο 28 — `hash-tables`** (Hash Tables, πρώτο της ενότητας Hashing), reference `#/hash-tables/1…N`
+  (επιβεβαίωσε το id στο `curriculum.ts`). Το `LRUScene` έχει ήδη μια σειρά από buckets που ίσως βοηθήσει.
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

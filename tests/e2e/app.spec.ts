@@ -2149,3 +2149,73 @@ test("monotonic stack: mobile stage without overflow @mobile", async ({ page }) 
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("monotonic queue: scan, candidates, beaten from the back, expired at the front, min, recap", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/monotonic-queue/#step-1");
+  const scene = page.getByTestId("mq-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  const prev = page.getByRole("button", { name: "Προηγούμενη πράξη" });
+  await expect(scene).toHaveAttribute("data-deque", "");
+  await go(2);
+  await expect(page.locator('[data-counter="cmp"]')).toContainText("10");
+  await go(3);
+  await expect(scene).toHaveAttribute("data-deque", "4,2");
+  await expect(scene).toHaveAttribute("data-window", "0-1");
+  await go(4);
+  await expect(scene).toHaveAttribute("data-deque", "7");
+  await expect(page.getByTestId("answer-chip")).toContainText("max = 7");
+  await go(5);
+  await expect(scene).toHaveAttribute("data-deque", "7,3,1");
+  await expect(scene).toHaveAttribute("data-out", "7,7,7");
+  // step 6: 7 leaves because of its age, then 1 because of its value
+  await go(6);
+  await expect(scene).toHaveAttribute("data-deque", "3,2");
+  await expect(scene).toHaveAttribute("data-out", "7,7,7,3");
+  for (let i = 0; i < 5; i++) await prev.click();
+  await expect(page.getByTestId("expired-chip")).toContainText("έξω από το παράθυρο");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("pollFirst");
+  await go(7);
+  await expect(scene).toHaveAttribute("data-out", "7,7,7,3,6");
+  await go(8);
+  await expect(page.getByTestId("cost-compare")).toContainText("249.999");
+  await go(9);
+  await expect(scene).toHaveAttribute("data-out", "2,2,1,1,1");
+  await go(10);
+  await expect(page.getByTestId("cost-table")).toContainText("O(n log n)");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("monotonic queue: lab values, window size, ways, validation, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/monotonic-queue/playground/");
+  const lab = page.getByTestId("mq-lab");
+  const scene = lab.getByTestId("lab-mq");
+  await expect(scene).toHaveAttribute("data-out", "8,6,6,3,4,7");
+  await lab.getByRole("button", { name: "ελάχιστο, deque" }).click();
+  await expect(scene).toHaveAttribute("data-out", "5,2,2,1,1,1");
+  await lab.getByLabel("Μέγεθος παραθύρου", { exact: true }).fill("8");
+  await lab.getByTestId("mq-apply").click();
+  await expect(scene).toHaveAttribute("data-out", "1");
+  await lab.getByLabel("Μέγεθος παραθύρου", { exact: true }).fill("9");
+  await lab.getByTestId("mq-apply").click();
+  await expect(lab.getByRole("alert")).toBeVisible();
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Δύο έξοδοι, δύο λόγοι" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("monotonic queue: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/monotonic-queue/#step-5");
+  await expect(page.getByTestId("mq-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});
