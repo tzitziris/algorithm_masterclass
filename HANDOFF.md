@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-13 · κεφάλαιο 29 (collision-handling) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-13 · κεφάλαιο 30 (resizing) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -125,9 +125,15 @@ _Checkpoint: 2026-12-13 · κεφάλαιο 29 (collision-handling) · branch `m
   (`traceChain`, `traceProbe` με `naive` = λάθος διαγραφή, `TOMB`, `trail` = όλοι οι κάδοι που κοιτάχτηκαν με τη σειρά,
   `lost` = το κλειδί υπάρχει αλλά δεν βρέθηκε· `randomKeys`, `loadProfile`, `longestRun`, `meanCosts`) → `CHScene`
   (λωρίδα κλειδιού, κάδοι, αλυσίδες μπροστά ή κύβοι μέσα) και `LoadScene` (μία στήλη ανά κάδο, δύο σειρές) → `CHWorkspace`.
-- **Επόμενο: Κεφάλαιο 30 — `resizing`** (Resizing & Rehashing), reference `#/resizing/1…N`
-  (επιβεβαίωσε το id στο `curriculum.ts`). Τα `bucketOf(key, m)`, `loadProfile` και το `CHScene` (δέχεται οποιοδήποτε m)
-  είναι έτοιμα. Το `GrowScene` των dynamic arrays δείχνει ήδη μετακίνηση από παλιό σε νέο πίνακα.
+- Κεφάλαιο 30 (`resizing`) ολοκληρώθηκε (2026-12-13): `src/lib/algorithms/resizing/resize.ts` (`traceTable` με
+  `grow: rehash | copy | never`, `traceSlowGrowth` = σταδιακή μεταφορά, `movesPerPut`, `lowBits`) → `RSScene` (ένα μπλοκ ανά
+  κλειδί για όλη τη ζωή του, με CSS transform, ώστε να ταξιδεύει από πίνακα σε πίνακα· `long` = ψηλότερα μπλοκ όταν οι
+  κάδοι είναι πολλοί) και `CostScene` → `RSWorkspace`. Τα κλειδιά ζωγραφίζονται με τη σειρά άφιξης, που είναι και η
+  σειρά της αλυσίδας· αν αλλάξει η σειρά των στοιχείων στο DOM, χάνεται η κίνηση.
+- Νέο κοινό `src/components/viz/iso/BarRows.tsx`: σειρές από λεπτές στήλες σε κοινή κλίμακα, για μετρήσεις ανά θέση. Το
+  χρησιμοποιούν τα `LoadScene` (collision-handling) και `CostScene`.
+- **Επόμενο: Κεφάλαιο 31 — `sets-and-maps`** (Sets & Maps), reference `#/sets-and-maps/1…N`
+  (επιβεβαίωσε το id στο `curriculum.ts`).
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

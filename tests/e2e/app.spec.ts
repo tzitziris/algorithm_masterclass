@@ -2388,3 +2388,83 @@ test("collision handling: mobile stage without overflow @mobile", async ({ page 
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("resizing: fill, fixed, limit, wrong copy, rehash, split, cost, slow growth", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/resizing/#step-1");
+  const scene = page.getByTestId("rs-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  const prev = page.getByRole("button", { name: "Προηγούμενη πράξη" });
+  await expect(scene).toHaveAttribute("data-table", "fig>tea,egg,,");
+  await go(2);
+  await expect(scene).toHaveAttribute(
+    "data-table",
+    "fig>tea>ham,egg>nut>rice>lime,oat>rye>jam,leek>milk",
+  );
+  await go(3);
+  await expect(scene).toHaveAttribute("data-fresh", ",,,,,,,");
+  await prev.click();
+  await expect(page.getByTestId("waiting-chip")).toContainText("4/4 > 0,75");
+  await go(4);
+  await expect(page.getByTestId("lost-chip")).toContainText("είναι εδώ");
+  await go(5);
+  await expect(scene).toHaveAttribute("data-table", "tea,,,,fig,egg,,");
+  await expect(page.locator('[data-counter="moves"]')).toContainText("3");
+  await prev.click();
+  await expect(page.getByTestId("move-chip")).toContainText("100357 mod 8 = 5");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("append");
+  await go(6);
+  await expect(scene).toHaveAttribute("data-table", "tea,,,,fig>ham,egg>nut,rye,");
+  await go(7);
+  await expect(scene).toHaveAttribute("data-table", "tea,,oat,,fig>ham,egg,,,,,,,,nut,rye,");
+  await expect(page.getByTestId("bits-table")).toContainText("13 (+8)");
+  await go(8);
+  await expect(page.getByTestId("cost-scene")).toHaveAttribute("data-double", "45");
+  await expect(page.getByTestId("cost-scene")).toHaveAttribute("data-plus4", "165");
+  await go(9);
+  await expect(page.getByTestId("look-chip")).toContainText("pie: δεν υπάρχει");
+  await expect(scene).toHaveAttribute("data-fresh", "");
+  await go(10);
+  await expect(page.getByTestId("limits-table")).toContainText("0,75");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("resizing: labs, wrong copy leaves two, validation, cost, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/resizing/playground/");
+  const lab = page.getByTestId("rs-lab");
+  const scene = lab.getByTestId("lab-rs");
+  await expect(scene).toHaveAttribute("data-table", "tea,,,,fig>ham,egg,,");
+  await lab.getByRole("button", { name: "απλή αντιγραφή (λάθος)" }).click();
+  await expect(scene).toHaveAttribute("data-table", "fig>tea,egg,,,ham,,,");
+  await lab.getByLabel("Κλειδί", { exact: true }).fill("fig");
+  await lab.getByTestId("rs-get").click();
+  await expect(lab.getByTestId("lab-message")).toContainText("Λάθος");
+  await lab.getByTestId("rs-put").click();
+  await expect(scene).toHaveAttribute("data-table", "fig>tea,egg,,,ham>fig,,,");
+  await expect(lab.getByTestId("key-fig")).toHaveCount(2);
+  await lab.getByLabel("Κλειδί", { exact: true }).fill("μεγάλο κλειδί");
+  await lab.getByTestId("rs-put").click();
+  await expect(lab.getByRole("alert")).toBeVisible();
+  const cost = page.getByTestId("cost-lab");
+  await cost.getByLabel("Πλήθος εισαγωγών").fill("32");
+  await expect(cost.getByTestId("cost-stats")).toContainText("1,41 με διπλασιασμό");
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Ο κανόνας του διπλασιασμού" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("resizing: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/resizing/#step-7");
+  await expect(page.getByTestId("rs-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

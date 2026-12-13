@@ -291,10 +291,13 @@ export const SECTIONS: SectionMeta[] = [
         ["συγκρούσεις", "chaining", "linear probing", "tombstone", "load factor"],
         "ready",
       ),
-      L("resizing", "Resizing & Rehashing", "Load factor και αναδιάταξη όταν γεμίζει ο πίνακας.", [
-        "load factor",
-        "rehash",
-      ]),
+      L(
+        "resizing",
+        "Resizing & Rehashing",
+        "Load factor και αναδιάταξη όταν γεμίζει ο πίνακας.",
+        ["load factor", "rehash", "resize", "amortized", "incremental rehashing"],
+        "ready",
+      ),
       L("sets-and-maps", "Sets & Maps", "HashSet, HashMap, TreeMap στην πράξη.", [
         "σύνολο",
         "λεξικό",
