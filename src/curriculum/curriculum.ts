@@ -298,11 +298,13 @@ export const SECTIONS: SectionMeta[] = [
         ["load factor", "rehash", "resize", "amortized", "incremental rehashing"],
         "ready",
       ),
-      L("sets-and-maps", "Sets & Maps", "HashSet, HashMap, TreeMap στην πράξη.", [
-        "σύνολο",
-        "λεξικό",
-        "TreeMap",
-      ]),
+      L(
+        "sets-and-maps",
+        "Sets & Maps",
+        "HashSet, HashMap, TreeMap στην πράξη.",
+        ["σύνολο", "λεξικό", "διπλότυπα", "μέτρηση", "Two Sum", "ομαδοποίηση", "TreeMap"],
+        "ready",
+      ),
       L("bloom-filters", "Bloom Filters", "Πιθανοτική δομή: «σίγουρα όχι» ή «ίσως».", [
         "πιθανοτική",
         "false positive",

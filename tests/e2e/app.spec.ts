@@ -355,7 +355,7 @@ test("keyboard: skip link, shortcuts dialog, sidebar toggle", async ({ page }) =
 
 test("no external network requests and no broken assets", async ({ page }) => {
   // visits every route of every ready lesson: grows with the curriculum
-  test.setTimeout(120_000);
+  test.setTimeout(READY_LESSONS.length * 8_000);
   const external: string[] = [];
   const failed: string[] = [];
   page.on("request", (r) => {
@@ -440,7 +440,12 @@ test("divide & conquer: shape, merge run, level costs and search stay in sync", 
     timeout: 8000,
   });
   await page.getByTestId("run-toggle").click(); // pause
-  await expect(tree.locator("[data-head]").first()).toBeAttached();
+  // the run may have moved on before the pause: step back to a frame that compares two heads
+  await expect(async () => {
+    const heads = tree.locator("[data-head]");
+    if (!(await heads.count())) await page.getByRole("button", { name: "Προηγούμενη πράξη" }).click();
+    await expect(heads.first()).toBeAttached({ timeout: 300 });
+  }).toPass({ timeout: 8000 });
   await expect(page.getByTestId("counters")).toContainText("Εγγραφές");
   // step 5: per-level costs from the trace
   await page.getByTestId("timeline-node-5").click();
@@ -2463,6 +2468,94 @@ test("resizing: labs, wrong copy leaves two, validation, cost, tabs", async ({ p
 test("resizing: mobile stage without overflow @mobile", async ({ page }) => {
   await page.goto("/learn/resizing/#step-7");
   await expect(page.getByTestId("rs-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});
+
+test("sets and maps: ask, unique, common, get, update, count, pair, groups, orders, floor", async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/sets-and-maps/#step-1");
+  const scene = page.getByTestId("sm-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  const prev = page.getByRole("button", { name: "Προηγούμενη πράξη" });
+  await expect(scene).toHaveAttribute("data-table", ",,,GR,FR,,CY,");
+  await expect(page.getByTestId("probe-chip")).toContainText("δεν υπάρχει");
+  await go(2);
+  await expect(scene).toHaveAttribute("data-out", "GR,FR,CY,DE");
+  await expect(page.getByTestId("skip-chip")).toContainText("ήδη μέσα");
+  await expect(page.locator('[data-counter="list"]')).toContainText("13");
+  await go(3);
+  await expect(scene).toHaveAttribute("data-out", "FR,DE,GR");
+  await go(4);
+  await expect(page.getByTestId("out")).toContainText("SE → null");
+  await go(5);
+  await expect(page.getByTestId("wrote-chip")).toContainText("2 → 3");
+  await prev.click();
+  await expect(page.getByTestId("probe-chip")).toContainText("2283 mod 8 = 3");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("containsKey");
+  await go(6);
+  await expect(scene).toHaveAttribute("data-table", ",DE=1,,GR=3,FR=2,,CY=2,");
+  await go(7);
+  await expect(scene).toHaveAttribute("data-input", "5:hit,12:new,3:new,14:hit,9:wait");
+  await go(8);
+  await expect(scene).toHaveAttribute("data-table", "aet=eat+tea+ate,,act=act+cat,,,,now=now+own,");
+  await go(9);
+  const orders = page.getByTestId("order-scene");
+  await expect(orders).toHaveAttribute("data-hash", "DE,SE,GR,FR,CY");
+  await expect(orders).toHaveAttribute("data-linked", "GR,FR,CY,DE,SE");
+  await expect(orders).toHaveAttribute("data-sorted", "CY,DE,FR,GR,SE");
+  await go(10);
+  await expect(page.getByTestId("floor-chip")).toContainText("floor(70) = 50");
+  await prev.click();
+  await expect(page.getByTestId("cmp-chip")).toContainText("100 > 70");
+  await go(11);
+  await expect(page.getByTestId("choice-table")).toContainText("500,5");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("sets and maps: labs, chains, validation, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/sets-and-maps/playground/");
+  const lab = page.getByTestId("sm-lab");
+  const scene = lab.getByTestId("lab-sm");
+  const input = lab.getByLabel("Στοιχεία εισόδου");
+  await input.fill("now cup own puc");
+  await lab.getByTestId("sm-run").click();
+  await expect(scene).toHaveAttribute("data-table", /now=1/);
+  await lab.getByRole("button", { name: "ζευγάρι με άθροισμα" }).click();
+  await input.fill("5 5");
+  await lab.getByLabel("Στόχος").fill("10");
+  await lab.getByTestId("sm-run").click();
+  await expect(scene).toHaveAttribute("data-out", "0,1");
+  await input.fill("1 2 x");
+  await lab.getByTestId("sm-run").click();
+  await expect(lab.getByRole("alert")).toBeVisible();
+  const order = page.getByTestId("order-lab");
+  await order.getByLabel("Κλειδιά με σειρά άφιξης").fill("b A a b");
+  await order.getByTestId("order-run").click();
+  await expect(order.getByTestId("lab-order")).toHaveAttribute("data-sorted", "A,a,b");
+  await expect(order.getByTestId("lab-order")).toHaveAttribute("data-linked", "b,A,a");
+  const tier = page.getByTestId("tier-lab");
+  await tier.getByLabel("Ποσότητα").fill("0");
+  await expect(tier.getByTestId("floor-chip")).toContainText("null");
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Η επιλογή του κλειδιού" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("sets and maps: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/sets-and-maps/#step-6");
+  await expect(page.getByTestId("sm-scene")).toBeInViewport();
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,
   );

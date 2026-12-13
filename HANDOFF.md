@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-13 · κεφάλαιο 30 (resizing) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-14 · κεφάλαιο 31 (sets-and-maps) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -132,8 +132,14 @@ _Checkpoint: 2026-12-13 · κεφάλαιο 30 (resizing) · branch `main` · ο
   σειρά της αλυσίδας· αν αλλάξει η σειρά των στοιχείων στο DOM, χάνεται η κίνηση.
 - Νέο κοινό `src/components/viz/iso/BarRows.tsx`: σειρές από λεπτές στήλες σε κοινή κλίμακα, για μετρήσεις ανά θέση. Το
   χρησιμοποιούν τα `LoadScene` (collision-handling) και `CostScene`.
-- **Επόμενο: Κεφάλαιο 31 — `sets-and-maps`** (Sets & Maps), reference `#/sets-and-maps/1…N`
-  (επιβεβαίωσε το id στο `curriculum.ts`).
+- Κεφάλαιο 31 (`sets-and-maps`) ολοκληρώθηκε (2026-12-14): `src/lib/algorithms/sets-and-maps/keyed.ts` (ένας πίνακας 8 κάδων με
+  `mode: set | count | pair | group` και κοινό `recorder` για όλους τους βρόχους· `traceAsk`, `traceUnique`, `traceCommon`,
+  `traceCount`, `tracePair`, `traceGroup`, `traceOrders`, `traceFloor`· ο μετρητής `list` = συγκρίσεις αν ήταν λίστα) →
+  `SMScene` (είσοδος μπροστά, πίνακας πίσω, `fit` = κατάσταση που κρατά σταθερή την κάμερα), `OrderScene`, `TierScene`, με
+  κοινά κομμάτια στο `parts.tsx` (`Frame`, `Shelf`, `Piece`, `T_OFF`, `chainGap`) → `SMWorkspace`. Η ιστορία δίνει σε κάθε
+  βήμα ένα `play` (σκηνή + trace).
+- **Επόμενο: Κεφάλαιο 32 — `bloom-filters`** (Bloom Filters), reference `#/bloom-filters/1…N`. Είναι το τελευταίο της
+  ενότητας Hashing. Τα `Frame`, `Shelf` και `Piece` του `parts.tsx` ίσως ταιριάζουν· αν χρησιμοποιηθούν, να πάνε στο `viz/iso`.
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

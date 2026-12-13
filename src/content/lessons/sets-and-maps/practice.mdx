@@ -1,0 +1,251 @@
+Ερωτήσεις κατανόησης, πρόβλεψης, υλοποίησης και interview. Οι απαντήσεις αποθηκεύονται τοπικά· οι λύσεις εμφανίζονται μόνο όταν τις ζητήσεις.
+
+## Πρόβλεψη
+
+<Quiz
+  id="predict-size"
+  type="predict"
+  question="Σε άδειο set μπαίνουν με τη σειρά: a, b, a, c, b, a. Πόσα στοιχεία έχει, και πόσες από τις κλήσεις add επέστρεψαν true;"
+  options={["6 και 6", "3 και 3", "3 και 6", "6 και 3"]}
+  answer={1}
+>
+
+Τρία διαφορετικά στοιχεία. Το `add` επιστρέφει true μόνο όταν το στοιχείο **δεν υπήρχε**, άρα τόσες φορές όσο και το τελικό μέγεθος.
+
+</Quiz>
+
+<Quiz
+  id="predict-linked"
+  type="predict"
+  question="LinkedHashMap: put(x, 1), put(y, 2), put(z, 3), put(x, 9). Με ποια σειρά διασχίζονται τα κλειδιά;"
+  options={["y, z, x", "x, y, z", "x, x, y, z", "Δεν ορίζεται"]}
+  answer={1}
+>
+
+Το τελευταίο put αλλάζει μόνο την τιμή. Η θέση ορίστηκε στην **πρώτη** εισαγωγή. Θα πήγαινε στο τέλος μόνο με `accessOrder = true`, ή αν το αφαιρούσες και το ξανάβαζες.
+
+</Quiz>
+
+<Quiz
+  id="predict-ceiling"
+  type="predict"
+  question="TreeMap με κλειδιά 10, 20, 30. Τι δίνουν τα floorKey(20), lowerKey(20), ceilingKey(31);"
+  options={["20, 10, null", "10, 10, 30", "20, 20, null", "20, 10, 30"]}
+  answer={0}
+>
+
+Το `floor` δέχεται ισότητα, το `lower` όχι. Μεγαλύτερο ή ίσο με 31 δεν υπάρχει, άρα **null**.
+
+</Quiz>
+
+## Πολυπλοκότητα
+
+<Quiz
+  id="cost-common"
+  type="complexity"
+  question="Κοινά στοιχεία δύο λιστών με n και m στοιχεία, με τη βοήθεια ενός HashSet. Χρόνος, κατά μέσο όρο;"
+  options={["O(n · m)", "O(n + m)", "O(n log m)", "O(min(n, m))"]}
+  answer={1}
+>
+
+n εισαγωγές για να φτιαχτεί το set, και m ερωτήσεις: **O(n + m)**. Το min(n, m) ισχύει μόνο αν υπάρχουν ήδη και τα δύο ως set.
+
+</Quiz>
+
+<Quiz
+  id="cost-tree"
+  type="complexity"
+  question="Μετράς n λέξεις, k διαφορετικές, με TreeMap αντί για HashMap. Τι αλλάζει;"
+  options={[
+    "O(n log k) αντί για O(n), και έτοιμη αλφαβητική σειρά",
+    "Τίποτα, και τα δύο είναι O(n)",
+    "O(n · k) αντί για O(n)",
+    "O(n log k) χωρίς κανένα όφελος",
+  ]}
+  answer={0}
+>
+
+Κάθε πράξη κάνει περίπου log k συγκρίσεις. Με HashMap και ταξινόμηση στο τέλος πληρώνεις **O(n + k log k)**, που συνήθως είναι λιγότερο.
+
+</Quiz>
+
+## Κατανόηση
+
+<Quiz
+  id="concept-choose"
+  type="concept"
+  question="Θέλεις να βγάλεις τα διπλότυπα από μια λίστα, κρατώντας τη σειρά της πρώτης εμφάνισης. Ποιο αρκεί;"
+  options={[
+    "new HashSet<>(list)",
+    "new TreeSet<>(list)",
+    "new LinkedHashSet<>(list)",
+    "Κανένα, χρειάζεται διπλός βρόχος",
+  ]}
+  answer={2}
+>
+
+Το `LinkedHashSet` πετά τα διπλότυπα και θυμάται τη σειρά. Το `HashSet` χάνει τη σειρά, το `TreeSet` την αντικαθιστά με ταξινόμηση.
+
+</Quiz>
+
+<Quiz
+  id="concept-key"
+  type="concept"
+  question="Ομαδοποιείς αναγραμματισμούς με κλειδί το άθροισμα των κωδικών των γραμμάτων. Τι θα συμβεί;"
+  options={[
+    "Σωστό, και πιο γρήγορο από την ταξινόμηση των γραμμάτων",
+    "Κάποιοι αναγραμματισμοί θα χωριστούν",
+    "Λέξεις που δεν είναι αναγραμματισμοί θα μπουν μαζί",
+    "Σφάλμα λόγω συγκρούσεων",
+  ]}
+  answer={2}
+>
+
+Οι αναγραμματισμοί έχουν ίδιο άθροισμα, άρα δεν χωρίζονται. Αλλά και το «ad» με το «bc» έχουν ίδιο. Το κλειδί ομαδοποίησης πρέπει να είναι **ακριβές**, όχι απλώς καλό hash.
+
+</Quiz>
+
+<Quiz
+  id="concept-mutable"
+  type="concept"
+  question="Βάζεις ένα αντικείμενο σε HashSet, και μετά αλλάζεις ένα πεδίο που χρησιμοποιεί το hashCode του. Τι ισχύει;"
+  options={[
+    "Το set το μετακινεί μόνο του",
+    "Το contains σχεδόν σίγουρα λέει όχι, ενώ η διάσχιση το εμφανίζει",
+    "Πετάγεται αμέσως εξαίρεση",
+    "Διαγράφεται από το set",
+  ]}
+  answer={1}
+>
+
+Το αντικείμενο βρίσκεται στον κάδο του **παλιού** hash. Η αναζήτηση υπολογίζει το νέο και κοιτά αλλού. Είναι η ίδια ζημιά με την «παγίδα της αντιγραφής» του προηγούμενου μαθήματος.
+
+</Quiz>
+
+## Interview
+
+<Quiz
+  id="interview-two-sum"
+  type="interview"
+  question="Two Sum, αλλά ο πίνακας είναι ήδη ταξινομημένος και ζητούν O(1) επιπλέον μνήμη. Τι προτείνεις;"
+  options={[
+    "HashMap, όπως πάντα",
+    "Two pointers από τα δύο άκρα",
+    "TreeMap",
+    "Διπλό βρόχο",
+  ]}
+  answer={1}
+>
+
+Με ταξινομημένη είσοδο, δύο δείκτες βρίσκουν το ζευγάρι σε **O(n) χρόνο και O(1) μνήμη**. Το map αξίζει όταν η σειρά λείπει, ή όταν ζητούν τις αρχικές θέσεις.
+
+</Quiz>
+
+<Quiz
+  id="interview-concurrent"
+  type="interview"
+  question="Ένας μετρητής αιτημάτων ανά endpoint, σε singleton bean με ConcurrentHashMap, χάνει μετρήσεις. Ο κώδικας: map.put(k, map.getOrDefault(k, 0) + 1). Γιατί;"
+  options={[
+    "Το ConcurrentHashMap δεν είναι thread-safe",
+    "Ανάμεσα στο get και στο put μπορεί να γράψει άλλο thread",
+    "Το getOrDefault δεν υποστηρίζεται",
+    "Φταίει το autoboxing",
+  ]}
+  answer={1}
+>
+
+Κάθε πράξη μόνη της είναι ασφαλής, το **ζευγάρι** τους όχι: δύο threads διαβάζουν 7 και γράφουν και τα δύο 8. Λύση: `map.merge(k, 1, Integer::sum)`, που είναι ατομικό, ή `LongAdder` ως τιμή.
+
+</Quiz>
+
+## Υλοποίηση
+
+<Exercise title="Ο πρώτος χαρακτήρας χωρίς επανάληψη" level="easy">
+
+Γράψε `int firstUnique(String s)`: τη θέση του πρώτου χαρακτήρα που εμφανίζεται ακριβώς μία φορά, ή -1. Παραδείγματα: «swiss» → 1, «aabb» → -1.
+
+<Solution>
+
+```java
+int firstUnique(String s) {
+    Map<Character, Integer> count = new HashMap<>();
+    for (char c : s.toCharArray()) count.merge(c, 1, Integer::sum);
+    for (int i = 0; i < s.length(); i++)
+        if (count.get(s.charAt(i)) == 1) return i;
+    return -1;
+}
+```
+
+Δύο περάσματα, O(n). Το δεύτερο γίνεται πάνω στο **κείμενο**, όχι στο map: το HashMap δεν θυμάται ποιος ήρθε πρώτος.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Η μεγαλύτερη σειρά διαδοχικών" level="medium">
+
+Δίνεται αταξινόμητος πίνακας ακεραίων. Βρες το μήκος της μεγαλύτερης σειράς διαδοχικών τιμών, σε O(n). Παράδειγμα: 100, 4, 200, 1, 3, 2 → 4, από τα 1, 2, 3, 4.
+
+<Solution>
+
+```java
+int longestRun(int[] a) {
+    Set<Integer> set = new HashSet<>();
+    for (int x : a) set.add(x);
+    int best = 0;
+    for (int x : set) {
+        if (set.contains(x - 1)) continue;   // δεν είναι αρχή σειράς
+        int len = 1;
+        while (set.contains(x + len)) len++;
+        best = Math.max(best, len);
+    }
+    return best;
+}
+```
+
+Ο εσωτερικός βρόχος ξεκινά μόνο από την **αρχή** μιας σειράς, άρα κάθε αριθμός μετριέται μία φορά: O(n) συνολικά. Χωρίς τον έλεγχο `x - 1` το αποτέλεσμα θα ήταν σωστό, αλλά ο χρόνος O(n²) για μια μακριά σειρά. Ο δεύτερος βρόχος περνά από το set, όχι από τον πίνακα, ώστε τα διπλότυπα να μη μετρούν ξανά.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Ημερολόγιο χωρίς επικαλύψεις" level="hard">
+
+Υλοποίησε `boolean book(int start, int end)` για κρατήσεις στο διάστημα [start, end), με start μικρότερο από end. Επιστρέφει false, χωρίς αλλαγή, αν η κράτηση επικαλύπτει υπάρχουσα. Στόχος O(log n) ανά κράτηση.
+
+<Solution>
+
+```java
+class Calendar {
+    private final TreeMap<Integer, Integer> bookings = new TreeMap<>();   // αρχή → τέλος
+
+    boolean book(int start, int end) {
+        Map.Entry<Integer, Integer> before = bookings.floorEntry(start);
+        if (before != null && before.getValue() > start) return false;
+        Integer next = bookings.ceilingKey(start);
+        if (next != null && next < end) return false;
+        bookings.put(start, end);
+        return true;
+    }
+}
+```
+
+Επειδή οι υπάρχουσες κρατήσεις δεν επικαλύπτονται, αρκεί ο έλεγχος δύο γειτόνων: της τελευταίας που αρχίζει ως το `start`, και της πρώτης που αρχίζει μετά. Όλες οι άλλες είναι πιο μακριά. Με HashMap θα έπρεπε να ελέγξεις όλες τις κρατήσεις.
+
+</Solution>
+
+</Exercise>
+
+## Συχνά λάθη
+
+<Callout kind="mistake" title="Σύγκριση Integer με ==">
+
+Το `count.get(a) == count.get(b)` συγκρίνει **αντικείμενα**. Για τιμές από -128 ως 127 δουλεύει συνήθως, λόγω της cache του `Integer`, και μετά σταματά. Γράψε `equals`, ή κράτα την τιμή σε `int`.
+
+</Callout>
+
+<Callout kind="mistake" title="Test που βασίζεται στη σειρά του HashMap">
+
+Περνά σήμερα και αποτυγχάνει με ένα κλειδί παραπάνω. Σύγκρινε τα ίδια τα map με `equals`, που αγνοεί τη σειρά, ή ταξινόμησε πριν συγκρίνεις.
+
+</Callout>
