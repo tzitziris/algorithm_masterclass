@@ -16,6 +16,8 @@ const CW = 1.12;
 const CD = 0.9;
 const BH = 0.92;
 const SLAB_H = 0.4;
+/** height of a block in a tray */
+const TH = 0.74;
 const EDGE = CD / 2 + 0.16;
 const MONO = { fontFamily: "var(--font-mono)" };
 const MOVE = { transition: "transform 0.55s cubic-bezier(0.35, 0.7, 0.3, 1)" };
@@ -24,6 +26,17 @@ export type NodeRole = CubeRole | "off";
 export interface NodeChip extends Omit<Chip, "p"> {
   /** node the chip points at */
   node: string;
+}
+
+/** a row of values in front of the tree: what came out, or what is still waiting */
+export interface Tray {
+  id: string;
+  caption: string;
+  items: { id: string; text: string; role: NodeRole }[];
+  /** places drawn, at least as many as the items */
+  cells: number;
+  /** put an item under its node's column instead of the next free place */
+  aligned?: boolean;
 }
 
 /**
@@ -42,6 +55,7 @@ export function TreeScene({
   nulls,
   empty,
   chips = [],
+  trays = [],
   onSlot,
   onNode,
   label,
@@ -62,6 +76,7 @@ export function TreeScene({
   /** the null pointer being followed */
   empty?: { parent: string; side: Side };
   chips?: NodeChip[];
+  trays?: Tray[];
   /** make empty places clickable (needs `ghosts`): returns nothing where no node can stand */
   onSlot?(depth: number, pos: number): (() => void) | undefined;
   /** make nodes clickable; returns the action's name, or nothing when there is none */
@@ -72,7 +87,7 @@ export function TreeScene({
 }) {
   const { cols, rows, at } = layout;
   /** many levels stand closer together */
-  const air = rows > 5 ? 0.28 : 0.62;
+  const air = rows > 5 ? 0.28 : rows + trays.length > 5 ? 0.34 : 0.62;
   const GAP = (BH + SLAB_H + air) / KD + EDGE + CD / 2;
   const sp = pitch(cols);
   const width = Math.max(cols * sp, 5.4);
@@ -80,6 +95,8 @@ export function TreeScene({
   const t0 = (narrow: boolean) => -(narrow ? 0.25 : 1.75);
   const t1 = width + 0.35;
   const depths = Array.from({ length: rows }, (_, k) => k);
+  const trayGap = (TH + SLAB_H + (rows + trays.length > 5 ? 0.14 : 0.34)) / KD + EDGE + CD / 2;
+  const trayRow = (i: number) => (rows - 1) * GAP + (i + 1) * trayGap;
 
   const foot = (id: string, side?: Side) =>
     R(
@@ -170,6 +187,95 @@ export function TreeScene({
     ),
   ) as Record<string, { id: string; side: Side } | undefined>;
 
+  const drawTray = (tray: Tray, row: number, narrow: boolean) => {
+    const off = (SHEAR * row) / KT;
+    const c = R(row, t0(narrow) + 0.18, EDGE, -SLAB_H / 2);
+    const step = Math.min(1.36, (width + 0.2) / tray.cells);
+    const place = (i: number) => width / 2 + (i - (tray.cells - 1) / 2) * step;
+    const w = Math.min(CW, (tray.aligned ? sp : step) * 0.86);
+    const x = (i: number, id?: string) =>
+      tray.aligned && id !== undefined && at[id] ? t(at[id].col) : place(i);
+    return (
+      <g key={tray.id} data-testid={`tray-${tray.id}`}>
+        <Block
+          t0={t0(narrow) + off}
+          t1={t1 + off}
+          d0={row - EDGE}
+          d1={row + EDGE}
+          h={SLAB_H}
+          z0={-SLAB_H}
+          tone={T_SLAB}
+        />
+        {!narrow && (
+          <text
+            x={c.x}
+            y={c.y}
+            dominantBaseline="central"
+            fontSize={0.29}
+            fontWeight={700}
+            fill="#ffffff"
+          >
+            {tray.caption}
+          </text>
+        )}
+        {!tray.aligned &&
+          Array.from({ length: tray.cells }, (_, k) => (
+            <polygon
+              key={k}
+              points={pts([
+                R(row, place(k) - w / 2, -CD / 2),
+                R(row, place(k) + w / 2, -CD / 2),
+                R(row, place(k) + w / 2, CD / 2),
+                R(row, place(k) - w / 2, CD / 2),
+              ])}
+              fill="none"
+              stroke="var(--iso-ghost)"
+              strokeDasharray="4 4"
+              strokeWidth={1.1}
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+        {tray.items.map((item, k) => {
+          const p = R(row, x(k, item.id), 0);
+          const f = P(0, CD / 2, TH / 2);
+          return (
+            <g
+              key={item.id}
+              style={{ ...MOVE, transform: `translate(${p.x}px, ${p.y}px)` }}
+              data-role={item.role}
+            >
+              <g className="iso-enter">
+                <Block
+                  t0={-w / 2}
+                  t1={w / 2}
+                  d0={-CD / 2}
+                  d1={CD / 2}
+                  h={TH}
+                  tone={item.role === "off" ? T_OFF : TONES[item.role]}
+                  hatch={item.role === "plain"}
+                />
+                <text
+                  x={f.x}
+                  y={f.y}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fontSize={Math.min(0.54, (w * KT - 0.1) / (item.text.length * 0.62))}
+                  fontWeight={700}
+                  fill={
+                    item.role === "off" ? OFF_INK : DARK.includes(item.role) ? "#ffffff" : "#2b2416"
+                  }
+                  style={MONO}
+                >
+                  {item.text}
+                </text>
+              </g>
+            </g>
+          );
+        })}
+      </g>
+    );
+  };
+
   return (
     <Frame
       testId={testId}
@@ -185,157 +291,162 @@ export function TreeScene({
         minX: P(t0(narrow), EDGE).x,
         maxX: P(t1, -EDGE).x,
         minY: P(0, -CD / 2, BH).y,
-        maxY: R((rows - 1) * GAP, 0, EDGE, -SLAB_H).y + (nulls ? 0.4 : 0),
+        maxY:
+          R(trays.length ? trayRow(trays.length - 1) : (rows - 1) * GAP, 0, EDGE, -SLAB_H).y +
+          (nulls ? 0.4 : 0),
       })}
     >
-      {(narrow) =>
-        depths.map((k) => {
-          const row = k * GAP;
-          const off = (SHEAR * row) / KT;
-          const c = R(row, t0(narrow) + 0.18, EDGE, -SLAB_H / 2);
-          return (
-            <g key={k}>
-              <Block
-                t0={t0(narrow) + off}
-                t1={t1 + off}
-                d0={row - EDGE}
-                d1={row + EDGE}
-                h={SLAB_H}
-                z0={-SLAB_H}
-                tone={T_SLAB}
-              />
-              {!narrow && (
-                <text
-                  x={c.x}
-                  y={c.y}
-                  dominantBaseline="central"
-                  fontSize={rows > 5 ? 0.37 : 0.29}
-                  fontWeight={700}
-                  fill={ON_SLAB}
-                >
-                  βάθος {k}
-                </text>
-              )}
-              {ghosts &&
-                Array.from({ length: 2 ** k }, (_, pos) => {
-                  const col = slotCol(rows - 1, k, pos);
-                  if (taken.has(`${k}:${col}`)) return null;
-                  const x = t(col);
-                  const add = onSlot?.(k, pos);
-                  const free = add !== undefined;
+      {(narrow) => (
+        <>
+          {depths.map((k) => {
+            const row = k * GAP;
+            const off = (SHEAR * row) / KT;
+            const c = R(row, t0(narrow) + 0.18, EDGE, -SLAB_H / 2);
+            return (
+              <g key={k}>
+                <Block
+                  t0={t0(narrow) + off}
+                  t1={t1 + off}
+                  d0={row - EDGE}
+                  d1={row + EDGE}
+                  h={SLAB_H}
+                  z0={-SLAB_H}
+                  tone={T_SLAB}
+                />
+                {!narrow && (
+                  <text
+                    x={c.x}
+                    y={c.y}
+                    dominantBaseline="central"
+                    fontSize={rows > 5 ? 0.37 : 0.29}
+                    fontWeight={700}
+                    fill={ON_SLAB}
+                  >
+                    βάθος {k}
+                  </text>
+                )}
+                {ghosts &&
+                  Array.from({ length: 2 ** k }, (_, pos) => {
+                    const col = slotCol(rows - 1, k, pos);
+                    if (taken.has(`${k}:${col}`)) return null;
+                    const x = t(col);
+                    const add = onSlot?.(k, pos);
+                    const free = add !== undefined;
+                    return (
+                      <polygon
+                        key={pos}
+                        points={pts([
+                          R(row, x - CW / 2, -CD / 2),
+                          R(row, x + CW / 2, -CD / 2),
+                          R(row, x + CW / 2, CD / 2),
+                          R(row, x - CW / 2, CD / 2),
+                        ])}
+                        fill={free ? "var(--accent)" : "none"}
+                        fillOpacity={free ? 0.12 : undefined}
+                        stroke={free ? "var(--accent)" : "var(--iso-ghost)"}
+                        strokeDasharray="4 4"
+                        strokeWidth={1.3}
+                        vectorEffect="non-scaling-stroke"
+                        data-testid={`slot-${k}-${pos}`}
+                        {...(free && {
+                          ...press(add),
+                          "aria-label": `Άδεια θέση: βάθος ${k}, θέση ${pos + 1}`,
+                        })}
+                      />
+                    );
+                  })}
+                {byDepth(k).map((id) => {
+                  const parent = parentOf[id];
+                  return parent && at[parent.id].depth === k - 1
+                    ? arrow(foot(parent.id, parent.side), head(id), !!hotEdge?.(id), `edge-${id}`)
+                    : null;
+                })}
+                {byDepth(k).map((id) => {
+                  const n = tree.nodes[id];
+                  const role = roleOf(id);
+                  const badge = badgeOf?.(id);
+                  const p = R(row, t(at[id].col), 0);
+                  const f = P(0, CD / 2, BH / 2);
+                  const b = P(0.4, -CD / 4, BH);
+                  const action = onNode?.(id);
                   return (
-                    <polygon
-                      key={pos}
-                      points={pts([
-                        R(row, x - CW / 2, -CD / 2),
-                        R(row, x + CW / 2, -CD / 2),
-                        R(row, x + CW / 2, CD / 2),
-                        R(row, x - CW / 2, CD / 2),
-                      ])}
-                      fill={free ? "var(--accent)" : "none"}
-                      fillOpacity={free ? 0.12 : undefined}
-                      stroke={free ? "var(--accent)" : "var(--iso-ghost)"}
-                      strokeDasharray="4 4"
-                      strokeWidth={1.3}
-                      vectorEffect="non-scaling-stroke"
-                      data-testid={`slot-${k}-${pos}`}
-                      {...(free && {
-                        ...press(add),
-                        "aria-label": `Άδεια θέση: βάθος ${k}, θέση ${pos + 1}`,
-                      })}
-                    />
+                    <g
+                      key={id}
+                      style={{ ...MOVE, transform: `translate(${p.x}px, ${p.y}px)` }}
+                      data-testid={`node-${id}`}
+                      data-role={role}
+                    >
+                      <g
+                        className="iso-enter"
+                        {...(action && { ...press(action.run), "aria-label": action.name })}
+                      >
+                        <Block
+                          t0={-CW / 2}
+                          t1={CW / 2}
+                          d0={-CD / 2}
+                          d1={CD / 2}
+                          h={BH}
+                          tone={role === "off" ? T_OFF : TONES[role]}
+                          hatch={role === "plain"}
+                        />
+                        <text
+                          x={f.x}
+                          y={f.y}
+                          textAnchor="middle"
+                          dominantBaseline="central"
+                          fontSize={Math.min(0.62, (CW * KT - 0.14) / (n.value.length * 0.62))}
+                          fontWeight={700}
+                          fill={
+                            role === "off" ? OFF_INK : DARK.includes(role) ? "#ffffff" : "#2b2416"
+                          }
+                          style={MONO}
+                        >
+                          {n.value}
+                        </text>
+                        {badge !== undefined && (
+                          <g data-testid={`badge-${id}`}>
+                            <circle
+                              cx={b.x}
+                              cy={b.y}
+                              r={0.31}
+                              fill="#1f7a3c"
+                              stroke="var(--surface)"
+                              strokeWidth={1.6}
+                              vectorEffect="non-scaling-stroke"
+                            />
+                            <text
+                              x={b.x}
+                              y={b.y}
+                              textAnchor="middle"
+                              dominantBaseline="central"
+                              fontSize={badge.length > 1 ? 0.32 : 0.4}
+                              fontWeight={700}
+                              fill="#ffffff"
+                              style={MONO}
+                            >
+                              {badge}
+                            </text>
+                          </g>
+                        )}
+                      </g>
+                    </g>
                   );
                 })}
-              {byDepth(k).map((id) => {
-                const parent = parentOf[id];
-                return parent && at[parent.id].depth === k - 1
-                  ? arrow(foot(parent.id, parent.side), head(id), !!hotEdge?.(id), `edge-${id}`)
-                  : null;
-              })}
-              {byDepth(k).map((id) => {
-                const n = tree.nodes[id];
-                const role = roleOf(id);
-                const badge = badgeOf?.(id);
-                const p = R(row, t(at[id].col), 0);
-                const f = P(0, CD / 2, BH / 2);
-                const b = P(0.4, -CD / 4, BH);
-                const action = onNode?.(id);
-                return (
-                  <g
-                    key={id}
-                    style={{ ...MOVE, transform: `translate(${p.x}px, ${p.y}px)` }}
-                    data-testid={`node-${id}`}
-                    data-role={role}
-                  >
-                    <g
-                      className="iso-enter"
-                      {...(action && { ...press(action.run), "aria-label": action.name })}
-                    >
-                      <Block
-                        t0={-CW / 2}
-                        t1={CW / 2}
-                        d0={-CD / 2}
-                        d1={CD / 2}
-                        h={BH}
-                        tone={role === "off" ? T_OFF : TONES[role]}
-                        hatch={role === "plain"}
-                      />
-                      <text
-                        x={f.x}
-                        y={f.y}
-                        textAnchor="middle"
-                        dominantBaseline="central"
-                        fontSize={Math.min(0.62, (CW * KT - 0.14) / (n.value.length * 0.62))}
-                        fontWeight={700}
-                        fill={
-                          role === "off" ? OFF_INK : DARK.includes(role) ? "#ffffff" : "#2b2416"
-                        }
-                        style={MONO}
-                      >
-                        {n.value}
-                      </text>
-                      {badge !== undefined && (
-                        <g data-testid={`badge-${id}`}>
-                          <circle
-                            cx={b.x}
-                            cy={b.y}
-                            r={0.31}
-                            fill="#1f7a3c"
-                            stroke="var(--surface)"
-                            strokeWidth={1.6}
-                            vectorEffect="non-scaling-stroke"
-                          />
-                          <text
-                            x={b.x}
-                            y={b.y}
-                            textAnchor="middle"
-                            dominantBaseline="central"
-                            fontSize={badge.length > 1 ? 0.32 : 0.4}
-                            fontWeight={700}
-                            fill="#ffffff"
-                            style={MONO}
-                          >
-                            {badge}
-                          </text>
-                        </g>
-                      )}
-                    </g>
-                  </g>
-                );
-              })}
-              {byDepth(k).flatMap((id) =>
-                (["left", "right"] as const)
-                  .filter(
-                    (side) =>
-                      tree.nodes[id][side] === null &&
-                      (nulls || (empty?.parent === id && empty.side === side)),
-                  )
-                  .map((side) => stub(id, side)),
-              )}
-            </g>
-          );
-        })
-      }
+                {byDepth(k).flatMap((id) =>
+                  (["left", "right"] as const)
+                    .filter(
+                      (side) =>
+                        tree.nodes[id][side] === null &&
+                        (nulls || (empty?.parent === id && empty.side === side)),
+                    )
+                    .map((side) => stub(id, side)),
+                )}
+              </g>
+            );
+          })}
+          {trays.map((tray, i) => drawTray(tray, trayRow(i), narrow))}
+        </>
+      )}
     </Frame>
   );
 }

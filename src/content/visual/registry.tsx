@@ -9,6 +9,7 @@ import { ResizingVisual } from "./ResizingVisual";
 import { BinaryTreesVisual } from "./BinaryTreesVisual";
 import { BloomVisual } from "./BloomVisual";
 import { SetsMapsVisual } from "./SetsMapsVisual";
+import { TraversalsVisual } from "./TraversalsVisual";
 import { CollisionVisual } from "./CollisionVisual";
 import { HashTablesVisual } from "./HashTablesVisual";
 import { KmpVisual } from "./KmpVisual";
@@ -71,4 +72,5 @@ export const VISUALS: Record<string, ComponentType> = {
   "sets-and-maps": SetsMapsVisual,
   "bloom-filters": BloomVisual,
   "binary-trees": BinaryTreesVisual,
+  "tree-traversals": TraversalsVisual,
 };

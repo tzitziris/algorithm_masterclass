@@ -32,6 +32,15 @@ export function fromSlots(slots: (string | null)[]): Tree {
   };
   return { root: build(0), nodes };
 }
+export type Slots = (string | null)[];
+export const slotParent = (i: number) => (i - 1) >> 1;
+/** slots without slot `i` and everything that hangs from it */
+export const withoutSlot = (slots: Slots, i: number): Slots =>
+  slots.map((x, k) => {
+    for (let a = k; a >= i; a = slotParent(a)) if (a === i) return null;
+    return x;
+  });
+
 /** one child per node, always on the same side: a list in disguise */
 export function chain(values: string[], side: Side = "left"): Tree {
   const nodes: Record<string, TNode> = {};

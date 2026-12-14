@@ -2738,3 +2738,88 @@ test("binary trees: mobile stage without overflow @mobile", async ({ page }) => 
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("tree traversals: passes, three orders, queue, stack, memory, expression, rebuild", async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/tree-traversals/#step-1");
+  const scene = page.getByTestId("tt-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  const prev = page.getByRole("button", { name: "Προηγούμενη πράξη" });
+  await expect(page.getByTestId("now-chip")).toContainText("3ο πέρασμα");
+  await go(2);
+  await expect(scene).toHaveAttribute("data-out", "ΑΒΔΕΓΖΗ");
+  await go(3);
+  await expect(scene).toHaveAttribute("data-out", "ΔΒΕΑΖΓΗ");
+  await prev.click();
+  await expect(page.getByTestId("now-chip")).toContainText("όχι ακόμη");
+  await expect(page.getByTestId("calls")).toContainText("Α Γ Η");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("inorder(n.left, out)");
+  await go(4);
+  await expect(scene).toHaveAttribute("data-out", "ΔΕΒΖΗΓΑ");
+  await go(5);
+  await expect(scene).toHaveAttribute("data-pre", "ΑΒΔΕΓΖΗ");
+  await expect(scene).toHaveAttribute("data-in", "ΔΒΕΑΖΓΗ");
+  await expect(scene).toHaveAttribute("data-post", "ΔΕΒΖΗΓΑ");
+  await go(6);
+  await expect(scene).toHaveAttribute("data-out", "ΑΒΓΔΕΖΗ");
+  await prev.click();
+  await expect(scene).toHaveAttribute("data-queue", "Η");
+  await go(7);
+  await expect(scene).toHaveAttribute("data-out", "ΑΒΔΕΓΖΗ");
+  await go(8);
+  await expect(page.getByTestId("peak-scene")).toHaveAttribute("data-queue", "128");
+  await expect(page.getByTestId("peak-scene")).toHaveAttribute("data-stack", "8");
+  await go(9);
+  await expect(page.getByTestId("now-chip")).toContainText("= 35");
+  await go(10);
+  await expect(scene.locator('[data-testid^="node-"]')).toHaveCount(7);
+  await go(11);
+  await expect(page.getByTestId("order-table")).toContainText("Δ Ε Β Ζ Η Γ Α");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("tree traversals: labs, own tree, rebuild and impossible pair, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/tree-traversals/playground/");
+  const lab = page.getByTestId("tt-lab");
+  const scene = lab.getByTestId("lab-tt");
+  await expect(scene).toHaveAttribute("data-out", "ΔΒΚΕΑΓΞΗ");
+  await lab.getByRole("button", { name: "Κόμβος Β: αφαίρεση του υποδέντρου" }).click();
+  await expect(scene).toHaveAttribute("data-out", "ΑΓΞΗ");
+  await lab.getByRole("button", { name: "Άδεια θέση: βάθος 1, θέση 1" }).click();
+  await lab.getByRole("button", { name: "level-order" }).click();
+  await expect(scene).toHaveAttribute("data-out", "ΑΒΓΗΞ");
+  await lab.getByRole("button", { name: "αλυσίδα", exact: true }).click();
+  await expect(lab.getByTestId("lab-peak")).toContainText("το πολύ: 1");
+  await lab.getByRole("button", { name: "post-order" }).click();
+  await expect(lab.getByTestId("lab-peak")).toContainText("το πολύ: 4");
+  const rebuild = page.getByTestId("rebuild-lab");
+  await rebuild.getByRole("button", { name: "δεξιά αλυσίδα" }).click();
+  await expect(rebuild.locator('[data-testid^="node-"]')).toHaveCount(4);
+  await rebuild.getByRole("button", { name: "αδύνατο" }).click();
+  await expect(rebuild.getByRole("alert")).toContainText("Κανένα δέντρο");
+  await rebuild.getByLabel("Σειρά in-order").fill("β α γ");
+  await rebuild.getByTestId("rebuild-run").click();
+  await expect(rebuild.getByRole("alert")).toHaveCount(0);
+  await expect(rebuild.locator('[data-testid^="node-"]')).toHaveCount(3);
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Μνήμη: ύψος ή πλάτος" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("tree traversals: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/tree-traversals/#step-5");
+  await expect(page.getByTestId("tt-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

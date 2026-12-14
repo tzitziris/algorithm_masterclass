@@ -14,14 +14,19 @@ import {
   traceMeasure,
   type BTRun,
 } from "@/lib/algorithms/binary-trees/measure";
-import { fromSlots, slotLayout } from "@/lib/algorithms/trees/tree";
+import {
+  fromSlots,
+  slotLayout,
+  slotParent,
+  withoutSlot,
+  type Slots,
+} from "@/lib/algorithms/trees/tree";
 import { BTScene } from "./BTScene";
 import { BTPanel, ShapeList } from "./BTWorkspace";
 
 const chip =
   "border-border hover:bg-surface-2 aria-pressed:border-accent rounded-md border px-2 py-0.5";
 const HEIGHT = 3;
-type Slots = (string | null)[];
 const take = (...at: number[]): Slots => LETTERS.map((x, i) => (at.includes(i) ? x : null));
 const PRESETS: [string, Slots][] = [
   ["perfect", take(0, 1, 2, 3, 4, 5, 6)],
@@ -49,13 +54,6 @@ export function BTLab() {
   };
   const start = (what: Job) =>
     setJob((j) => ({ id: (j?.id ?? 0) + 1, what, run: traceMeasure(tree, what) }));
-  const parentOf = (i: number) => (i - 1) >> 1;
-  /** slot i and everything below it */
-  const without = (i: number): Slots =>
-    slots.map((x, k) => {
-      for (let a = k; a >= i; a = parentOf(a)) if (a === i) return null;
-      return x;
-    });
 
   return (
     <figure
@@ -99,12 +97,12 @@ export function BTLab() {
           ghosts
           onSlot={(depth, pos) => {
             const i = 2 ** depth - 1 + pos;
-            if (i > 0 && slots[parentOf(i)] === null) return undefined;
+            if (i > 0 && slots[slotParent(i)] === null) return undefined;
             return () => change(slots.map((x, k) => (k === i ? LETTERS[i] : x)));
           }}
           onNode={(id) => ({
             name: `Κόμβος ${id}: αφαίρεση του υποδέντρου`,
-            run: () => change(without(LETTERS.indexOf(id))),
+            run: () => change(withoutSlot(slots, LETTERS.indexOf(id))),
           })}
           testId="lab-bt"
         />

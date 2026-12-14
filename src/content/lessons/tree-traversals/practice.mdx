@@ -1,0 +1,265 @@
+Ερωτήσεις κατανόησης, πρόβλεψης, υλοποίησης και interview. Οι απαντήσεις αποθηκεύονται τοπικά· οι λύσεις εμφανίζονται μόνο όταν τις ζητήσεις.
+
+## Πρόβλεψη
+
+<Quiz
+  id="predict-post"
+  type="predict"
+  question="Ρίζα Α με παιδιά Β (αριστερά) και Γ (δεξιά). Ο Β έχει μόνο δεξί παιδί, τον Δ. Ποιο είναι το post-order;"
+  options={["Δ Β Γ Α", "Β Δ Γ Α", "Α Β Δ Γ", "Β Δ Α Γ"]}
+  answer={0}
+>
+
+Πρώτα όλο το υποδέντρο του Β, με τον Δ πριν από τον γονιό του, μετά ο Γ, και τελευταία η ρίζα: **Δ Β Γ Α**.
+
+</Quiz>
+
+<Quiz
+  id="predict-in"
+  type="predict"
+  question="Στο ίδιο δέντρο, ποιο είναι το in-order;"
+  options={["Δ Β Α Γ", "Β Δ Α Γ", "Α Β Δ Γ", "Β Α Δ Γ"]}
+  answer={1}
+>
+
+Ο Β δεν έχει αριστερό παιδί, άρα βγαίνει αμέσως. Ο Δ είναι δεξί του παιδί και ακολουθεί. Μετά η ρίζα και ο Γ: **Β Δ Α Γ**.
+
+</Quiz>
+
+<Quiz
+  id="predict-swap"
+  type="predict"
+  question="Στο επαναληπτικό pre-order με στοίβα, κάποιος βάζει πρώτα το αριστερό παιδί και μετά το δεξί. Τι σειρά βγαίνει;"
+  options={[
+    "Pre-order, δεν αλλάζει τίποτα",
+    "Post-order",
+    "Κόμβος, δεξιά, αριστερά",
+    "Level-order",
+  ]}
+  answer={2}
+>
+
+Η στοίβα βγάζει το τελευταίο που μπήκε, δηλαδή το **δεξί**. Ανάποδα διαβασμένη, αυτή η σειρά είναι το post-order.
+
+</Quiz>
+
+## Πολυπλοκότητα
+
+<Quiz
+  id="cost-queue"
+  type="complexity"
+  question="Πόσους κόμβους κρατά το πολύ η ουρά του level-order σε ένα perfect δέντρο με 1.023 κόμβους;"
+  options={["10", "512", "1.023", "1"]}
+  answer={1}
+>
+
+Ολόκληρο το τελευταίο επίπεδο: 2⁹ = **512**. Μια διάσχιση κατά βάθος θα κρατούσε μόνο 10 ανοιχτές κλήσεις.
+
+</Quiz>
+
+<Quiz
+  id="cost-rebuild"
+  type="complexity"
+  question="Ανακατασκευή από pre-order και in-order, όπου κάθε κόμβος αναζητείται στο in-order γραμμικά. Χειρότερη περίπτωση;"
+  options={["O(n)", "O(n log n)", "O(n²)", "O(2ⁿ)"]}
+  answer={2}
+>
+
+Σε αριστερή αλυσίδα ο κόμβος είναι πάντα στο τέλος του κομματιού: n + (n − 1) + … Με ένα map από τιμή σε θέση γίνεται **O(n)**.
+
+</Quiz>
+
+## Κατανόηση
+
+<Quiz
+  id="concept-height"
+  type="concept"
+  question="Ο υπολογισμός του ύψους ενός δέντρου είναι στην ουσία ποια διάσχιση;"
+  options={["Pre-order", "In-order", "Post-order", "Καμία"]}
+  answer={2}
+>
+
+Ο κόμβος υπολογίζει 1 + max(left, right), άρα χρειάζεται **πρώτα** και τις δύο απαντήσεις των παιδιών.
+
+</Quiz>
+
+<Quiz
+  id="concept-unique"
+  type="concept"
+  question="Ποιο ζευγάρι ΔΕΝ ορίζει πάντα μοναδικό δέντρο, ακόμη και με διαφορετικές τιμές;"
+  options={["Pre-order και in-order", "Post-order και in-order", "Pre-order και post-order"]}
+  answer={2}
+>
+
+Ρίζα Α με ένα παιδί Β: pre-order Α Β και post-order Β Α, είτε ο Β είναι αριστερά είτε δεξιά. Το **in-order** είναι απαραίτητο για να ξεχωρίσουν οι πλευρές.
+
+</Quiz>
+
+<Quiz
+  id="concept-leaves"
+  type="concept"
+  question="Τι ισχύει για τα φύλλα ενός δέντρου στις τρεις διασχίσεις κατά βάθος;"
+  options={[
+    "Εμφανίζονται με την ίδια σχετική σειρά και στις τρεις",
+    "Στο post-order είναι όλα πρώτα",
+    "Στο pre-order είναι όλα τελευταία",
+    "Η σειρά τους αλλάζει κάθε φορά",
+  ]}
+  answer={0}
+>
+
+Και οι τρεις κάνουν τον ίδιο περίπατο, από αριστερά προς τα δεξιά. Αλλάζει μόνο πότε γράφονται οι **εσωτερικοί** κόμβοι ανάμεσά τους.
+
+</Quiz>
+
+## Interview
+
+<Quiz
+  id="interview-nearest"
+  type="interview"
+  question="Ζητούν το ελάχιστο βάθος φύλλου σε ένα δέντρο με εκατομμύρια κόμβους, όπου ξέρουμε ότι κάποιο φύλλο είναι πολύ κοντά στη ρίζα. Τι διαλέγεις;"
+  options={[
+    "Post-order, γιατί υπολογίζει ύψη",
+    "Level-order, και σταματάς στο πρώτο φύλλο",
+    "In-order",
+    "Pre-order με μετρητή βάθους",
+  ]}
+  answer={1}
+>
+
+Το πρώτο φύλλο που βγαίνει από την ουρά είναι σίγουρα το πιο ρηχό. Οι άλλες λύσεις είναι σωστές, αλλά μπορεί να εξαντλήσουν έναν τεράστιο κλάδο πριν δουν το κοντινό φύλλο.
+
+</Quiz>
+
+<Quiz
+  id="interview-delete"
+  type="interview"
+  question="Μια μέθοδος διαγράφει μια κατηγορία και όλες τις υποκατηγορίες της, με foreign key στο parent_id και χωρίς cascade. Σπάει με constraint violation. Τι άλλαξε κάποιος λάθος;"
+  options={[
+    "Διασχίζει με level-order από κάτω προς τα πάνω",
+    "Διαγράφει σε pre-order, δηλαδή τον γονιό πριν από τα παιδιά",
+    "Διαγράφει σε post-order",
+    "Χρησιμοποιεί στοίβα αντί για αναδρομή",
+  ]}
+  answer={1}
+>
+
+Όσο υπάρχουν γραμμές που δείχνουν στον γονιό, η βάση δεν τον αφήνει να σβηστεί. Χρειάζεται **post-order**, ή level-order με αντίστροφη σειρά επιπέδων.
+
+</Quiz>
+
+## Υλοποίηση
+
+<Exercise title="Δεξιά όψη" level="easy">
+
+Στέκεσαι δεξιά από το δέντρο. Γράψε `List<String> rightView(Node root)` που επιστρέφει τους κόμβους που βλέπεις, από πάνω προς τα κάτω.
+
+<Solution>
+
+```java
+List<String> rightView(Node root) {
+    List<String> out = new ArrayList<>();
+    Queue<Node> queue = new ArrayDeque<>();
+    if (root != null) queue.add(root);
+    while (!queue.isEmpty()) {
+        for (int left = queue.size(); left > 0; left--) {
+            Node n = queue.remove();
+            if (left == 1) out.add(n.value);        // ο τελευταίος του επιπέδου
+            if (n.left != null) queue.add(n.left);
+            if (n.right != null) queue.add(n.right);
+        }
+    }
+    return out;
+}
+```
+
+Δεν αρκεί να ακολουθείς τα δεξιά παιδιά: αν ένας δεξιός κλάδος τελειώνει νωρίς, φαίνεται από πίσω του ένας αριστερός. Από κάθε επίπεδο θέλεις τον **τελευταίο**.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Iterator σε in-order" level="medium">
+
+Γράψε μια κλάση με `boolean hasNext()` και `String next()` που δίνει τις τιμές ενός δέντρου σε in-order, χωρίς να τις μαζέψει όλες από την αρχή. Μνήμη O(h).
+
+<Solution>
+
+```java
+class InorderIterator implements Iterator<String> {
+    private final Deque<Node> stack = new ArrayDeque<>();
+
+    InorderIterator(Node root) { pushLeft(root); }
+
+    public boolean hasNext() { return !stack.isEmpty(); }
+
+    public String next() {
+        if (stack.isEmpty()) throw new NoSuchElementException();
+        Node n = stack.pop();
+        pushLeft(n.right);
+        return n.value;
+    }
+
+    private void pushLeft(Node n) {
+        for (; n != null; n = n.left) stack.push(n);
+    }
+}
+```
+
+Η στοίβα κρατά τους προγόνους που περιμένουν τη σειρά τους. Ένα `next` μπορεί να κοστίσει O(h), αλλά κάθε κόμβος μπαίνει και βγαίνει μία φορά, άρα O(1) **amortized**.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Αποθήκευση και φόρτωση" level="hard">
+
+Γράψε `String save(Node root)` και `Node load(String text)`, ώστε το `load(save(t))` να δίνει το ίδιο δέντρο για **κάθε** δέντρο, ακόμη και με διπλές τιμές. Οι τιμές δεν περιέχουν κόμμα ούτε δίεση.
+
+<Solution>
+
+```java
+String save(Node root) {
+    StringBuilder out = new StringBuilder();
+    save(root, out);
+    return out.toString();
+}
+private void save(Node n, StringBuilder out) {
+    if (n == null) { out.append("#,"); return; }
+    out.append(n.value).append(',');
+    save(n.left, out);
+    save(n.right, out);
+}
+
+Node load(String text) {
+    return load(Arrays.asList(text.split(",")).iterator());
+}
+private Node load(Iterator<String> in) {
+    String token = in.next();
+    if (token.equals("#")) return null;
+    Node n = new Node(token);
+    n.left = load(in);      // η σειρά των δύο κλήσεων μετρά
+    n.right = load(in);
+    return n;
+}
+```
+
+Pre-order με γραμμένα τα **null**. Κάθε `#` λέει πού τελειώνει ένα υποδέντρο, οπότε δεν χρειάζεται δεύτερη διάσχιση. Ένα δέντρο με n κόμβους δίνει 2n + 1 σύμβολα. Το `load` διαβάζει ακριβώς με τη σειρά που έγραψε το `save`.
+
+</Solution>
+
+</Exercise>
+
+## Συχνά λάθη
+
+<Callout kind="mistake" title="queue.size() στη συνθήκη του for">
+
+Το `for (int i = 0; i < queue.size(); i++)` ξαναδιαβάζει το μέγεθος ενώ η ουρά αλλάζει. Τα επίπεδα μπλέκονται. Διάβασέ το μία φορά, στην αρχικοποίηση.
+
+</Callout>
+
+<Callout kind="mistake" title="Ουρά με ArrayList.remove(0) ή list.pop(0)">
+
+Σε μια λίστα πάνω σε πίνακα, η αφαίρεση από την αρχή είναι O(n) και όλη η διάσχιση γίνεται O(n²). Χρησιμοποίησε `ArrayDeque` στη Java και `collections.deque` στην Python.
+
+</Callout>

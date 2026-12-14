@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-14 · κεφάλαιο 33 (binary-trees) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-14 · κεφάλαιο 34 (tree-traversals) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -151,8 +151,11 @@ _Checkpoint: 2026-12-14 · κεφάλαιο 33 (binary-trees) · branch `main` �
   σήματα, κενές θέσεις, null, ετικέτες, κλικ σε κόμβους και θέσεις).
   Του μαθήματος: `src/lib/algorithms/binary-trees/measure.ts` (`traceBuild`, `traceWalk`, `traceMeasure`, `traceGrow`,
   `traceShapes`, `minHeight`, `perLevel`) → `BTScene` (κατάσταση → ρόλοι) → `BTWorkspace`.
-- **Επόμενο: Κεφάλαιο 34 — `tree-traversals`** (Tree Traversals), reference `#/tree-traversals/1…N`. Το `TreeScene` και το μοτίβο
-  του `traceMeasure` (ανοιχτές κλήσεις στο `path`) είναι έτοιμα· θα χρειαστεί σειρά εξόδου και ουρά/στοίβα δίπλα στο δέντρο.
+- Κεφάλαιο 34 (`tree-traversals`) ολοκληρώθηκε (2026-12-14): `src/lib/algorithms/tree-traversals/walks.ts` (`orderOf` = ορισμός κάθε
+  σειράς, `traceAround`, `traceDepth`, `traceLoop` με queue ή stack, `traceEval`, `traceRebuild`, `peaks`) → `TTScene` →
+  `TTWorkspace`. Το κοινό `TreeScene` απέκτησε `trays` (ράφια τιμών μπροστά από το δέντρο, `aligned` = κάτω από τη στήλη του
+  κόμβου), το `tree.ts` τα `Slots`, `slotParent`, `withoutSlot`, και το `BarRows` το `every` (κάθε πόσες στήλες γράφεται νούμερο).
+- **Επόμενο: Κεφάλαιο 35 — `lowest-common-ancestor`** (Lowest Common Ancestor), reference `#/lowest-common-ancestor/1…N`.
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

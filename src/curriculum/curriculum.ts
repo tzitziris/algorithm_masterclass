@@ -326,11 +326,13 @@ export const SECTIONS: SectionMeta[] = [
         ["δυαδικό δέντρο", "δέντρα", "ρίζα", "φύλλο", "ύψος", "βάθος", "υποδέντρο"],
         "ready",
       ),
-      L("tree-traversals", "Tree Traversals", "Preorder, inorder, postorder, level-order.", [
-        "διάσχιση",
-        "BFS",
-        "DFS",
-      ]),
+      L(
+        "tree-traversals",
+        "Tree Traversals",
+        "Preorder, inorder, postorder, level-order.",
+        ["διάσχιση", "BFS", "DFS", "preorder", "inorder", "postorder", "ουρά", "στοίβα"],
+        "ready",
+      ),
       L(
         "lowest-common-ancestor",
         "Lowest Common Ancestor",

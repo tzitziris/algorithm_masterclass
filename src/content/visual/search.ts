@@ -17,6 +17,7 @@ import { dequeSearchText } from "./deques";
 import { monotonicStackSearchText } from "./monotonic-stack";
 import { mqSearchText } from "./monotonic-queue";
 import { rsSearchText } from "./resizing";
+import { ttSearchText } from "./tree-traversals";
 import { btSearchText } from "./binary-trees";
 import { bfSearchText } from "./bloom-filters";
 import { smSearchText } from "./sets-and-maps";
@@ -67,4 +68,5 @@ export const VISUAL_SEARCH: Record<string, () => { title: string; text: string }
   "sets-and-maps": smSearchText,
   "bloom-filters": bfSearchText,
   "binary-trees": btSearchText,
+  "tree-traversals": ttSearchText,
 };

@@ -36,6 +36,7 @@ export function BarRows({
   front,
   label,
   first = 0,
+  every = 4,
   testId,
   data,
 }: {
@@ -48,6 +49,8 @@ export function BarRows({
   label: string;
   /** number written under the first column */
   first?: number;
+  /** number only the columns that are multiples of this */
+  every?: number;
   testId?: string;
   data?: Record<`data-${string}`, string | number>;
 }) {
@@ -142,7 +145,7 @@ export function BarRows({
                               tone={TONES[row.roleOf(k)]}
                             />
                           )}
-                          {(name % 4 === 0 || (k === 0 && first > 0)) && (
+                          {(name % every === 0 || (k === 0 && first > 0)) && (
                             <text
                               x={n.x}
                               y={n.y}
