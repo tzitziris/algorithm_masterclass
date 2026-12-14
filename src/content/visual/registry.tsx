@@ -10,6 +10,7 @@ import { BinaryTreesVisual } from "./BinaryTreesVisual";
 import { BloomVisual } from "./BloomVisual";
 import { SetsMapsVisual } from "./SetsMapsVisual";
 import { BstVisual } from "./BstVisual";
+import { DeletionVisual } from "./DeletionVisual";
 import { LcaVisual } from "./LcaVisual";
 import { TraversalsVisual } from "./TraversalsVisual";
 import { CollisionVisual } from "./CollisionVisual";
@@ -77,4 +78,5 @@ export const VISUALS: Record<string, ComponentType> = {
   "tree-traversals": TraversalsVisual,
   "lowest-common-ancestor": LcaVisual,
   "binary-search-trees": BstVisual,
+  "bst-deletion": DeletionVisual,
 };

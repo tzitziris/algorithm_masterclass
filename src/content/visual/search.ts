@@ -18,6 +18,7 @@ import { monotonicStackSearchText } from "./monotonic-stack";
 import { mqSearchText } from "./monotonic-queue";
 import { rsSearchText } from "./resizing";
 import { bstSearchText } from "./binary-search-trees";
+import { deletionSearchText } from "./bst-deletion";
 import { lcaSearchText } from "./lowest-common-ancestor";
 import { ttSearchText } from "./tree-traversals";
 import { btSearchText } from "./binary-trees";
@@ -73,4 +74,5 @@ export const VISUAL_SEARCH: Record<string, () => { title: string; text: string }
   "tree-traversals": ttSearchText,
   "lowest-common-ancestor": lcaSearchText,
   "binary-search-trees": bstSearchText,
+  "bst-deletion": deletionSearchText,
 };

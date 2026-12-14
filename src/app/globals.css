@@ -204,8 +204,9 @@ body {
   outline-offset: 2px;
   border-radius: 4px;
 }
-/* Inside a scaled SVG scene an outline is scaled too: thicken the edges instead. */
-[data-press]:focus-visible {
+/* Inside a scaled SVG scene an outline is scaled too: thicken the edges instead.
+   Browsers outline SVG elements on plain :focus, so a mouse click counts as well. */
+[data-press]:focus {
   outline: none;
 }
 [data-press]:focus-visible polygon,

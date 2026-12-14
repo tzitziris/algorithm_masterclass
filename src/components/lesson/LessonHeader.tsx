@@ -44,12 +44,12 @@ export function LessonHeader({
 
   return (
     <header className="border-border bg-bg flex flex-wrap items-center gap-x-4 gap-y-2 border-b px-3 py-2 sm:px-4 lg:h-[56px] lg:flex-nowrap lg:py-0">
-      <div className="flex min-w-0 items-center gap-2.5">
+      <div className="flex min-w-0 items-center gap-2.5 max-lg:flex-1">
         <span className="tabular hidden rounded-md bg-[var(--chip-bg)] px-1.5 py-0.5 font-mono text-[11px] font-bold text-[var(--chip-text)] sm:inline">
           {String(sectionNo).padStart(2, "0")}
         </span>
         <div className="min-w-0">
-          <h1 className="text-text truncate text-[17px] leading-tight font-bold tracking-tight">
+          <h1 className="text-text truncate text-[17px] leading-tight font-bold tracking-tight max-sm:whitespace-normal">
             {title}
           </h1>
           <div className="text-muted truncate text-[11.5px]">
@@ -58,11 +58,12 @@ export function LessonHeader({
         </div>
       </div>
 
+      {/* below lg the tabs get their own row: beside a title they could shrink to nothing */}
       <nav
         aria-label="Τρόποι μελέτης"
-        className="-mx-1 flex min-w-0 flex-1 scrollbar-thin overflow-x-auto px-1 lg:justify-center"
+        className="-mx-1 flex min-w-0 flex-1 scrollbar-thin overflow-x-auto px-1 max-lg:order-last max-lg:basis-full"
       >
-        <ul className="bg-surface-2 flex gap-0.5 rounded-xl p-0.5">
+        <ul className="bg-surface-2 flex gap-0.5 rounded-xl p-0.5 lg:mx-auto">
           {LESSON_TABS.map((t) => {
             const active = t.id === current;
             return (

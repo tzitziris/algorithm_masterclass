@@ -3006,3 +3006,98 @@ test("binary search trees: mobile stage without overflow @mobile", async ({ page
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("bst deletion: every case on the stage, code and panel in step", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/bst-deletion/#step-1");
+  const scene = page.getByTestId("del-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  const prev = page.getByRole("button", { name: "Προηγούμενη πράξη" });
+  await expect(scene).toHaveAttribute("data-lost", "9,32,37");
+  await go(2);
+  await expect(page.getByTestId("del-case-1")).toHaveText("32 58");
+  await go(3);
+  await expect(page.getByTestId("hole")).toBeVisible();
+  await expect(scene).toHaveAttribute("data-gone", "9");
+  await go(4);
+  await expect(page.getByTestId("chip-64")).toContainText("ανέβηκε");
+  await go(5);
+  await expect(page.getByTestId("chip-58")).toContainText("αντικαταστάτης");
+  await expect(scene).toHaveAttribute("data-target", "44");
+  await go(6);
+  await expect(scene).toHaveAttribute("data-root", "58");
+  await expect(scene).toHaveAttribute("data-values", "9,20,32,37,58,64,71,90");
+  await prev.click();
+  await expect(page.locator(".code-block .line.is-active")).toContainText("n.left == null");
+  await expect(scene).toHaveAttribute("data-values", "9,20,32,37,58,58,64,71,90");
+  await go(7);
+  await expect(page.getByTestId("del-heir")).toHaveText("90");
+  await go(8);
+  await expect(scene).toHaveAttribute("data-root", "37");
+  await go(9);
+  await expect(page.getByTestId("del-handle")).toHaveText("στο 71");
+  await prev.click();
+  await expect(page.getByTestId("del-handle")).toHaveText("στο 44");
+  await expect(page.getByTestId("chip-44")).toContainText("root: ακόμη εδώ");
+  await go(10);
+  await expect(page.getByTestId("del-answer")).toHaveText("false");
+  await expect(scene).toHaveAttribute("data-dead", "44");
+  await go(11);
+  await expect(page.getByTestId("cost-scene")).toHaveAttribute("data-removed", "3,5");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("bst deletion: labs, deletions in a row, undo, marks, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/bst-deletion/playground/");
+  const lab = page.getByTestId("del-lab");
+  const scene = lab.getByTestId("lab-del");
+  const drop = (x: number) =>
+    lab.getByRole("button", { name: `Διαγραφή του ${x}`, exact: true }).click();
+  await drop(44);
+  await expect(scene).toHaveAttribute("data-root", "58");
+  // browsers outline SVG elements on a mouse click too, scaled with the scene
+  expect(await page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle)).toBe(
+    "none",
+  );
+  await lab.getByRole("button", { name: "η προηγούμενη τιμή" }).click();
+  await expect(scene).toHaveAttribute("data-root", "37");
+  await drop(37);
+  await expect(scene).toHaveAttribute("data-values", "9,20,32,58,64,71,90");
+  await lab.getByRole("button", { name: "αναίρεση" }).click();
+  await expect(scene).toHaveAttribute("data-values", "9,20,32,37,58,64,71,90");
+  await lab.getByRole("button", { name: "αλυσίδα" }).click();
+  for (const x of [10, 20, 30, 40, 50, 60]) await drop(x);
+  await expect(scene).toHaveAttribute("data-values", "");
+  await expect(lab.getByTestId("lab-height")).toContainText("Το δέντρο άδειασε");
+  const marks = page.getByTestId("mark-lab");
+  const tree = marks.getByTestId("lab-mark");
+  await marks.getByRole("button", { name: "Σημάδι στο 44" }).click();
+  await marks.getByRole("button", { name: "Σημάδι στο 20" }).click();
+  await expect(tree).toHaveAttribute("data-dead", "44,20");
+  await marks.getByRole("button", { name: "Επαναφορά του 44" }).click();
+  await expect(tree).toHaveAttribute("data-dead", "20");
+  await marks.getByRole("button", { name: "καθάρισμα" }).click();
+  await expect(tree).toHaveAttribute("data-values", "9,32,37,44,58,64,71,90");
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Τι κάνουν πολλές διαγραφές" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("bst deletion: mobile stage and tabs without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/bst-deletion/#step-6");
+  await expect(page.getByTestId("del-scene")).toBeInViewport();
+  // a short title used to leave the tabs a few pixels beside it
+  for (const id of ["tab-visual", "tab-theory"])
+    await expect(page.getByTestId(id)).toBeInViewport({ ratio: 1 });
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

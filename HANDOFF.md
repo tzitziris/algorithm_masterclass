@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-14 · κεφάλαιο 36 (binary-search-trees) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-14 · κεφάλαιο 37 (bst-deletion) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -165,8 +165,14 @@ _Checkpoint: 2026-12-14 · κεφάλαιο 36 (binary-search-trees) · branch `
   → `BSTScene` (στήλη ανά τιμή, ταξινομημένο ράφι μπροστά· το `plan` κρατά θέση για κόμβο που δεν μπήκε ακόμη) →
   `BSTWorkspace`. Το κοινό `TreeScene` απέκτησε `hole` (μία κενή θέση με κόκκινο περίγραμμα). Η εστίαση από πληκτρολόγιο σε
   κόμβους δείχνει πιο χοντρές ακμές (`[data-press]` στο `globals.css`), γιατί ένα outline μεγεθύνεται μαζί με το SVG.
-- **Επόμενο: Κεφάλαιο 37 — `bst-deletion`** (BST Deletion), reference `#/bst-deletion/1…N`. Τα `BSTScene`, `withValue`, `isSearchTree`
-  και `traceSearch` του κεφαλαίου 36 είναι η αφετηρία.
+- Κεφάλαιο 37 (`bst-deletion`) ολοκληρώθηκε (2026-12-14): `src/lib/algorithms/bst-deletion/deletion.ts` (`without` = ορισμός,
+  `traceDelete` με επόμενη ή προηγούμενη τιμή, `traceCut`, `traceCases`, `traceRoot`, `traceMark`, `fresh`, `averageLive`,
+  `deletionCosts`) → `DelScene` → `DelWorkspace`. **Εδώ το id ενός κόμβου δεν είναι πάντα η τιμή του**: με δύο παιδιά ο κόμβος
+  μένει και αλλάζει το `value`, όπως στον κώδικα. Το `layoutOf` κρατά τη στήλη του αρχικού δέντρου και το ράφι του τωρινού.
+- Κοινές διορθώσεις στο ίδιο κεφάλαιο: κάτω από `lg` οι καρτέλες του `LessonHeader` έχουν δική τους σειρά· το `[data-press]:focus`
+  (όχι μόνο `:focus-visible`) δεν έχει outline, γιατί ο Chrome το σχεδιάζει σε SVG και μετά από κλικ.
+- **Επόμενο: Κεφάλαιο 38 — `balanced-trees`** (Balanced Trees), reference `#/balanced-trees/1…N`. Χρήσιμα: `layoutOf` (σταθερές στήλες:
+  μια περιστροφή αλλάζει μόνο ράφια), `fromOrder`, `averageReads`, `heightOf`, `isBalanced`.
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

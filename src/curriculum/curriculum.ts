@@ -347,9 +347,13 @@ export const SECTIONS: SectionMeta[] = [
         ["BST", "δυαδικό δέντρο αναζήτησης", "floor", "ceiling", "range query", "TreeMap"],
         "ready",
       ),
-      L("bst-deletion", "BST Deletion", "Οι τρεις περιπτώσεις διαγραφής και ο inorder successor.", [
-        "διαγραφή",
-      ]),
+      L(
+        "bst-deletion",
+        "BST Deletion",
+        "Οι τρεις περιπτώσεις διαγραφής και ο inorder successor.",
+        ["διαγραφή", "BST", "successor", "predecessor", "lazy deletion", "tombstone"],
+        "ready",
+      ),
       L("balanced-trees", "Balanced Trees", "AVL και Red-Black: περιστροφές για ύψος O(log n).", [
         "AVL",
         "red-black",
