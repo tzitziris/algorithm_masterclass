@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-14 · κεφάλαιο 37 (bst-deletion) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-14 · κεφάλαιο 38 (balanced-trees) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -171,8 +171,14 @@ _Checkpoint: 2026-12-14 · κεφάλαιο 37 (bst-deletion) · branch `main` �
   μένει και αλλάζει το `value`, όπως στον κώδικα. Το `layoutOf` κρατά τη στήλη του αρχικού δέντρου και το ράφι του τωρινού.
 - Κοινές διορθώσεις στο ίδιο κεφάλαιο: κάτω από `lg` οι καρτέλες του `LessonHeader` έχουν δική τους σειρά· το `[data-press]:focus`
   (όχι μόνο `:focus-visible`) δεν έχει outline, γιατί ο Chrome το σχεδιάζει σε SVG και μετά από κλικ.
-- **Επόμενο: Κεφάλαιο 38 — `balanced-trees`** (Balanced Trees), reference `#/balanced-trees/1…N`. Χρήσιμα: `layoutOf` (σταθερές στήλες:
-  μια περιστροφή αλλάζει μόνο ράφια), `fromOrder`, `averageReads`, `heightOf`, `isBalanced`.
+- Κεφάλαιο 38 (`balanced-trees`) ολοκληρώθηκε (2026-12-14): `src/lib/algorithms/balanced-trees/avl.ts` (`balanceOf` = δεξιά −
+  αριστερά, `rotate`, `repairs`, `avlInsert`, `avlDelete`, `avlFrom`, `sparseAVL`, `minNodes`, `redBlackFrom`, `colorsHold`,
+  `sortedHeights`, και `traceBalances`, `traceRotation`, `traceWrongTurn`, `traceInsert`, `traceDelete`, `traceBuild`, `traceColors`)
+  → `BalScene` → `BalWorkspace`. Κάθε κατάσταση κρατά `cols`, `depth`, `rows`: στη μέση μιας περιστροφής κάποιοι κόμβοι δεν
+  κρέμονται από πουθενά και μένουν στο ράφι τους. `stale` = κόμβοι με ύψος που δεν ξαναμετρήθηκε ακόμη.
+  Το κοινό `TreeScene` απέκτησε ρόλο `black` και σήμα `bad` (κόκκινο).
+- **Επόμενο: Κεφάλαιο 39 — `tries`** (Tries), reference `#/tries/1…N`. Προσοχή: ο κόμβος έχει πολλά παιδιά, ενώ το `TreeScene`
+  υποθέτει δύο (left, right).
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

@@ -354,12 +354,13 @@ export const SECTIONS: SectionMeta[] = [
         ["διαγραφή", "BST", "successor", "predecessor", "lazy deletion", "tombstone"],
         "ready",
       ),
-      L("balanced-trees", "Balanced Trees", "AVL και Red-Black: περιστροφές για ύψος O(log n).", [
-        "AVL",
-        "red-black",
-        "rotation",
-        "ισορροπημένα",
-      ]),
+      L(
+        "balanced-trees",
+        "Balanced Trees",
+        "AVL και Red-Black: περιστροφές για ύψος O(log n).",
+        ["AVL", "red-black", "rotation", "περιστροφή", "ισορροπημένα", "TreeMap", "B-tree"],
+        "ready",
+      ),
       L("tries", "Tries", "Prefix trees για λέξεις και autocomplete.", [
         "trie",
         "prefix tree",

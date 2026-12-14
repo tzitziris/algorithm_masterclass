@@ -1,6 +1,7 @@
 "use client";
 
 import type { CubeRole } from "@/components/viz/arrays/ArrayShelf";
+import type { IsoTone } from "@/components/viz/iso/IsoBlock";
 import { Block, KD, KT, ON_SLAB, P, SHEAR, TONES } from "@/components/viz/iso/oblique";
 import { Frame, OFF_INK, R, T_OFF, type Chip } from "@/components/viz/iso/shelf";
 import { DARK, pts, T_SLAB } from "@/components/viz/linked-lists/floor";
@@ -28,7 +29,18 @@ const EDGE = CD / 2 + 0.16;
 const MONO = { fontFamily: "var(--font-mono)" };
 const MOVE = { transition: "transform 0.55s cubic-bezier(0.35, 0.7, 0.3, 1)" };
 
-export type NodeRole = CubeRole | "off";
+export type NodeRole = CubeRole | "off" | "black";
+/** the black nodes of a red-black tree: dark in both themes, with light edges */
+export const T_BLACK: IsoTone = {
+  top: "#4a5164",
+  left: "#2b3040",
+  right: "#1d212d",
+  edge: "#8d95aa",
+};
+const toneOf = (role: NodeRole) =>
+  role === "off" ? T_OFF : role === "black" ? T_BLACK : TONES[role];
+const inkOf = (role: NodeRole) =>
+  role === "off" ? OFF_INK : role === "black" || DARK.includes(role) ? "#ffffff" : "#2b2416";
 export interface NodeChip extends Omit<Chip, "p"> {
   /** node the chip points at */
   node: string;
@@ -74,8 +86,8 @@ export function TreeScene({
   roleOf(id: string): NodeRole;
   /** the pointer that leads to this node stands out */
   hotEdge?(child: string): boolean;
-  /** small text on the corner of a node, e.g. what its call returned; quiet: nothing to report */
-  badgeOf?(id: string): string | { text: string; quiet: boolean } | undefined;
+  /** small text on the corner of a node, e.g. what its call returned; quiet: nothing to report, bad: a problem */
+  badgeOf?(id: string): string | { text: string; quiet?: boolean; bad?: boolean } | undefined;
   /** outline the places of a perfect tree that are empty */
   ghosts?: boolean;
   /** draw the pointers that are null */
@@ -261,7 +273,7 @@ export function TreeScene({
                   d0={-CD / 2}
                   d1={CD / 2}
                   h={TH}
-                  tone={item.role === "off" ? T_OFF : TONES[item.role]}
+                  tone={toneOf(item.role)}
                   hatch={item.role === "plain"}
                 />
                 <text
@@ -271,9 +283,7 @@ export function TreeScene({
                   dominantBaseline="central"
                   fontSize={Math.min(0.54, (w * KT - 0.1) / (item.text.length * 0.62))}
                   fontWeight={700}
-                  fill={
-                    item.role === "off" ? OFF_INK : DARK.includes(item.role) ? "#ffffff" : "#2b2416"
-                  }
+                  fill={inkOf(item.role)}
                   style={MONO}
                 >
                   {item.text}
@@ -393,7 +403,12 @@ export function TreeScene({
                   const role = roleOf(id);
                   const note = badgeOf?.(id);
                   const badge = typeof note === "object" ? note.text : note;
-                  const quiet = typeof note === "object" && note.quiet;
+                  const paint =
+                    typeof note === "object" && note.bad
+                      ? "#b3263d"
+                      : typeof note === "object" && note.quiet
+                        ? "#5d6470"
+                        : "#1f7a3c";
                   const p = R(row, t(at[id].col), 0);
                   const f = P(0, CD / 2, BH / 2);
                   const b = P(0.4, -CD / 4, BH);
@@ -415,7 +430,7 @@ export function TreeScene({
                           d0={-CD / 2}
                           d1={CD / 2}
                           h={BH}
-                          tone={role === "off" ? T_OFF : TONES[role]}
+                          tone={toneOf(role)}
                           hatch={role === "plain"}
                         />
                         <text
@@ -425,9 +440,7 @@ export function TreeScene({
                           dominantBaseline="central"
                           fontSize={Math.min(0.62, (CW * KT - 0.14) / (n.value.length * 0.62))}
                           fontWeight={700}
-                          fill={
-                            role === "off" ? OFF_INK : DARK.includes(role) ? "#ffffff" : "#2b2416"
-                          }
+                          fill={inkOf(role)}
                           style={MONO}
                         >
                           {n.value}
@@ -438,7 +451,7 @@ export function TreeScene({
                               cx={b.x}
                               cy={b.y}
                               r={0.31}
-                              fill={quiet ? "#5d6470" : "#1f7a3c"}
+                              fill={paint}
                               stroke="var(--surface)"
                               strokeWidth={1.6}
                               vectorEffect="non-scaling-stroke"

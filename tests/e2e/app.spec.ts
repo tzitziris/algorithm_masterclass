@@ -3101,3 +3101,86 @@ test("bst deletion: mobile stage and tabs without overflow @mobile", async ({ pa
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("balanced trees: every step on the stage, code and panel in step", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/balanced-trees/#step-1");
+  const scene = page.getByTestId("bal-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  const prev = page.getByRole("button", { name: "Προηγούμενη πράξη" });
+  await expect(page.getByTestId("bal-lean")).toHaveText("12 (+2)");
+  await go(2);
+  await expect(scene).toHaveAttribute("data-root", "25");
+  await expect(page.getByTestId("bal-height")).toHaveText("1");
+  await go(3);
+  await expect(page.getByTestId("bal-lean")).toHaveText("–");
+  await expect(scene).toHaveAttribute("data-height", "3");
+  await go(4);
+  await expect(page.getByTestId("bal-rotations")).toHaveText("1");
+  await go(5);
+  await expect(scene).toHaveAttribute("data-mid", "38");
+  await prev.click();
+  await expect(page.getByTestId("chip-38")).toContainText("άλλαξε πλευρά");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("n.right = up.left");
+  await go(6);
+  await expect(page.getByTestId("chip-25")).toContainText("γέρνει +2");
+  await go(7);
+  await expect(scene).toHaveAttribute("data-root", "38");
+  await expect(page.getByTestId("bal-rotations")).toHaveText("2");
+  await go(8);
+  await expect(scene).toHaveAttribute("data-root", "25");
+  await expect(page.getByTestId("bal-rotations")).toHaveText("2");
+  await go(9);
+  await expect(scene).toHaveAttribute("data-verdict", "true");
+  await expect(page.getByTestId("node-63")).toHaveAttribute("data-role", "over");
+  await go(10);
+  await expect(scene).toHaveAttribute("data-height", "2");
+  await go(11);
+  await expect(page.getByTestId("cost-scene")).toHaveAttribute("data-avl", "4");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("balanced trees: labs, own values, own rotations, own colours, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/balanced-trees/playground/");
+  const lab = page.getByTestId("avl-lab");
+  for (const x of [80, 85, 90, 95]) {
+    await lab.getByTestId("lab-value").fill(String(x));
+    await lab.getByRole("button", { name: "εισαγωγή" }).click();
+  }
+  await expect(lab.getByTestId("lab-avl")).toHaveAttribute("data-height", "3");
+  await expect(lab.getByTestId("avl-compare")).toContainText("χωρίς διόρθωση: 10");
+  await lab.getByRole("button", { name: "Διαγραφή του 47", exact: true }).click();
+  await expect(lab.getByTestId("lab-avl")).toHaveAttribute("data-root", "56");
+  const turn = page.getByTestId("rotate-lab");
+  for (const id of [12, 38]) {
+    await turn.getByRole("button", { name: `Επιλογή του ${id}`, exact: true }).click();
+    await turn.getByRole("button", { name: "περιστροφή αριστερά" }).click();
+  }
+  await expect(turn.getByTestId("rotate-goal")).toContainText("Κινήσεις: 2. Ύψος 2, στόχος 2.");
+  await turn.getByRole("button", { name: "από την αρχή" }).click();
+  await expect(turn.getByTestId("lab-rotate")).toHaveAttribute("data-height", "4");
+  const paint = page.getByTestId("color-lab");
+  await paint.getByRole("button", { name: "Άλλαξε χρώμα στο 74" }).click();
+  await expect(paint.getByTestId("lab-color")).toHaveAttribute("data-verdict", "false");
+  await paint.getByRole("button", { name: "Άλλαξε χρώμα στο 74" }).click();
+  await expect(paint.getByTestId("lab-color")).toHaveAttribute("data-verdict", "true");
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Οι τέσσερις περιπτώσεις" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("balanced trees: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/balanced-trees/#step-7");
+  await expect(page.getByTestId("bal-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});
