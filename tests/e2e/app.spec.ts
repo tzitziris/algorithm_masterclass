@@ -2823,3 +2823,93 @@ test("tree traversals: mobile stage without overflow @mobile", async ({ page }) 
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("lowest common ancestor: every way on the stage, code and panel in step", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/lowest-common-ancestor/#step-1");
+  const scene = page.getByTestId("lca-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  const prev = page.getByRole("button", { name: "Προηγούμενη πράξη" });
+  await expect(scene).toHaveAttribute("data-answer", "");
+  await go(2);
+  await expect(scene).toHaveAttribute("data-path", "Ι,Ε,Β,Α");
+  await go(3);
+  await expect(scene).toHaveAttribute("data-answer", "Β");
+  await prev.click();
+  await expect(page.getByTestId("chip-Ε")).toContainText("όχι στο σύνολο");
+  await expect(page.getByTestId("lca-answer")).toHaveText("–");
+  await go(4);
+  await expect(page.getByTestId("chip-Α")).toContainText("p = q");
+  await expect(page.getByTestId("lca-count")).toHaveText("5");
+  await go(5);
+  await expect(scene).toHaveAttribute("data-answer", "Ε");
+  await go(6);
+  await expect(scene).toHaveAttribute("data-answer", "Β");
+  await prev.click();
+  await expect(page.getByTestId("lca-calls")).toHaveText("Α Γ");
+  await expect(page.locator(".code-block .line.is-active")).toContainText(
+    "return left != null ? left : right",
+  );
+  await go(7);
+  await expect(page.getByTestId("lca-count")).toHaveText("5");
+  await expect(scene).toHaveAttribute("data-right", "true");
+  await go(8);
+  await expect(page.getByTestId("chip-Β")).toContainText("λάθος απάντηση");
+  await expect(page.getByTestId("lca-question")).toContainText("Ω (δεν υπάρχει)");
+  await go(9);
+  await expect(scene).toHaveAttribute("data-answer", "null");
+  await expect(page.getByTestId("lca-found")).toHaveText("1 από 2");
+  await go(10);
+  await expect(scene).toHaveAttribute("data-path", "60,20,40");
+  await go(11);
+  await expect(page.getByTestId("cost-scene")).toHaveAttribute("data-walk", "255");
+  await expect(page.getByTestId("cost-scene")).toHaveAttribute("data-search", "7");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("lowest common ancestor: labs, own question, missing node, search tree, tabs", async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/lowest-common-ancestor/playground/");
+  const lab = page.getByTestId("lca-lab");
+  const scene = lab.getByTestId("lab-lca");
+  await expect(scene).toHaveAttribute("data-answer", "Α");
+  await lab.getByRole("button", { name: "Κόμβος Δ: κάν' τον p" }).click();
+  await lab.getByRole("button", { name: "Κόμβος Λ: κάν' τον q" }).click();
+  await expect(scene).toHaveAttribute("data-answer", "Β");
+  await lab.getByRole("button", { name: "Άδεια θέση: βάθος 3, θέση 1" }).click();
+  await expect(scene.locator('[data-testid^="node-"]')).toHaveCount(11);
+  await lab.getByRole("button", { name: "αφαιρεί κόμβους" }).click();
+  await lab.getByRole("button", { name: "Κόμβος Ε: αφαίρεση του υποδέντρου" }).click();
+  await expect(scene).toHaveAttribute("data-right", "false");
+  await expect(lab.getByRole("button", { name: "ανεβαίνουν μαζί" })).toBeDisabled();
+  await lab.getByRole("button", { name: "με μετρητή", exact: true }).click();
+  await expect(scene).toHaveAttribute("data-answer", "null");
+  await lab.getByRole("button", { name: "αλυσίδα" }).click();
+  await lab.getByRole("button", { name: "ανεβαίνουν μαζί" }).click();
+  await expect(scene).toHaveAttribute("data-answer", "Δ");
+  const split = page.getByTestId("split-lab");
+  await split.getByRole("button", { name: "3 και 9" }).click();
+  await expect(split.getByTestId("lab-split")).toHaveAttribute("data-answer", "8");
+  await split.getByRole("button", { name: "Τιμή 12: κάν' την p" }).click();
+  await expect(split.getByTestId("lab-split")).toHaveAttribute("data-answer", "12");
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Πολλές ερωτήσεις" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("lowest common ancestor: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/lowest-common-ancestor/#step-6");
+  await expect(page.getByTestId("lca-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

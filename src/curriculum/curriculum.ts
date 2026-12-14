@@ -337,7 +337,8 @@ export const SECTIONS: SectionMeta[] = [
         "lowest-common-ancestor",
         "Lowest Common Ancestor",
         "Ο χαμηλότερος κοινός πρόγονος δύο κόμβων.",
-        ["LCA", "κοινός πρόγονος"],
+        ["LCA", "κοινός πρόγονος", "πρόγονοι", "γονιός", "δέντρα"],
+        "ready",
       ),
       L("binary-search-trees", "Binary Search Trees", "Ταξινομημένα δέντρα: αναζήτηση, εισαγωγή.", [
         "BST",

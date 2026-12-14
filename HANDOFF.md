@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-14 · κεφάλαιο 34 (tree-traversals) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-14 · κεφάλαιο 35 (lowest-common-ancestor) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -155,7 +155,12 @@ _Checkpoint: 2026-12-14 · κεφάλαιο 34 (tree-traversals) · branch `main
   σειράς, `traceAround`, `traceDepth`, `traceLoop` με queue ή stack, `traceEval`, `traceRebuild`, `peaks`) → `TTScene` →
   `TTWorkspace`. Το κοινό `TreeScene` απέκτησε `trays` (ράφια τιμών μπροστά από το δέντρο, `aligned` = κάτω από τη στήλη του
   κόμβου), το `tree.ts` τα `Slots`, `slotParent`, `withoutSlot`, και το `BarRows` το `every` (κάθε πόσες στήλες γράφεται νούμερο).
-- **Επόμενο: Κεφάλαιο 35 — `lowest-common-ancestor`** (Lowest Common Ancestor), reference `#/lowest-common-ancestor/1…N`.
+- Κεφάλαιο 35 (`lowest-common-ancestor`) ολοκληρώθηκε (2026-12-14): `src/lib/algorithms/lowest-common-ancestor/lca.ts` (`parentsOf`,
+  `ancestorsOf`, `lcaOf` = ορισμός, `traceAncestors`, `traceFirstCommon`, `traceClimb`, `traceDown`, `traceReport` απλή ή safe,
+  `traceSearchTree`, `searchTree(h)` = γεμάτο δέντρο αναζήτησης 1, 2, 3…, `costs`) → `LCAScene` (μία ετικέτα ανά κόμβο, p και q με
+  όνομα) → `LCAWorkspace`. Το `badgeOf` του `TreeScene` δέχεται και `{ text, quiet }` για γκρι σήμα (null).
+- **Επόμενο: Κεφάλαιο 36 — `binary-search-trees`** (Binary Search Trees), reference `#/binary-search-trees/1…N`. Τα `inside` (γκρι
+  ό,τι αποκλείστηκε) και `searchTree` του κεφαλαίου 35 είναι καλή αφετηρία.
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

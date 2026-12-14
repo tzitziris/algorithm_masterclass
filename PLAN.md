@@ -73,7 +73,7 @@
 
 - [x] `binary-trees` — Binary Trees — ✅ κάθε βάθος ένα ράφι, κόμβοι με δείκτες και null, φύλλα, δρόμος και βάθος, αναδρομικό μέγεθος υποδέντρου και ύψος με ό,τι επέστρεψε κάθε κλήση, 15 κόμβοι ανά επίπεδο, αραιό δέντρο, αλυσίδα, full / complete / perfect / balanced, ύψος log n έναντι n, BTLab με κλικ και LevelLab (2026-12-14)
 - [x] `tree-traversals` — Tree Traversals — ✅ ένας περίπατος με τρία περάσματα ανά κόμβο, pre / in / post με ράφι εξόδου (το in-order ως σκιά του δέντρου), και οι τρεις μαζί, level-order με ουρά, ο ίδιος βρόχος με στοίβα, μνήμη ουράς και στοίβας, υπολογισμός έκφρασης, ανακατασκευή από δύο σειρές, TTLab και RebuildLab (2026-12-14)
-- [ ] `lowest-common-ancestor` — Lowest Common Ancestor
+- [x] `lowest-common-ancestor` — Lowest Common Ancestor — ✅ πρόγονοι, πρώτος κοινός με σύνολο, δύο δείκτες που ανεβαίνουν μαζί, κάθοδος ως το σημείο που χωρίζουν, μία αναδρομή που αναφέρει προς τα πάνω, ο ένας πάνω από τον άλλο, κόμβος που λείπει και ασφαλής εκδοχή, δέντρο αναζήτησης, κόστος, LCALab και SplitLab (2026-12-14)
 - [ ] `binary-search-trees` — Binary Search Trees
 - [ ] `bst-deletion` — BST Deletion
 - [ ] `balanced-trees` — Balanced Trees

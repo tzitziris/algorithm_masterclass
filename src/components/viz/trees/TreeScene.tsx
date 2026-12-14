@@ -67,8 +67,8 @@ export function TreeScene({
   roleOf(id: string): NodeRole;
   /** the pointer that leads to this node stands out */
   hotEdge?(child: string): boolean;
-  /** small number on the corner of a node, e.g. what its call returned */
-  badgeOf?(id: string): string | undefined;
+  /** small text on the corner of a node, e.g. what its call returned; quiet: nothing to report */
+  badgeOf?(id: string): string | { text: string; quiet: boolean } | undefined;
   /** outline the places of a perfect tree that are empty */
   ghosts?: boolean;
   /** draw the pointers that are null */
@@ -364,7 +364,9 @@ export function TreeScene({
                 {byDepth(k).map((id) => {
                   const n = tree.nodes[id];
                   const role = roleOf(id);
-                  const badge = badgeOf?.(id);
+                  const note = badgeOf?.(id);
+                  const badge = typeof note === "object" ? note.text : note;
+                  const quiet = typeof note === "object" && note.quiet;
                   const p = R(row, t(at[id].col), 0);
                   const f = P(0, CD / 2, BH / 2);
                   const b = P(0.4, -CD / 4, BH);
@@ -409,7 +411,7 @@ export function TreeScene({
                               cx={b.x}
                               cy={b.y}
                               r={0.31}
-                              fill="#1f7a3c"
+                              fill={quiet ? "#5d6470" : "#1f7a3c"}
                               stroke="var(--surface)"
                               strokeWidth={1.6}
                               vectorEffect="non-scaling-stroke"
