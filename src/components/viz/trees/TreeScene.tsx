@@ -73,6 +73,7 @@ export function TreeScene({
   nulls,
   empty,
   hole,
+  parents,
   chips = [],
   trays = [],
   onSlot,
@@ -94,8 +95,10 @@ export function TreeScene({
   nulls?: boolean;
   /** the null pointer being followed */
   empty?: { parent: string; side: Side };
-  /** outline one empty place: where a node would have been */
-  hole?: Place;
+  /** outline empty places: where a node would have been, or was */
+  hole?: Place | Place[];
+  /** child → parent, for trees whose nodes have any number of children */
+  parents?: Record<string, string>;
   chips?: NodeChip[];
   trays?: Tray[];
   /** make empty places clickable (needs `ghosts`): returns nothing where no node can stand */
@@ -200,14 +203,19 @@ export function TreeScene({
   const byDepth = (k: number) =>
     ids.filter((id) => at[id].depth === k).sort((a, b) => at[a].col - at[b].col);
   const taken = new Set(ids.map((id) => `${at[id].depth}:${at[id].col}`));
-  const parentOf = Object.fromEntries(
-    ids.flatMap((id) =>
-      (["left", "right"] as const).flatMap((side) => {
-        const child = tree.nodes[id][side];
-        return child ? [[child, { id, side }]] : [];
-      }),
-    ),
-  ) as Record<string, { id: string; side: Side } | undefined>;
+  const holes = hole === undefined ? [] : Array.isArray(hole) ? hole : [hole];
+  const parentOf = (
+    parents
+      ? Object.fromEntries(Object.entries(parents).map(([child, id]) => [child, { id }]))
+      : Object.fromEntries(
+          ids.flatMap((id) =>
+            (["left", "right"] as const).flatMap((side) => {
+              const child = tree.nodes[id][side];
+              return child ? [[child, { id, side }]] : [];
+            }),
+          ),
+        )
+  ) as Record<string, { id: string; side?: Side } | undefined>;
 
   const drawTray = (tray: Tray, row: number, narrow: boolean) => {
     const off = (SHEAR * row) / KT;
@@ -375,23 +383,26 @@ export function TreeScene({
                       />
                     );
                   })}
-                {hole?.depth === k && (
-                  <polygon
-                    points={pts([
-                      R(row, t(hole.col) - CW / 2, -CD / 2),
-                      R(row, t(hole.col) + CW / 2, -CD / 2),
-                      R(row, t(hole.col) + CW / 2, CD / 2),
-                      R(row, t(hole.col) - CW / 2, CD / 2),
-                    ])}
-                    fill="var(--viz-swap)"
-                    fillOpacity={0.14}
-                    stroke="var(--viz-swap)"
-                    strokeDasharray="5 4"
-                    strokeWidth={2}
-                    vectorEffect="non-scaling-stroke"
-                    data-testid="hole"
-                  />
-                )}
+                {holes
+                  .filter((h) => h.depth === k)
+                  .map((h) => (
+                    <polygon
+                      key={h.col}
+                      points={pts([
+                        R(row, t(h.col) - CW / 2, -CD / 2),
+                        R(row, t(h.col) + CW / 2, -CD / 2),
+                        R(row, t(h.col) + CW / 2, CD / 2),
+                        R(row, t(h.col) - CW / 2, CD / 2),
+                      ])}
+                      fill="var(--viz-swap)"
+                      fillOpacity={0.14}
+                      stroke="var(--viz-swap)"
+                      strokeDasharray="5 4"
+                      strokeWidth={2}
+                      vectorEffect="non-scaling-stroke"
+                      data-testid="hole"
+                    />
+                  ))}
                 {byDepth(k).map((id) => {
                   const parent = parentOf[id];
                   return parent && at[parent.id].depth === k - 1

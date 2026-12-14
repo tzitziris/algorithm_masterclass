@@ -3184,3 +3184,85 @@ test("balanced trees: mobile stage without overflow @mobile", async ({ page }) =
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("tries: every step on the stage, code and panel in step", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/tries/#step-1");
+  const scene = page.getByTestId("trie-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  const prev = page.getByRole("button", { name: "Προηγούμενη πράξη" });
+  await expect(scene).toHaveAttribute("data-words", "ΝΕΟ");
+  await go(2);
+  await expect(page.getByTestId("trie-size")).toHaveText("5 για 7");
+  await prev.click();
+  await expect(page.locator(".code-block .line.is-active")).toContainText("new Node()");
+  await go(3);
+  await expect(page.getByTestId("badge-ΝΕΟ")).toBeVisible();
+  await expect(page.getByTestId("badge-ΝΕΟΣ")).toBeVisible();
+  await go(4);
+  await expect(page.getByTestId("trie-answer")).toHaveText("true");
+  await go(5);
+  await expect(page.getByTestId("chip-ΠΟΤ")).toContainText("μόνο αρχή λέξης");
+  await expect(page.getByTestId("trie-answer")).toHaveText("false");
+  await go(6);
+  await expect(scene).toHaveAttribute("data-missing", "ΝΟ");
+  await expect(page.getByTestId("trie-count")).toHaveText("1");
+  await go(7);
+  await expect(scene).toHaveAttribute("data-out", "ΝΕΟ,ΝΕΟΣ,ΝΕΡΟ");
+  await expect(page.getByTestId("node-ΠΟΤ")).toHaveAttribute("data-role", "off");
+  await go(8);
+  await expect(page.getByTestId("chip-ΝΕΟΣ")).toContainText("η μακρύτερη");
+  await go(9);
+  await expect(page.getByTestId("hole")).toHaveCount(2);
+  await expect(scene).toHaveAttribute("data-words", "ΝΕΟ,ΝΕΟΣ,ΠΟΤΕ,ΠΟΤΟ");
+  await go(10);
+  await expect(page.getByTestId("trie-slots")).toHaveText("2 από 24");
+  await expect(page.getByTestId("run-message")).toContainText("11 γεμάτες από 288");
+  await go(11);
+  await expect(page.getByTestId("cost-scene")).toHaveAttribute("data-set", "3000");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("tries: labs, own words, accents, suggestions, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/tries/playground/");
+  const lab = page.getByTestId("trie-lab");
+  const scene = lab.getByTestId("lab-trie");
+  const op = (name: string) => lab.getByRole("button", { name, exact: true });
+  await lab.getByTestId("lab-word").fill("ποτάμι");
+  await op("εισαγωγή").click();
+  await expect(lab.getByTestId("lab-size")).toContainText("6 λέξεις με 25 γράμματα σε 14 κόμβους");
+  await op("διαγραφή").click();
+  await expect(scene).toHaveAttribute("data-nodes", "11");
+  await lab.getByTestId("lab-word").fill("ποτ");
+  await op("υπάρχει;").click();
+  await expect(scene).toHaveAttribute("data-answer", "false");
+  await op("Λέξεις που αρχίζουν από ΝΕΟ").click();
+  await expect(scene).toHaveAttribute("data-out", "ΝΕΟ,ΝΕΟΣ");
+  await lab.getByTestId("lab-word").fill("cat");
+  await expect(op("εισαγωγή")).toBeDisabled();
+  await expect(lab.getByTestId("lab-hint")).toContainText("Μόνο ελληνικά");
+  const type = page.getByTestId("type-lab");
+  await type.getByTestId("type-input").fill("Νέ");
+  await expect(type.getByTestId("type-words").getByRole("button")).toHaveText(["νέος", "νερό"]);
+  await type.getByTestId("type-input").fill("ξ");
+  await expect(type).toContainText("καμία λέξη δεν αρχίζει έτσι");
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Radix tree" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("tries: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/tries/#step-7");
+  await expect(page.getByTestId("trie-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

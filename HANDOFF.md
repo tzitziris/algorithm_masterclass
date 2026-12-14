@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-14 · κεφάλαιο 38 (balanced-trees) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-14 · κεφάλαιο 39 (tries) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -177,8 +177,12 @@ _Checkpoint: 2026-12-14 · κεφάλαιο 38 (balanced-trees) · branch `main`
   → `BalScene` → `BalWorkspace`. Κάθε κατάσταση κρατά `cols`, `depth`, `rows`: στη μέση μιας περιστροφής κάποιοι κόμβοι δεν
   κρέμονται από πουθενά και μένουν στο ράφι τους. `stale` = κόμβοι με ύψος που δεν ξαναμετρήθηκε ακόμη.
   Το κοινό `TreeScene` απέκτησε ρόλο `black` και σήμα `bad` (κόκκινο).
-- **Επόμενο: Κεφάλαιο 39 — `tries`** (Tries), reference `#/tries/1…N`. Προσοχή: ο κόμβος έχει πολλά παιδιά, ενώ το `TreeScene`
-  υποθέτει δύο (left, right).
+- Κεφάλαιο 39 (`tries`) ολοκληρώθηκε (2026-12-14): `src/lib/algorithms/tries/trie.ts` (ένας κόμβος = τα γράμματα ως εκεί, άρα το
+  trie είναι δύο λίστες, `nodes` και `ends`· `trieOf`, `childrenOf`, `below`, `trieLayout`, `fold`, `prefixCosts`, και `traceInsert`,
+  `traceContains`, `traceComplete`, `traceLongest`, `traceDelete`, `traceSlots`) → `TrieScene` → `TrieWorkspace`. Το κοινό `TreeScene`
+  δέχεται `parents` (παιδί → γονιός, για δέντρα με πολλά παιδιά) και πολλές κενές θέσεις στο `hole`.
+- Μέσα σε MDX, οι λίστες `ul`/`ol` ενός εργαστηρίου παίρνουν τελείες από το στυλ του κειμένου: χρησιμοποίησε `div`.
+- **Επόμενο: Κεφάλαιο 40 — `segment-trees`** (Segment Trees), το τελευταίο της ενότητας Trees, reference `#/segment-trees/1…N`.
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο
