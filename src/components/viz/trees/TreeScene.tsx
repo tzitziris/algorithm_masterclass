@@ -4,7 +4,13 @@ import type { CubeRole } from "@/components/viz/arrays/ArrayShelf";
 import { Block, KD, KT, ON_SLAB, P, SHEAR, TONES } from "@/components/viz/iso/oblique";
 import { Frame, OFF_INK, R, T_OFF, type Chip } from "@/components/viz/iso/shelf";
 import { DARK, pts, T_SLAB } from "@/components/viz/linked-lists/floor";
-import { slotCol, type Layout, type Side, type Tree } from "@/lib/algorithms/trees/tree";
+import {
+  slotCol,
+  type Layout,
+  type Place,
+  type Side,
+  type Tree,
+} from "@/lib/algorithms/trees/tree";
 import type { Pt } from "@/lib/iso/iso";
 
 /**
@@ -54,6 +60,7 @@ export function TreeScene({
   ghosts,
   nulls,
   empty,
+  hole,
   chips = [],
   trays = [],
   onSlot,
@@ -75,6 +82,8 @@ export function TreeScene({
   nulls?: boolean;
   /** the null pointer being followed */
   empty?: { parent: string; side: Side };
+  /** outline one empty place: where a node would have been */
+  hole?: Place;
   chips?: NodeChip[];
   trays?: Tray[];
   /** make empty places clickable (needs `ghosts`): returns nothing where no node can stand */
@@ -164,6 +173,7 @@ export function TreeScene({
   const press = (run: () => void) => ({
     role: "button",
     tabIndex: 0,
+    "data-press": "",
     onClick: run,
     onKeyDown: (e: React.KeyboardEvent) => {
       if (e.key !== "Enter" && e.key !== " ") return;
@@ -355,6 +365,23 @@ export function TreeScene({
                       />
                     );
                   })}
+                {hole?.depth === k && (
+                  <polygon
+                    points={pts([
+                      R(row, t(hole.col) - CW / 2, -CD / 2),
+                      R(row, t(hole.col) + CW / 2, -CD / 2),
+                      R(row, t(hole.col) + CW / 2, CD / 2),
+                      R(row, t(hole.col) - CW / 2, CD / 2),
+                    ])}
+                    fill="var(--viz-swap)"
+                    fillOpacity={0.14}
+                    stroke="var(--viz-swap)"
+                    strokeDasharray="5 4"
+                    strokeWidth={2}
+                    vectorEffect="non-scaling-stroke"
+                    data-testid="hole"
+                  />
+                )}
                 {byDepth(k).map((id) => {
                   const parent = parentOf[id];
                   return parent && at[parent.id].depth === k - 1

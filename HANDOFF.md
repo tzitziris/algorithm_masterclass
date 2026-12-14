@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-14 · κεφάλαιο 35 (lowest-common-ancestor) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-14 · κεφάλαιο 36 (binary-search-trees) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -159,8 +159,14 @@ _Checkpoint: 2026-12-14 · κεφάλαιο 35 (lowest-common-ancestor) · branc
   `ancestorsOf`, `lcaOf` = ορισμός, `traceAncestors`, `traceFirstCommon`, `traceClimb`, `traceDown`, `traceReport` απλή ή safe,
   `traceSearchTree`, `searchTree(h)` = γεμάτο δέντρο αναζήτησης 1, 2, 3…, `costs`) → `LCAScene` (μία ετικέτα ανά κόμβο, p και q με
   όνομα) → `LCAWorkspace`. Το `badgeOf` του `TreeScene` δέχεται και `{ text, quiet }` για γκρι σήμα (null).
-- **Επόμενο: Κεφάλαιο 36 — `binary-search-trees`** (Binary Search Trees), reference `#/binary-search-trees/1…N`. Τα `inside` (γκρι
-  ό,τι αποκλείστηκε) και `searchTree` του κεφαλαίου 35 είναι καλή αφετηρία.
+- Κεφάλαιο 36 (`binary-search-trees`) ολοκληρώθηκε (2026-12-14): `src/lib/algorithms/binary-search-trees/bst.ts` (οι τιμές είναι τα ids·
+  `inOrder`, `isSearchTree`, `pathTo`, `withValue`, `fromOrder`, `averageReads`, `shuffled`, `swapValues`, `firstWrong`, και
+  `traceRule`, `traceSearch`, `traceInsert`, `traceInOrder`, `traceFloor`, `traceRange`, `traceNaive`, `traceBounds`, `traceBuild`)
+  → `BSTScene` (στήλη ανά τιμή, ταξινομημένο ράφι μπροστά· το `plan` κρατά θέση για κόμβο που δεν μπήκε ακόμη) →
+  `BSTWorkspace`. Το κοινό `TreeScene` απέκτησε `hole` (μία κενή θέση με κόκκινο περίγραμμα). Η εστίαση από πληκτρολόγιο σε
+  κόμβους δείχνει πιο χοντρές ακμές (`[data-press]` στο `globals.css`), γιατί ένα outline μεγεθύνεται μαζί με το SVG.
+- **Επόμενο: Κεφάλαιο 37 — `bst-deletion`** (BST Deletion), reference `#/bst-deletion/1…N`. Τα `BSTScene`, `withValue`, `isSearchTree`
+  και `traceSearch` του κεφαλαίου 36 είναι η αφετηρία.
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

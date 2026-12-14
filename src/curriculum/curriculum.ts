@@ -340,10 +340,13 @@ export const SECTIONS: SectionMeta[] = [
         ["LCA", "κοινός πρόγονος", "πρόγονοι", "γονιός", "δέντρα"],
         "ready",
       ),
-      L("binary-search-trees", "Binary Search Trees", "Ταξινομημένα δέντρα: αναζήτηση, εισαγωγή.", [
-        "BST",
-        "δυαδικό δέντρο αναζήτησης",
-      ]),
+      L(
+        "binary-search-trees",
+        "Binary Search Trees",
+        "Ταξινομημένα δέντρα: αναζήτηση, εισαγωγή.",
+        ["BST", "δυαδικό δέντρο αναζήτησης", "floor", "ceiling", "range query", "TreeMap"],
+        "ready",
+      ),
       L("bst-deletion", "BST Deletion", "Οι τρεις περιπτώσεις διαγραφής και ο inorder successor.", [
         "διαγραφή",
       ]),

@@ -2913,3 +2913,96 @@ test("lowest common ancestor: mobile stage without overflow @mobile", async ({ p
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("binary search trees: every step on the stage, code and panel in step", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/binary-search-trees/#step-1");
+  const scene = page.getByTestId("bst-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  const prev = page.getByRole("button", { name: "Προηγούμενη πράξη" });
+  await expect(page.getByTestId("bst-smaller")).toHaveText("9 20 32");
+  await go(2);
+  await expect(scene).toHaveAttribute("data-path", "44,71,58");
+  await prev.click();
+  await expect(page.getByTestId("chip-71")).toContainText("58 < 71: αριστερά");
+  await expect(page.locator(".code-block .line.is-active")).toContainText("n = n.left");
+  await expect(page.getByTestId("bst-answer")).toHaveText("–");
+  await go(3);
+  await expect(scene).toHaveAttribute("data-answer", "null");
+  await expect(page.getByTestId("hole")).toBeVisible();
+  await go(4);
+  await expect(page.getByTestId("chip-37")).toContainText("νέος κόμβος");
+  await expect(scene).toHaveAttribute("data-values", "9,20,32,37,44,58,71,90");
+  await go(5);
+  await expect(scene).toHaveAttribute("data-out", "9,20,32,37,44,58,71,90");
+  await go(6);
+  await expect(scene).toHaveAttribute("data-answer", "32");
+  await go(7);
+  await expect(scene).toHaveAttribute("data-out", "32,37,44");
+  await expect(page.getByTestId("bst-count")).toHaveText("4");
+  await go(8);
+  await expect(page.getByTestId("chip-44")).toContainText("λέει true");
+  await expect(scene).toHaveAttribute("data-wrong", "37");
+  await go(9);
+  await expect(scene).toHaveAttribute("data-verdict", "false");
+  await expect(page.getByTestId("bst-bounds")).toHaveText("(44, 71)");
+  await go(10);
+  await expect(scene).toHaveAttribute("data-rows", "7");
+  await expect(page.getByTestId("bst-count")).toHaveText("21");
+  await go(11);
+  await expect(page.getByTestId("cost-scene")).toHaveAttribute("data-sorted", "15,5");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("binary search trees: labs, own values, broken rule, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/binary-search-trees/playground/");
+  const lab = page.getByTestId("bst-lab");
+  const scene = lab.getByTestId("lab-bst");
+  await expect(scene).toHaveAttribute("data-answer", "58");
+  const op = (name: string) => lab.getByRole("button", { name, exact: true });
+  await op("εισαγωγή").click();
+  await expect(scene).toHaveAttribute("data-values", "9,20,32,37,44,58,71,90");
+  // the new value stays in the tree for the next operation
+  await lab.getByTestId("lab-value").fill("40");
+  await op("floor").click();
+  await expect(scene).toHaveAttribute("data-answer", "37");
+  await lab.getByTestId("lab-value").fill("abc");
+  await expect(op("αναζήτηση")).toBeDisabled();
+  await lab.getByRole("button", { name: "Αναζήτηση του 9", exact: true }).click();
+  await expect(scene).toHaveAttribute("data-path", "44,20,9");
+  await op("ταξινομημένη").click();
+  await expect(scene).toHaveAttribute("data-rows", "7");
+  await expect(lab.getByTestId("lab-shape")).toContainText("Ύψος 6, το μικρότερο δυνατό 2");
+  const rule = page.getByTestId("rule-lab");
+  const tree = rule.getByTestId("lab-rule");
+  await expect(rule.getByTestId("rule-compare")).toContainText("Μόνο τα παιδιά: true. Με όρια: false");
+  const node = rule.getByRole("button", { name: "Επιλογή του 37 για ανταλλαγή" });
+  await node.focus();
+  await page.keyboard.press("Enter");
+  // an outline inside the scaled scene would cover the neighbours
+  expect(await page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle)).toBe(
+    "none",
+  );
+  await rule.getByRole("button", { name: "Ανταλλαγή του 37 με το 44" }).click();
+  await expect(tree).toHaveAttribute("data-wrong", "");
+  await expect(rule.getByTestId("rule-compare")).toContainText("Είναι δέντρο αναζήτησης: ναι");
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Τι κάνεις με τις ίσες τιμές" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("binary search trees: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/binary-search-trees/#step-3");
+  await expect(page.getByTestId("bst-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});
