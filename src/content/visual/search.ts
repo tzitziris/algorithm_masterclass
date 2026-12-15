@@ -21,6 +21,7 @@ import { bstSearchText } from "./binary-search-trees";
 import { deletionSearchText } from "./bst-deletion";
 import { balancedSearchText } from "./balanced-trees";
 import { trieSearchText } from "./tries";
+import { segSearchText } from "./segment-trees";
 import { lcaSearchText } from "./lowest-common-ancestor";
 import { ttSearchText } from "./tree-traversals";
 import { btSearchText } from "./binary-trees";
@@ -79,4 +80,5 @@ export const VISUAL_SEARCH: Record<string, () => { title: string; text: string }
   "bst-deletion": deletionSearchText,
   "balanced-trees": balancedSearchText,
   tries: trieSearchText,
+  "segment-trees": segSearchText,
 };

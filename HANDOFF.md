@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-14 · κεφάλαιο 39 (tries) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-15 · κεφάλαιο 40 (segment-trees) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -182,7 +182,12 @@ _Checkpoint: 2026-12-14 · κεφάλαιο 39 (tries) · branch `main` · οι 
   `traceContains`, `traceComplete`, `traceLongest`, `traceDelete`, `traceSlots`) → `TrieScene` → `TrieWorkspace`. Το κοινό `TreeScene`
   δέχεται `parents` (παιδί → γονιός, για δέντρα με πολλά παιδιά) και πολλές κενές θέσεις στο `hole`.
 - Μέσα σε MDX, οι λίστες `ul`/`ol` ενός εργαστηρίου παίρνουν τελείες από το στυλ του κειμένου: χρησιμοποίησε `div`.
-- **Επόμενο: Κεφάλαιο 40 — `segment-trees`** (Segment Trees), το τελευταίο της ενότητας Trees, reference `#/segment-trees/1…N`.
+- Κεφάλαιο 40 (`segment-trees`) ολοκληρώθηκε (2026-12-15): `src/lib/algorithms/segment-trees/segtree.ts` (id κόμβου = `lo-hi`,
+  `shapeOf` με θέσεις 2i και 2i + 1, `valuesOf`, `direct`, `segLayout`, `queryVisits`, `updateVisits`, `visitsPerLevel`, `mixedCosts`,
+  και `tracePrefixUpdate`, `traceBuild`, `traceQuery`, `traceUpdate`, `traceStorage`, `traceRangeAdd`, `traceLazyQuery`) → `SegScene`
+  → `SegWorkspace`. Το κοινό `TreeScene` δέχεται `spanOf` (αγκύλη με κείμενο στο μπροστινό μέρος του ραφιού, κάτω από τον κόμβο)
+  και `shelfLabel`. Η ενότητα Trees είναι πλήρης.
+- **Επόμενο: Κεφάλαιο 41 — `binary-heaps`** (Binary Heaps), το πρώτο της ενότητας Heaps, reference `#/binary-heaps/1…N`.
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

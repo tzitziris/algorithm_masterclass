@@ -368,10 +368,21 @@ export const SECTIONS: SectionMeta[] = [
         ["trie", "prefix tree", "πρόθεμα", "autocomplete", "λεξικό", "longest prefix match"],
         "ready",
       ),
-      L("segment-trees", "Segment Trees", "Ερωτήματα και ενημερώσεις εύρους σε O(log n).", [
-        "δέντρο τμημάτων",
-        "range query",
-      ]),
+      L(
+        "segment-trees",
+        "Segment Trees",
+        "Ερωτήματα και ενημερώσεις εύρους σε O(log n).",
+        [
+          "δέντρο τμημάτων",
+          "range query",
+          "range sum",
+          "range minimum",
+          "lazy propagation",
+          "άθροισμα εύρους",
+          "Fenwick",
+        ],
+        "ready",
+      ),
     ],
   },
   {

@@ -3266,3 +3266,92 @@ test("tries: mobile stage without overflow @mobile", async ({ page }) => {
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("segment-trees: every step on the stage, code and panel in step", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/segment-trees/#step-1");
+  const scene = page.getByTestId("seg-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  const prev = page.getByRole("button", { name: "Προηγούμενη πράξη" });
+  await expect(page.getByTestId("seg-fixed")).toHaveText("6 από 8");
+  await expect(page.getByTestId("tray-prefix")).toBeVisible();
+  await go(2);
+  await expect(scene).toHaveAttribute("data-root", "36");
+  await expect(page.getByTestId("seg-built")).toHaveText("15 από 15");
+  await expect(page.getByTestId("span-0-3")).toBeVisible();
+  await prev.click();
+  await expect(page.locator(".code-block .line.is-active")).toContainText("combine(tree[2 * i]");
+  await go(3);
+  await expect(scene).toHaveAttribute("data-taken", "0-3");
+  await expect(page.getByTestId("node-4-7")).toHaveAttribute("data-role", "off");
+  await go(4);
+  await expect(scene).toHaveAttribute("data-answer", "23");
+  await expect(page.getByTestId("seg-count")).toHaveText("11");
+  await expect(page.getByTestId("chip-0-7")).toContainText("άθροισμα 23");
+  await go(5);
+  await expect(scene).toHaveAttribute("data-root", "33");
+  await expect(page.getByTestId("seg-count")).toHaveText("4");
+  await go(6);
+  await expect(scene).toHaveAttribute("data-answer", "1");
+  await go(7);
+  await expect(page.getByTestId("badge-7-7")).toHaveText("15");
+  await expect(page.getByTestId("tray-storage")).toBeVisible();
+  await go(8);
+  await expect(scene).toHaveAttribute("data-n", "6");
+  await expect(page.getByTestId("badge-4-4")).toHaveText("13");
+  await go(9);
+  await expect(scene).toHaveAttribute("data-lazy", "2-3:2,4-7:2");
+  await expect(scene).toHaveAttribute("data-root", "48");
+  await go(10);
+  await expect(scene).toHaveAttribute("data-answer", "11");
+  await expect(scene).toHaveAttribute("data-lazy", "2-3:2,4-5:2,6-7:2");
+  await expect(page.getByTestId("node-6-6")).toHaveAttribute("data-role", "off");
+  await go(11);
+  await expect(page.getByTestId("cost-scene")).toHaveAttribute("data-tree", /^\d\d$/);
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("segment-trees: labs, own array, minimum, range add, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/segment-trees/playground/");
+  const lab = page.getByTestId("seg-lab");
+  const scene = lab.getByTestId("lab-seg");
+  const act = (name: string) => lab.getByRole("button", { name, exact: true });
+  await act("ερώτηση l…r").click();
+  await expect(scene).toHaveAttribute("data-answer", "23");
+  await expect(lab.getByTestId("lab-check")).toContainText("Ίδια απάντηση");
+  await lab.getByTestId("lab-cells").fill("4, -2, 9, 1, 7");
+  await act("χρήση").click();
+  await expect(scene).toHaveAttribute("data-n", "5");
+  await lab.getByTestId("lab-r").fill("3");
+  await act("ελάχιστο").click();
+  await act("ερώτηση l…r").click();
+  await expect(scene).toHaveAttribute("data-answer", "-2");
+  await expect(act("+τιμή στα l…r")).toBeDisabled();
+  await act("άθροισμα").click();
+  await act("+τιμή στα l…r").click();
+  await expect(scene).toHaveAttribute("data-root", "31");
+  await lab.getByTestId("lab-cells").fill("1, x");
+  await expect(act("χρήση")).toBeDisabled();
+  const scale = page.getByTestId("scale-lab");
+  await scale.getByRole("button", { name: "1.000.000" }).click();
+  await expect(scale.getByTestId("scale-most")).toHaveText(/^[1-4]$/);
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Fenwick tree" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("segment-trees: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/segment-trees/#step-4");
+  await expect(page.getByTestId("seg-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

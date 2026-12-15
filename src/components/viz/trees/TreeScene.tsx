@@ -74,6 +74,8 @@ export function TreeScene({
   empty,
   hole,
   parents,
+  spanOf,
+  shelfLabel = (k) => `βάθος ${k}`,
   chips = [],
   trays = [],
   onSlot,
@@ -99,6 +101,10 @@ export function TreeScene({
   hole?: Place | Place[];
   /** child → parent, for trees whose nodes have any number of children */
   parents?: Record<string, string>;
+  /** a bracket on the front of the shelf under a node: the columns it stands for */
+  spanOf?(id: string): { from: number; to: number; text: string; hot?: boolean } | undefined;
+  /** text on the left of every shelf */
+  shelfLabel?(depth: number): string;
   chips?: NodeChip[];
   trays?: Tray[];
   /** make empty places clickable (needs `ghosts`): returns nothing where no node can stand */
@@ -350,9 +356,43 @@ export function TreeScene({
                     fontWeight={700}
                     fill={ON_SLAB}
                   >
-                    βάθος {k}
+                    {shelfLabel(k)}
                   </text>
                 )}
+                {spanOf &&
+                  byDepth(k).map((id) => {
+                    const sp0 = spanOf(id);
+                    if (!sp0) return null;
+                    const half = Math.min(sp * 0.92, CW / 2 + 0.05);
+                    const [a, b] = [t(sp0.from) - half, t(sp0.to) + half];
+                    const color = sp0.hot ? "var(--accent)" : ON_SLAB;
+                    const top = (x: number) => R(row, x, EDGE, -0.04);
+                    const low = (x: number) => R(row, x, EDGE, -0.13);
+                    const mid = R(row, t(at[id].col), EDGE, -0.255);
+                    return (
+                      <g key={`span-${id}`} data-testid={`span-${id}`} data-hot={!!sp0.hot}>
+                        <polyline
+                          points={pts([low(a), top(a), top(b), low(b)])}
+                          fill="none"
+                          stroke={color}
+                          strokeWidth={sp0.hot ? 2.4 : 1.3}
+                          vectorEffect="non-scaling-stroke"
+                        />
+                        <text
+                          x={mid.x}
+                          y={mid.y}
+                          textAnchor="middle"
+                          dominantBaseline="central"
+                          fontSize={0.25}
+                          fontWeight={700}
+                          fill={color}
+                          style={MONO}
+                        >
+                          {sp0.text}
+                        </text>
+                      </g>
+                    );
+                  })}
                 {ghosts &&
                   Array.from({ length: 2 ** k }, (_, pos) => {
                     const col = slotCol(rows - 1, k, pos);
