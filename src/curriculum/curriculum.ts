@@ -397,9 +397,13 @@ export const SECTIONS: SectionMeta[] = [
         ["σωρός", "min-heap", "max-heap", "sift up", "sift down", "PriorityQueue", "binary heap"],
         "ready",
       ),
-      L("building-a-heap", "Building a Heap", "Heapify σε O(n) — γιατί όχι O(n log n).", [
-        "heapify",
-      ]),
+      L(
+        "building-a-heap",
+        "Building a Heap",
+        "Heapify σε O(n) — γιατί όχι O(n log n).",
+        ["heapify", "build heap", "Floyd", "κατασκευή heap", "sift down", "O(n)"],
+        "ready",
+      ),
       L("priority-queues", "Priority Queues", "Ουρές προτεραιότητας και PriorityQueue της Java.", [
         "ουρά προτεραιότητας",
         "PriorityQueue",

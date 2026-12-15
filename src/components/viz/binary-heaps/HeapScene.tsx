@@ -44,10 +44,12 @@ export function HeapScene({
   const path = new Set(s.path);
   const checked = new Set(s.checked);
   const skipped = new Set(s.skipped);
+  const broken = new Set(s.broken ?? []);
   const done = s.answer !== undefined;
 
   const roleAt = (i: number, id: string): NodeRole => {
     if (i === s.bad || (s.bad !== undefined && i === parentOf(s.bad))) return "over";
+    if (broken.has(i) || broken.has(2 * i + 1) || broken.has(2 * i + 2)) return "over";
     if (i === s.current) return "write";
     if (i === s.other) return "compare";
     if (skipped.has(i)) return "off";
@@ -55,6 +57,7 @@ export function HeapScene({
     if (done && i === 0 && (typeof s.answer === "number" || checked.size > 0)) return "found";
     if (id === s.added && s.current === undefined) return "found";
     if (path.has(i)) return "moved";
+    if (s.done !== undefined && i >= s.done) return "found";
     return "plain";
   };
   const hot = (i: number) =>
@@ -107,7 +110,11 @@ export function HeapScene({
       roleOf={(id) => roleAt(pos[id], id)}
       hotEdge={(id) => hot(pos[id])}
       badgeOf={(id) =>
-        s.numbers ? { text: String(pos[id]), quiet: !path.has(pos[id]) } : undefined
+        s.numbers
+          ? { text: String(pos[id]), quiet: !path.has(pos[id]) }
+          : s.badges?.[pos[id]] !== undefined
+            ? { text: s.badges[pos[id]], quiet: s.badges[pos[id]] === "0" }
+            : undefined
       }
       hole={s.hole === undefined ? undefined : placeOf(s.hole, places)}
       chips={chips}
@@ -120,6 +127,7 @@ export function HeapScene({
         "data-current": s.current === undefined ? "" : String(s.current),
         "data-out": s.out.join(","),
         "data-bad": s.bad === undefined ? "" : String(s.bad),
+        "data-broken": (s.broken ?? []).join(","),
         "data-answer": s.answer === undefined ? "" : String(s.answer),
       }}
       label={`${s.kind === "min" ? "Min" : "Max"}-heap με ${items.length} στοιχεία: ${items.map((x) => x.value).join(", ") || "κανένα"}.${items.length ? ` Στη ρίζα το ${items[0].value}.` : ""}`}

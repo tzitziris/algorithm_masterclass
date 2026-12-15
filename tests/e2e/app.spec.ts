@@ -3438,3 +3438,73 @@ test("binary-heaps: mobile stage without overflow @mobile", async ({ page }) => 
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("building-a-heap: every step on the stage, code and panel in step", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/building-a-heap/#step-1");
+  const scene = page.getByTestId("heap-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  const prev = page.getByRole("button", { name: "Προηγούμενη πράξη" });
+  await expect(scene).toHaveAttribute("data-broken", "1,2,3,4,5");
+  await go(2);
+  await expect(page.getByTestId("node-h3")).toHaveAttribute("data-role", "found");
+  await go(3);
+  await expect(scene).toHaveAttribute("data-values", "9,7,4,3,5,8");
+  await go(5);
+  await expect(scene).toHaveAttribute("data-values", "3,5,4,7,9,8");
+  await expect(page.getByTestId("heap-swaps")).toHaveText("4");
+  await prev.click();
+  await prev.click();
+  await expect(page.locator(".code-block .line.is-active")).toContainText("swap(a, i, c)");
+  await go(6);
+  await expect(page.getByTestId("heap-swaps")).toHaveText("11");
+  await go(7);
+  await expect(page.getByTestId("heap-swaps")).toHaveText("34");
+  await go(8);
+  await expect(scene).toHaveAttribute("data-broken", "1,2");
+  await go(9);
+  await expect(page.getByTestId("badge-f0")).toHaveText("3");
+  await go(10);
+  await expect(scene).toHaveAttribute("data-kind", "max");
+  await expect(scene).toHaveAttribute("data-values", "9,7,8,3,5,4");
+  await go(11);
+  await expect(page.getByTestId("cost-scene")).toHaveAttribute("data-build", /^[23]/);
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("building-a-heap: labs, three ways, own array, race, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/building-a-heap/playground/");
+  const lab = page.getByTestId("build-lab");
+  const verdict = lab.getByTestId("build-verdict");
+  await expect(verdict).toContainText("Βγήκε heap: 3, 5, 4, 7, 9, 8. 4 ανταλλαγές");
+  await lab.getByRole("button", { name: "εισαγωγές μία μία" }).click();
+  await expect(verdict).toContainText("Βγήκε heap");
+  await lab.getByRole("button", { name: "λάθος σειρά σπάει" }).click();
+  await lab.getByRole("button", { name: "λάθος σειρά", exact: true }).click();
+  await expect(verdict).toContainText("Δεν βγήκε heap");
+  await lab.getByTestId("build-input").fill("1, x");
+  await expect(verdict).toContainText("ακέραιοι");
+  const race = page.getByTestId("race-lab");
+  await race.getByRole("button", { name: "αύξουσα" }).click();
+  await race.getByRole("button", { name: "15", exact: true }).click();
+  await expect(race.getByTestId("race-note")).toContainText("δεν ξεπερνούν ποτέ τις 11");
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Γιατί O(n)" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("building-a-heap: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/building-a-heap/#step-6");
+  await expect(page.getByTestId("heap-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

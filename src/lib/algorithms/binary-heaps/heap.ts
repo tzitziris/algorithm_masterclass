@@ -204,6 +204,12 @@ export interface HeapState {
   added?: string;
   /** index numbers on the nodes */
   numbers?: boolean;
+  /** every place whose edge to its parent breaks the rule */
+  broken?: number[];
+  /** text on the corner of the node at a place */
+  badges?: Record<number, string>;
+  /** places from here to the end are roots of finished heaps */
+  done?: number;
   answer?: boolean | number;
   say?: string;
 }
@@ -212,7 +218,7 @@ export interface HeapRun {
   after: HeapState;
 }
 
-function recorder(items: readonly Item[], kind: Kind, more: Partial<HeapState> = {}) {
+export function recorder(items: readonly Item[], kind: Kind, more: Partial<HeapState> = {}) {
   const rec = new TraceRecorder<HeapState>(["compares", "swaps"]);
   let s: HeapState = {
     kind,
@@ -237,11 +243,11 @@ function recorder(items: readonly Item[], kind: Kind, more: Partial<HeapState> =
     end: (): HeapRun => ({ trace: rec.steps, after: s }),
   };
 }
-type Rec = ReturnType<typeof recorder>;
+export type Rec = ReturnType<typeof recorder>;
 export const still = (items: readonly Item[], kind: Kind, more: Partial<HeapState> = {}) =>
   recorder(items, kind, more).s;
 
-const at = (r: Rec, i: number) => r.s.items[i].value;
+export const at = (r: Rec, i: number) => r.s.items[i].value;
 const swapped = (items: Item[], i: number, j: number) => {
   const out = [...items];
   [out[i], out[j]] = [out[j], out[i]];
@@ -249,7 +255,7 @@ const swapped = (items: Item[], i: number, j: number) => {
 };
 /** stands in an empty place for a moment, so that the others keep their places */
 export const HOLE: Item = { id: "hole", value: 0 };
-const kindWord = (kind: Kind) => (kind === "min" ? "μικρότερο" : "μεγαλύτερο");
+export const kindWord = (kind: Kind) => (kind === "min" ? "μικρότερο" : "μεγαλύτερο");
 
 /** Every edge, parent against child, level by level. Lines: rl-check, rl-done. Counter: compares. */
 export function traceRule(items: readonly Item[], kind: Kind): HeapRun {
@@ -349,7 +355,7 @@ export function traceSlots(items: readonly Item[], kind: Kind): HeapRun {
 }
 
 /** Climb from place i while the item must stand above its parent. Lines: up-cmp, up-swap, up-stop. */
-function siftUp(r: Rec, i: number): number {
+export function siftUp(r: Rec, i: number): number {
   while (i > 0) {
     const p = parentOf(i);
     const [x, y] = [at(r, i), at(r, p)];
@@ -396,7 +402,7 @@ function siftUp(r: Rec, i: number): number {
  * Go down from place i, swapping with the child that must stand higher (or,
  * with `wrong`, with the other one). Lines: dn-leaf, dn-pick, dn-swap, dn-stop.
  */
-function siftDown(r: Rec, i: number, wrong = false): number {
+export function siftDown(r: Rec, i: number, wrong = false): number {
   const n = () => r.s.items.length;
   for (;;) {
     if (leftOf(i) >= n()) {
