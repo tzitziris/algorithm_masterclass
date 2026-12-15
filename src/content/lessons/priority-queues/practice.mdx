@@ -1,0 +1,251 @@
+Ερωτήσεις κατανόησης, πρόβλεψης, υλοποίησης και interview. Οι απαντήσεις αποθηκεύονται τοπικά· οι λύσεις εμφανίζονται μόνο όταν τις ζητήσεις.
+
+## Πρόβλεψη
+
+<Quiz
+  id="predict-order"
+  type="predict"
+  question="Σε άδεια ουρά (μικρότερο = πιο επείγον) μπαίνουν με τη σειρά Α5, Β2, Γ8, Δ1, Ε4. Με ποια σειρά βγαίνουν με pop;"
+  options={["Α, Β, Γ, Δ, Ε", "Δ, Β, Ε, Α, Γ", "Γ, Α, Ε, Β, Δ", "Δ, Β, Α, Ε, Γ"]}
+  answer={1}
+>
+
+Με αύξουσα προτεραιότητα: 1, 2, 4, 5, 8, δηλαδή **Δ, Β, Ε, Α, Γ**. Η σειρά άφιξης δεν παίζει κανέναν ρόλο, αφού όλες οι προτεραιότητες είναι διαφορετικές.
+
+</Quiz>
+
+<Quiz
+  id="predict-tie"
+  type="predict"
+  question="Ουρά που συγκρίνει μόνο την προτεραιότητα. Μπαίνουν Α3, Β1, Γ3. Κάνεις pop δύο φορές. Ποιοι βγαίνουν;"
+  options={["Β και Α", "Β και Γ", "Α και Β", "Εξαρτάται από τον υπολογιστή"]}
+  answer={1}
+>
+
+Μετά το Β, το τελευταίο στοιχείο, ο Γ, πηγαίνει στη ρίζα. Ο Α δεν είναι **μικρότερος** από αυτόν, οπότε ο Γ μένει πάνω και βγαίνει πρώτος. Χωρίς δεύτερο κριτήριο, η σειρά άφιξης χάνεται.
+
+</Quiz>
+
+<Quiz
+  id="predict-lazy"
+  type="predict"
+  question="Lazy ουρά: Α5 και Β3 περιμένουν. Ο Α αλλάζει σε 1 με νέα εγγραφή. Πόσες εγγραφές έχει ο heap, και τι βγάζουν τρία pop;"
+  options={[
+    "2 εγγραφές: Α, Β, τίποτα",
+    "3 εγγραφές: Α, Β, και η παλιά Α5 πετιέται",
+    "3 εγγραφές: Α, Β, Α",
+    "2 εγγραφές: Β, Α, τίποτα",
+  ]}
+  answer={1}
+>
+
+Οι εγγραφές είναι Α1, Β3 και η παλιά Α5. Βγαίνουν Α1 και Β3. Στο τρίτο pop βγαίνει η Α5, που δεν ισχύει πια: πετιέται, και η ουρά είναι άδεια.
+
+</Quiz>
+
+## Κόστος
+
+<Quiz
+  id="cost-change"
+  type="complexity"
+  question="Με την PriorityQueue της Java, πόσο κοστίζει να αλλάξεις την προτεραιότητα ενός στοιχείου με remove και add;"
+  options={["O(1)", "O(log n)", "O(n)", "O(n log n)"]}
+  answer={2}
+>
+
+Το `remove(Object)` ψάχνει το στοιχείο σειριακά στον πίνακα: O(n). Το `add` είναι O(log n). Συνολικά **O(n)**.
+
+</Quiz>
+
+<Quiz
+  id="cost-peek"
+  type="complexity"
+  question="Πόσο κοστίζει το peek σε ουρά υλοποιημένη με binary heap;"
+  options={["O(1)", "O(log n)", "O(n)", "εξαρτάται από τον comparator"]}
+  answer={0}
+>
+
+Το πρώτο στοιχείο είναι πάντα στη θέση 0.
+
+</Quiz>
+
+<Quiz
+  id="cost-events"
+  type="complexity"
+  question="Προσομοίωση με n γεγονότα, που το καθένα προκαλεί το πολύ ένα νέο. Πόσο κοστίζει η ουρά προτεραιότητας συνολικά;"
+  options={["O(n)", "O(n log n)", "O(n²)", "O(log n)"]}
+  answer={1}
+>
+
+Το πολύ 2n push και 2n pop, το καθένα O(log n): **O(n log n)**.
+
+</Quiz>
+
+## Κατανόηση
+
+<Quiz
+  id="concept-adt"
+  type="concept"
+  question="Ποια πρόταση είναι σωστή;"
+  options={[
+    "Ουρά προτεραιότητας και heap είναι το ίδιο πράγμα",
+    "Η ουρά προτεραιότητας λέει τι κάνει· ο heap είναι ένας τρόπος να το κάνει",
+    "Η ουρά προτεραιότητας είναι FIFO με προτεραιότητες",
+    "Ο heap είναι ειδική περίπτωση ουράς προτεραιότητας",
+  ]}
+  answer={1}
+>
+
+Η ουρά προτεραιότητας είναι αφηρημένος τύπος: push, pop, peek. Ο heap είναι μια δομή που τα κάνει γρήγορα. Θα μπορούσε να είναι και ταξινομημένη λίστα ή `TreeSet`.
+
+</Quiz>
+
+<Quiz
+  id="concept-mutate"
+  type="concept"
+  question="Ένα αντικείμενο Task είναι μέσα σε PriorityQueue με comparator στο πεδίο deadline. Κάνεις task.setDeadline(...). Τι γίνεται;"
+  options={[
+    "Η ουρά το ξαναταξινομεί αυτόματα",
+    "Τίποτα δεν φαίνεται, αλλά η σειρά μπορεί πλέον να είναι λάθος",
+    "Πετάγεται ConcurrentModificationException",
+    "Το task βγαίνει από την ουρά",
+  ]}
+  answer={1}
+>
+
+Ο heap δεν ξέρει ότι άλλαξε κάτι. Ο κανόνας μπορεί να έσπασε γύρω από το task, και τα pop θα βγάζουν λάθος σειρά, χωρίς κανένα σφάλμα.
+
+</Quiz>
+
+## Interview
+
+<Quiz
+  id="interview-seq"
+  type="interview"
+  question="Σε Python, heapq με πλειάδες (προτεραιότητα, εργασία). Δύο εργασίες με ίδια προτεραιότητα ρίχνουν TypeError. Γιατί, και πώς διορθώνεται;"
+  options={[
+    "Το heapq δεν δέχεται πλειάδες· χρησιμοποίησε λίστες",
+    "Σε ισοπαλία η Python συγκρίνει τις εργασίες, που δεν συγκρίνονται· βάλε αύξοντα αριθμό στη μέση",
+    "Οι προτεραιότητες πρέπει να είναι μοναδικές",
+    "Χρειάζεται heapq.heapify πριν από κάθε push",
+  ]}
+  answer={1}
+>
+
+Η σύγκριση πλειάδων προχωρά στο επόμενο στοιχείο όταν τα πρώτα είναι ίσα. Με `(προτεραιότητα, αύξων αριθμός, εργασία)`, η σύγκριση σταματά πάντα στον αριθμό, και κερδίζεις και σειρά άφιξης.
+
+</Quiz>
+
+## Υλοποίηση
+
+<Exercise title="Δίκαιη ουρά με την PriorityQueue" level="easy">
+
+Γράψε κλάση `FairQueue<T>` με `void push(T item, int priority)` και `T pop()`. Για ίσες προτεραιότητες, πρώτο βγαίνει ό,τι μπήκε πρώτο.
+
+<Solution>
+
+```java
+class FairQueue<T> {
+    record Entry<T>(T item, int priority, long seq) {}
+    private final PriorityQueue<Entry<T>> pq = new PriorityQueue<>(
+        Comparator.<Entry<T>>comparingInt(Entry::priority).thenComparingLong(Entry::seq));
+    private long seq = 0;
+
+    void push(T item, int priority) { pq.add(new Entry<>(item, priority, seq++)); }
+    T pop() {
+        Entry<T> e = pq.poll();
+        return e == null ? null : e.item();
+    }
+}
+```
+
+Το `T` δεν χρειάζεται να είναι `Comparable`: η σύγκριση δεν φτάνει ποτέ σε αυτό, γιατί ο αύξων αριθμός είναι μοναδικός.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Ο χρονοπρογραμματιστής" level="medium">
+
+Δίνονται εργασίες `int[][] tasks`, κάθε μία `{ώρα άφιξης, διάρκεια}`. Ένας επεξεργαστής εκτελεί μία τη φορά, χωρίς διακοπή. Όποτε είναι ελεύθερος, διαλέγει από όσες έχουν φτάσει τη μικρότερη σε διάρκεια, και σε ισοπαλία αυτή που ήρθε πρώτη. Αν καμία δεν έχει φτάσει, περιμένει την επόμενη. Γράψε `List<Integer> order(int[][] tasks)` που επιστρέφει τους δείκτες με τη σειρά εκτέλεσης.
+
+<Solution>
+
+```java
+List<Integer> order(int[][] tasks) {
+    Integer[] byArrival = new Integer[tasks.length];
+    for (int i = 0; i < tasks.length; i++) byArrival[i] = i;
+    Arrays.sort(byArrival, Comparator.comparingInt((Integer i) -> tasks[i][0]).thenComparingInt(i -> i));
+    PriorityQueue<Integer> ready = new PriorityQueue<>(
+        Comparator.comparingInt((Integer i) -> tasks[i][1])
+            .thenComparingInt(i -> tasks[i][0]).thenComparingInt(i -> i));
+    List<Integer> out = new ArrayList<>();
+    long time = 0;
+    int next = 0;
+    while (out.size() < tasks.length) {
+        if (ready.isEmpty() && time < tasks[byArrival[next]][0])
+            time = tasks[byArrival[next]][0];          // ο επεξεργαστής περιμένει
+        while (next < tasks.length && tasks[byArrival[next]][0] <= time)
+            ready.add(byArrival[next++]);              // όσες έφτασαν ως τώρα
+        int t = ready.poll();
+        out.add(t);
+        time += tasks[t][1];
+    }
+    return out;
+}
+```
+
+Η ουρά κρατά μόνο όσες εργασίες **έχουν φτάσει**. Οι υπόλοιπες περιμένουν σε ταξινομημένο πίνακα. Κάθε εργασία μπαίνει και βγαίνει μία φορά: O(n log n). Ο χρόνος είναι `long`, γιατί το άθροισμα των διαρκειών μπορεί να ξεπεράσει το `int`.
+
+</Solution>
+
+</Exercise>
+
+<Exercise title="Dijkstra με lazy ουρά" level="hard">
+
+Γράφος με n κόμβους και θετικά βάρη, `List<int[]>[] adj` όπου κάθε στοιχείο είναι `{γείτονας, βάρος}`. Γράψε `long[] dist(List<int[]>[] adj, int source)` με την `PriorityQueue` της Java και lazy deletion.
+
+<Solution>
+
+```java
+long[] dist(List<int[]>[] adj, int source) {
+    long[] d = new long[adj.length];
+    Arrays.fill(d, Long.MAX_VALUE);
+    d[source] = 0;
+    PriorityQueue<long[]> pq = new PriorityQueue<>(Comparator.comparingLong(e -> e[0]));
+    pq.add(new long[] {0, source});
+    while (!pq.isEmpty()) {
+        long[] top = pq.poll();
+        int u = (int) top[1];
+        if (top[0] > d[u]) continue;                   // παλιά εγγραφή: την πετάμε
+        for (int[] edge : adj[u]) {
+            long candidate = d[u] + edge[1];
+            if (candidate < d[edge[0]]) {
+                d[edge[0]] = candidate;
+                pq.add(new long[] {candidate, edge[0]});   // νέα εγγραφή αντί για αλλαγή
+            }
+        }
+    }
+    return d;
+}
+```
+
+Κάθε φορά που βρίσκουμε καλύτερη απόσταση, προσθέτουμε νέα εγγραφή αντί για decrease-key. Μια εγγραφή με απόσταση μεγαλύτερη από την τρέχουσα `d[u]` είναι παλιά. Οι εγγραφές είναι το πολύ όσες οι ακμές, άρα το κόστος είναι O(E log E) = O(E log V). Ο αλγόριθμος έχει δικό του μάθημα στην ενότητα των γράφων.
+
+</Solution>
+
+</Exercise>
+
+## Συχνά λάθη
+
+<Callout kind="mistake" title="Ξεχνάς να πετάξεις τις παλιές εγγραφές">
+
+Στο lazy pop, αν δεν ελέγξεις αν η εγγραφή ισχύει, ο ίδιος ασθενής εξυπηρετείται δύο φορές, ή ο ίδιος κόμβος επεξεργάζεται ξανά με λάθος απόσταση.
+
+</Callout>
+
+<Callout kind="mistake" title="int για τον μετρητή άφιξης">
+
+Ένα σύστημα που τρέχει μήνες μπορεί να ξεπεράσει τα 2 δισεκατομμύρια αφίξεις. Όταν ο μετρητής ξαναρχίσει από αρνητικούς, οι νεότεροι εξυπηρετούνται πριν από τους παλιότερους.
+
+</Callout>

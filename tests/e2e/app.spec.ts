@@ -3508,3 +3508,81 @@ test("building-a-heap: mobile stage without overflow @mobile", async ({ page }) 
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("priority-queues: every step on the stage, code and panel in step", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/priority-queues/#step-1");
+  const scene = page.getByTestId("pq-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  const prev = page.getByRole("button", { name: "Προηγούμενη πράξη" });
+  await expect(scene).toHaveAttribute("data-next", "Β");
+  await expect(scene).toHaveAttribute("data-waiting", "Α5,Β3,Γ4");
+  await go(3);
+  await expect(scene).toHaveAttribute("data-next", "Ε");
+  await expect(page.getByTestId("pq-work")).toHaveText("2, 2");
+  await prev.click();
+  await prev.click();
+  await expect(page.locator(".code-block .line.is-active")).toContainText("swap(i, (i - 1) / 2)");
+  await go(4);
+  await expect(scene).toHaveAttribute("data-served", "Ε1");
+  await go(5);
+  await expect(scene).toHaveAttribute("data-served", "Β1,Γ3");
+  await go(6);
+  await expect(scene).toHaveAttribute("data-served", "Β1,Α3");
+  await go(7);
+  await expect(scene).toHaveAttribute("data-next", "Δ");
+  await go(8);
+  await expect(scene).toHaveAttribute("data-queue", /Δ6\*/);
+  await go(9);
+  await expect(scene).toHaveAttribute("data-waiting", "Α5,Β3,Γ4,Δ2");
+  await go(10);
+  await expect(page.getByTestId("pq-now")).toHaveText("t = 0");
+  await go(11);
+  await expect(page.getByTestId("cost-scene")).toHaveAttribute("data-heap", /^\d\d$/);
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("priority-queues: labs, arrivals, service, changes, fairness, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/priority-queues/playground/");
+  const lab = page.getByTestId("triage-lab");
+  const scene = lab.getByTestId("lab-pq");
+  const act = (name: string) => lab.getByRole("button", { name, exact: true });
+  await lab.getByTestId("lab-pri").fill("0");
+  await act("άφιξη").click();
+  await expect(scene).toHaveAttribute("data-next", "Δ");
+  await act("εξυπηρέτηση").click();
+  await expect(scene).toHaveAttribute("data-served", "Δ0");
+  await act("νέα εγγραφή").click();
+  await lab.getByTestId("lab-who").selectOption("Γ");
+  await lab.getByTestId("lab-pri").fill("1");
+  await act("αλλαγή").click();
+  await expect(lab.getByTestId("lab-hint")).toContainText("1 παλιά εγγραφή");
+  await expect(scene).toHaveAttribute("data-next", "Γ");
+  await act("χάρτη θέσεων").click();
+  await lab.getByTestId("lab-pri").fill("-3");
+  await expect(act("άφιξη")).toBeDisabled();
+  const fair = page.getByTestId("fair-lab");
+  await expect(fair.getByTestId("fair-unfair")).toContainText("1 φορά");
+  await expect(fair.getByTestId("fair-fair")).toContainText("κανείς δεν πέρασε");
+  await fair.getByRole("button", { name: "όλοι ίδιοι" }).click();
+  await expect(fair.getByTestId("fair-fair")).toContainText(/Α4\s*Β4\s*Γ4/);
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Ισοπαλίες και σταθερότητα" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("priority-queues: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/priority-queues/#step-3");
+  await expect(page.getByTestId("pq-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

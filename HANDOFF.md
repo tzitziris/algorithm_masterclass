@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-15 · κεφάλαιο 42 (building-a-heap) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-15 · κεφάλαιο 43 (priority-queues) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -196,7 +196,11 @@ _Checkpoint: 2026-12-15 · κεφάλαιο 42 (building-a-heap) · branch `main
   `traceLeaves`, `traceBuild` με `from`/`to`/`start` για φάσεις και `topDown` για τη λάθος σειρά, `traceBudget`, `budget` =
   n − άσσοι του n, `insertBudget`, `floyd`, `buildCosts`) πάνω στα `recorder`/`siftDown` του `heap.ts` (εξάγονται πλέον) →
   ίδιο `HeapScene` (νέα πεδία `broken`, `badges`, `done`) → `BuildWorkspace`.
-- **Επόμενο: Κεφάλαιο 43 — `priority-queues`** (Priority Queues), reference `#/priority-queues/1…N`.
+- Κεφάλαιο 43 (`priority-queues`) ολοκληρώθηκε (2026-12-15): `src/lib/algorithms/priority-queues/pq.ts` (εγγραφές με όνομα,
+  προτεραιότητα, αύξοντα αριθμό και `stale`· `first(a, b, fair)`, `plainQueue` με χάρτη θέσεων, `mixedCosts`, και `tracePush`,
+  `tracePop`, `traceChange`, `traceLazyChange`, `traceEvents`) → `PQScene` (κοινό `TreeScene`, όνομα στη γωνία, ράφια αναμονής και
+  εξυπηρέτησης) → `PQWorkspace`. Τα βήματα που αδειάζουν την ουρά δείχνουν πριν από την εκτέλεση την αρχική κατάσταση (`BEFORE`).
+- **Επόμενο: Κεφάλαιο 44 — `top-k`** (Top-K Problems), reference `#/top-k/1…N`.
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

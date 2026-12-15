@@ -404,10 +404,21 @@ export const SECTIONS: SectionMeta[] = [
         ["heapify", "build heap", "Floyd", "κατασκευή heap", "sift down", "O(n)"],
         "ready",
       ),
-      L("priority-queues", "Priority Queues", "Ουρές προτεραιότητας και PriorityQueue της Java.", [
-        "ουρά προτεραιότητας",
-        "PriorityQueue",
-      ]),
+      L(
+        "priority-queues",
+        "Priority Queues",
+        "Ουρές προτεραιότητας και PriorityQueue της Java.",
+        [
+          "ουρά προτεραιότητας",
+          "PriorityQueue",
+          "decrease-key",
+          "lazy deletion",
+          "σταθερότητα",
+          "προσομοίωση γεγονότων",
+          "comparator",
+        ],
+        "ready",
+      ),
       L("top-k", "Top-K Problems", "Τα k μεγαλύτερα με heap μεγέθους k.", [
         "k μεγαλύτερα",
         "top k",

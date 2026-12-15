@@ -24,6 +24,7 @@ import { trieSearchText } from "./tries";
 import { segSearchText } from "./segment-trees";
 import { heapSearchText } from "./binary-heaps";
 import { buildSearchText } from "./building-a-heap";
+import { pqSearchText } from "./priority-queues";
 import { lcaSearchText } from "./lowest-common-ancestor";
 import { ttSearchText } from "./tree-traversals";
 import { btSearchText } from "./binary-trees";
@@ -85,4 +86,5 @@ export const VISUAL_SEARCH: Record<string, () => { title: string; text: string }
   "segment-trees": segSearchText,
   "binary-heaps": heapSearchText,
   "building-a-heap": buildSearchText,
+  "priority-queues": pqSearchText,
 };
