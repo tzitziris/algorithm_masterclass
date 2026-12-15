@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-15 · κεφάλαιο 40 (segment-trees) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-15 · κεφάλαιο 41 (binary-heaps) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -187,7 +187,12 @@ _Checkpoint: 2026-12-15 · κεφάλαιο 40 (segment-trees) · branch `main` 
   και `tracePrefixUpdate`, `traceBuild`, `traceQuery`, `traceUpdate`, `traceStorage`, `traceRangeAdd`, `traceLazyQuery`) → `SegScene`
   → `SegWorkspace`. Το κοινό `TreeScene` δέχεται `spanOf` (αγκύλη με κείμενο στο μπροστινό μέρος του ραφιού, κάτω από τον κόμβο)
   και `shelfLabel`. Η ενότητα Trees είναι πλήρης.
-- **Επόμενο: Κεφάλαιο 41 — `binary-heaps`** (Binary Heaps), το πρώτο της ενότητας Heaps, reference `#/binary-heaps/1…N`.
+- Κεφάλαιο 41 (`binary-heaps`) ολοκληρώθηκε (2026-12-15): `src/lib/algorithms/binary-heaps/heap.ts` (στοιχεία με σταθερό id ώστε
+  να φαίνονται οι ανταλλαγές· `itemsOf` με id από τη θέση και `freshId`, **όχι** γενικό μετρητή, γιατί αλλάζει ανάμεσα σε server
+  και browser· `heapLayout`, `plainHeap`, `mixedCosts`, και `traceRule`, `traceFind`, `traceSlots`, `traceInsert`, `traceInserts`,
+  `traceExtract` (με `wrong` για το λάθος παιδί), `traceRemove`) → `HeapScene` (το κοινό `TreeScene` με τον πίνακα ως ράφι)
+  → `HeapWorkspace`. Η τρύπα της ρίζας είναι το στοιχείο `HOLE`.
+- **Επόμενο: Κεφάλαιο 42 — `building-a-heap`** (Building a Heap), reference `#/building-a-heap/1…N`.
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

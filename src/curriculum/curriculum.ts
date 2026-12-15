@@ -390,11 +390,13 @@ export const SECTIONS: SectionMeta[] = [
     title: "Heaps",
     subtitle: "Γρήγορη πρόσβαση στο ελάχιστο ή μέγιστο",
     lessons: [
-      L("binary-heaps", "Binary Heaps", "Πλήρες δέντρο σε πίνακα με την ιδιότητα του heap.", [
-        "σωρός",
-        "min-heap",
-        "max-heap",
-      ]),
+      L(
+        "binary-heaps",
+        "Binary Heaps",
+        "Πλήρες δέντρο σε πίνακα με την ιδιότητα του heap.",
+        ["σωρός", "min-heap", "max-heap", "sift up", "sift down", "PriorityQueue", "binary heap"],
+        "ready",
+      ),
       L("building-a-heap", "Building a Heap", "Heapify σε O(n) — γιατί όχι O(n log n).", [
         "heapify",
       ]),

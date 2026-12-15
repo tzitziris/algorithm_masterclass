@@ -14,6 +14,7 @@ import { DeletionVisual } from "./DeletionVisual";
 import { BalancedVisual } from "./BalancedVisual";
 import { TrieVisual } from "./TrieVisual";
 import { SegVisual } from "./SegVisual";
+import { HeapVisual } from "./HeapVisual";
 import { LcaVisual } from "./LcaVisual";
 import { TraversalsVisual } from "./TraversalsVisual";
 import { CollisionVisual } from "./CollisionVisual";
@@ -85,4 +86,5 @@ export const VISUALS: Record<string, ComponentType> = {
   "balanced-trees": BalancedVisual,
   tries: TrieVisual,
   "segment-trees": SegVisual,
+  "binary-heaps": HeapVisual,
 };

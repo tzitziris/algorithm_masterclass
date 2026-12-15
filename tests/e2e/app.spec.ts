@@ -3355,3 +3355,86 @@ test("segment-trees: mobile stage without overflow @mobile", async ({ page }) =>
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("binary-heaps: every step on the stage, code and panel in step", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/binary-heaps/#step-1");
+  const scene = page.getByTestId("heap-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  const prev = page.getByRole("button", { name: "Προηγούμενη πράξη" });
+  await expect(scene).toHaveAttribute("data-answer", "true");
+  await expect(page.getByTestId("heap-compares")).toHaveText("5");
+  await go(2);
+  await expect(page.getByTestId("chip-4")).toContainText("βρέθηκε");
+  await go(3);
+  await expect(page.getByTestId("badge-h5")).toHaveText("5");
+  await go(4);
+  await expect(scene).toHaveAttribute("data-values", "3,5,4,9,7,12,8");
+  await expect(page.getByTestId("heap-swaps")).toHaveText("1");
+  await prev.click();
+  await prev.click();
+  await expect(page.locator(".code-block .line.is-active")).toContainText("swap(i, parent(i))");
+  await go(5);
+  await expect(scene).toHaveAttribute("data-values", "1,3,4,5,7,12,8,9");
+  await go(6);
+  await expect(scene).toHaveAttribute("data-out", "3");
+  await expect(page.getByTestId("tray-out")).toBeVisible();
+  await go(7);
+  await expect(scene).toHaveAttribute("data-bad", "2");
+  await go(8);
+  await expect(scene).toHaveAttribute("data-values", "2,5,3,10,12,4");
+  await go(9);
+  await expect(scene).toHaveAttribute("data-kind", "max");
+  await expect(page.getByTestId("heap-top")).toHaveText("12");
+  await go(10);
+  await expect(page.getByTestId("heap-swaps")).toHaveText("10");
+  await go(11);
+  await expect(page.getByTestId("cost-scene")).toHaveAttribute("data-heap", /^\d\d$/);
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("binary-heaps: labs, push, pop, remove by click, max-heap, rule check, tabs", async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/binary-heaps/playground/");
+  const lab = page.getByTestId("heap-lab");
+  const scene = lab.getByTestId("lab-heap");
+  const act = (name: string) => lab.getByRole("button", { name, exact: true });
+  await lab.getByTestId("lab-x").fill("1");
+  await act("push").click();
+  await expect(scene).toHaveAttribute("data-values", "1,5,3,9,7,12,8");
+  await act("pop").click();
+  await expect(scene).toHaveAttribute("data-out", "1");
+  await lab.getByRole("button", { name: "Αφαίρεση του 9" }).click();
+  await expect(scene).toHaveAttribute("data-out", "9");
+  await act("max-heap").click();
+  await expect(scene).toHaveAttribute("data-kind", "max");
+  await expect(lab.getByTestId("heap-top")).toHaveText("12");
+  await lab.getByTestId("lab-x").fill("500");
+  await expect(act("push")).toBeDisabled();
+  const rule = page.getByTestId("rule-lab");
+  await expect(rule.getByTestId("rule-verdict")).toContainText("2 → 0");
+  await rule.getByRole("button", { name: "ταξινομημένος" }).click();
+  await expect(rule.getByTestId("rule-verdict")).toContainText("Είναι min-heap");
+  await rule.getByRole("button", { name: "max-heap" }).click();
+  await expect(rule.getByTestId("rule-verdict")).toContainText("Δεν είναι max-heap");
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Στη Java" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("binary-heaps: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/binary-heaps/#step-6");
+  await expect(page.getByTestId("heap-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

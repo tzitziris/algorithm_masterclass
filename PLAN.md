@@ -82,7 +82,7 @@
 
 ### Heaps (`heaps`)
 
-- [ ] `binary-heaps` — Binary Heaps
+- [x] `binary-heaps` — Binary Heaps — ✅ ο κανόνας σε κάθε ακμή, αναζήτηση που κόβει υποδέντρα αλλά μένει O(n), θέσεις πίνακα με αριθμό στη γωνία, εισαγωγή στο τέλος και sift up, ανάβαση ως τη ρίζα, pop με το τελευταίο στην κορυφή και sift down, το λάθος παιδί, αφαίρεση από τη μέση που ανεβαίνει, max-heap με comparator, φθίνουσα άφιξη χωρίς αλλαγή σχήματος, κόστος έναντι ταξινομημένου και αταξινόμητου πίνακα, HeapLab και RuleLab (2026-12-15)
 - [ ] `building-a-heap` — Building a Heap
 - [ ] `priority-queues` — Priority Queues
 - [ ] `top-k` — Top-K Problems
