@@ -210,6 +210,16 @@ export interface HeapState {
   badges?: Record<number, string>;
   /** places from here to the end are roots of finished heaps */
   done?: number;
+  /** a stream read one value at a time (top-k) */
+  stream?: number[];
+  /** place in the stream of the value being read */
+  at?: number;
+  /** what became of each value of the stream so far */
+  fate?: ("in" | "out" | "gone")[];
+  /** the answer, in order */
+  result?: number[];
+  /** ids of items that were pushed out */
+  left?: string[];
   answer?: boolean | number;
   say?: string;
 }
@@ -486,7 +496,7 @@ export function traceInsert(
   return r.end();
 }
 /** returns the swaps it took */
-function pushOne(r: Rec, item: Item): number {
+export function pushOne(r: Rec, item: Item): number {
   const i = r.s.items.length;
   const p = parentOf(i);
   r.push(

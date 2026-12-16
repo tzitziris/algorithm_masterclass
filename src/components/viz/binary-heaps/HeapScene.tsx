@@ -24,10 +24,16 @@ import {
 export function HeapScene({
   state: s,
   onNode,
+  shelves,
+  tagOf,
   testId = "heap-scene",
 }: {
   state: HeapState;
   onNode?(id: string): { name: string; run(): void } | undefined;
+  /** shelves in front instead of the array and what came out */
+  shelves?: Tray[];
+  /** a name on the corner of a node */
+  tagOf?(id: string): string | undefined;
   testId?: string;
 }) {
   const items = s.items.filter((x) => x.id !== HOLE.id);
@@ -82,7 +88,7 @@ export function HeapScene({
   if (done && typeof s.answer === "number") chip(0, `επόμενο: ${items[0]?.value ?? "–"}`, "done");
 
   const places = Math.max(s.places, s.items.length);
-  const trays: Tray[] = [
+  const trays: Tray[] = shelves ?? [
     {
       id: "array",
       caption: "a[ ]",
@@ -94,7 +100,7 @@ export function HeapScene({
       ),
     },
   ];
-  if (s.out.length)
+  if (s.out.length && !shelves)
     trays.push({
       id: "out",
       caption: "ΒΓΗΚΕ",
@@ -110,11 +116,13 @@ export function HeapScene({
       roleOf={(id) => roleAt(pos[id], id)}
       hotEdge={(id) => hot(pos[id])}
       badgeOf={(id) =>
-        s.numbers
-          ? { text: String(pos[id]), quiet: !path.has(pos[id]) }
-          : s.badges?.[pos[id]] !== undefined
-            ? { text: s.badges[pos[id]], quiet: s.badges[pos[id]] === "0" }
-            : undefined
+        tagOf?.(id) !== undefined
+          ? { text: tagOf(id)! }
+          : s.numbers
+            ? { text: String(pos[id]), quiet: !path.has(pos[id]) }
+            : s.badges?.[pos[id]] !== undefined
+              ? { text: s.badges[pos[id]], quiet: s.badges[pos[id]] === "0" }
+              : undefined
       }
       hole={s.hole === undefined ? undefined : placeOf(s.hole, places)}
       chips={chips}

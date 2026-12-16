@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-15 · κεφάλαιο 43 (priority-queues) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-15 · κεφάλαιο 44 (top-k) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -200,7 +200,11 @@ _Checkpoint: 2026-12-15 · κεφάλαιο 43 (priority-queues) · branch `main
   προτεραιότητα, αύξοντα αριθμό και `stale`· `first(a, b, fair)`, `plainQueue` με χάρτη θέσεων, `mixedCosts`, και `tracePush`,
   `tracePop`, `traceChange`, `traceLazyChange`, `traceEvents`) → `PQScene` (κοινό `TreeScene`, όνομα στη γωνία, ράφια αναμονής και
   εξυπηρέτησης) → `PQWorkspace`. Τα βήματα που αδειάζουν την ουρά δείχνουν πριν από την εκτέλεση την αρχική κατάσταση (`BEFORE`).
-- **Επόμενο: Κεφάλαιο 44 — `top-k`** (Top-K Problems), reference `#/top-k/1…N`.
+- Κεφάλαιο 44 (`top-k`) ολοκληρώθηκε (2026-12-15): `src/lib/algorithms/top-k/topk.ts` (`traceTopK` για min ή max, `traceAnswer`,
+  `traceWrong`, `traceFrequent`, `traceAll`, `topK`, `topCosts`) πάνω στα `recorder`/`pushOne`/`siftDown` του `heap.ts`, με
+  `relabel` που δίνει στις γραμμές των βοηθητικών τη γραμμή της κλήσης (π.χ. `tk-replace`). Το `HeapState` απέκτησε `stream`,
+  `at`, `fate`, `result`, `left`· το `HeapScene` δέχεται `shelves` και `tagOf`. → `TopKScene` → `TopKWorkspace`.
+- **Επόμενο: Κεφάλαιο 45 — `median-of-a-stream`** (Median of a Stream), reference `#/median-of-a-stream/1…N`.
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

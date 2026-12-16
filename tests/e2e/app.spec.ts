@@ -3586,3 +3586,77 @@ test("priority-queues: mobile stage without overflow @mobile", async ({ page }) 
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("top-k: every step on the stage, code and panel in step", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/top-k/#step-1");
+  const scene = page.getByTestId("topk-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  const prev = page.getByRole("button", { name: "Προηγούμενη πράξη" });
+  await expect(scene).toHaveAttribute("data-top", "2");
+  await go(2);
+  await expect(scene).toHaveAttribute("data-top", "5");
+  await expect(scene).toHaveAttribute("data-kept", "9,7,5");
+  await go(3);
+  await expect(scene).toHaveAttribute("data-dropped", "1");
+  await prev.click();
+  await expect(page.locator(".code-block .line.is-active")).toContainText("for (int x : stream)");
+  await go(4);
+  await expect(scene).toHaveAttribute("data-kept", "9,8,7");
+  await expect(page.getByTestId("topk-top")).toHaveText("7");
+  await go(5);
+  await expect(scene).toHaveAttribute("data-kept", "9,8,7");
+  await go(6);
+  await expect(scene).toHaveAttribute("data-kept", "30,27,25,22");
+  await expect(scene).toHaveAttribute("data-dropped", "6");
+  await go(7);
+  await expect(page.getByTestId("topk-work")).toHaveText("3, 0");
+  await go(8);
+  await expect(scene).toHaveAttribute("data-kept", "5,2,1");
+  await go(9);
+  await expect(page.getByTestId("tray-counts")).toBeVisible();
+  await expect(page.getByTestId("topk-kept")).toHaveText("Α4 Β3");
+  await go(10);
+  await expect(scene).toHaveAttribute("data-result", "9,8,7");
+  await go(11);
+  await expect(page.getByTestId("cost-scene")).toHaveAttribute("data-heap", /^1/);
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("top-k: labs, own stream, smallest, big streams, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/top-k/playground/");
+  const lab = page.getByTestId("stream-lab");
+  const scene = lab.getByTestId("stream-topk");
+  await expect(scene).toHaveAttribute("data-kept", "9,8,7");
+  await lab.getByRole("button", { name: "αύξουσα" }).click();
+  await expect(lab.getByTestId("stream-verdict")).toContainText("Πετάχτηκαν αμέσως 0");
+  await lab.getByRole("button", { name: "μικρότερα" }).click();
+  await expect(scene).toHaveAttribute("data-kept", "3,2,1");
+  await lab.getByRole("button", { name: "5", exact: true }).click();
+  await expect(scene).toHaveAttribute("data-kept", "5,4,3,2,1");
+  await lab.getByTestId("stream-input").fill("1, x");
+  await expect(lab.getByTestId("stream-verdict")).toContainText("ακέραιοι");
+  const big = page.getByTestId("big-lab");
+  await big.getByRole("button", { name: "1.000", exact: true }).click();
+  await big.getByRole("button", { name: "φθίνουσα" }).click();
+  await expect(big.getByTestId("big-entered")).toHaveText("0");
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Παραλλαγές" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("top-k: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/top-k/#step-6");
+  await expect(page.getByTestId("topk-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

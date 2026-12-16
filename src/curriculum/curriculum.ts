@@ -419,10 +419,20 @@ export const SECTIONS: SectionMeta[] = [
         ],
         "ready",
       ),
-      L("top-k", "Top-K Problems", "Τα k μεγαλύτερα με heap μεγέθους k.", [
-        "k μεγαλύτερα",
-        "top k",
-      ]),
+      L(
+        "top-k",
+        "Top-K Problems",
+        "Τα k μεγαλύτερα με heap μεγέθους k.",
+        [
+          "k μεγαλύτερα",
+          "top k",
+          "k-οστό μεγαλύτερο",
+          "συχνότερα στοιχεία",
+          "ροή δεδομένων",
+          "heapq.nlargest",
+        ],
+        "ready",
+      ),
       L("median-of-a-stream", "Median of a Stream", "Διάμεσος με δύο heaps.", [
         "διάμεσος",
         "median",
