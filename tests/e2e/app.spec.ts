@@ -3660,3 +3660,73 @@ test("top-k: mobile stage without overflow @mobile", async ({ page }) => {
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("median-of-a-stream: every step on the stage, code and panel in step", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/median-of-a-stream/#step-1");
+  const scene = page.getByTestId("median-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  await expect(scene).toHaveAttribute("data-median", "5");
+  await go(2);
+  await expect(scene).toHaveAttribute("data-low", "2");
+  await expect(scene).toHaveAttribute("data-high", "5");
+  await expect(page.getByTestId("med-median")).toHaveText("3,5");
+  await go(3);
+  await expect(scene).toHaveAttribute("data-sizes", "1,2");
+  await page.getByRole("button", { name: "Προηγούμενη πράξη" }).click();
+  await expect(page.locator(".code-block .line.is-active")).toBeVisible();
+  await go(6);
+  await expect(scene).toHaveAttribute("data-median", "6");
+  await expect(scene).toHaveAttribute("data-sorted", "1,2,5,7,8,9");
+  await expect(page.getByTestId("med-medians")).toHaveText("5 · 3,5 · 5 · 3,5 · 5 · 6");
+  await go(7);
+  await expect(page.getByTestId("med-median")).toHaveText("11,5");
+  await go(8);
+  await expect(scene).toHaveAttribute("data-wrong", "true");
+  await expect(page.getByTestId("med-truth")).toHaveText("6");
+  await go(9);
+  await expect(scene).toHaveAttribute("data-sizes", "1,5");
+  await go(10);
+  await expect(scene).toHaveAttribute("data-median", "120");
+  await expect(scene).toHaveAttribute("data-sizes", "6,2");
+  await go(11);
+  await expect(page.getByTestId("cost-scene")).toHaveAttribute("data-heaps", /^1/);
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("median-of-a-stream: labs, own stream, percentiles, big streams, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/median-of-a-stream/playground/");
+  const lab = page.getByTestId("median-lab");
+  const scene = lab.getByTestId("median-lab-scene");
+  await expect(scene).toHaveAttribute("data-median", "6");
+  await lab.getByRole("button", { name: "αύξουσα" }).click();
+  await expect(lab.getByTestId("median-verdict")).toContainText("Διάμεσος: 6,5. Με ταξινόμηση: 6,5 ✓");
+  await lab.getByRole("button", { name: "p90" }).click();
+  await expect(scene).toHaveAttribute("data-median", "11");
+  await lab.getByTestId("median-input").fill("1, x");
+  await expect(lab.getByTestId("median-verdict")).toContainText("ακέραιοι");
+  const big = page.getByTestId("big-median-lab");
+  await big.getByRole("button", { name: "1.000", exact: true }).click();
+  await big.getByRole("button", { name: "φθίνουσα" }).click();
+  await expect(big.getByTestId("big-answer")).toContainText("✓");
+  await expect(big.getByTestId("big-shifts")).toHaveText("499,5");
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Εκατοστημόρια" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("median-of-a-stream: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/median-of-a-stream/#step-7");
+  await expect(page.getByTestId("median-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

@@ -17,6 +17,7 @@ import { SegVisual } from "./SegVisual";
 import { HeapVisual } from "./HeapVisual";
 import { BuildVisual } from "./BuildVisual";
 import { PQVisual } from "./PQVisual";
+import { MedianVisual } from "./MedianVisual";
 import { TopKVisual } from "./TopKVisual";
 import { LcaVisual } from "./LcaVisual";
 import { TraversalsVisual } from "./TraversalsVisual";
@@ -93,4 +94,5 @@ export const VISUALS: Record<string, ComponentType> = {
   "building-a-heap": BuildVisual,
   "priority-queues": PQVisual,
   "top-k": TopKVisual,
+  "median-of-a-stream": MedianVisual,
 };

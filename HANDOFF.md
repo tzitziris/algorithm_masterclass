@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-15 · κεφάλαιο 44 (top-k) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-16 · κεφάλαιο 45 (median-of-a-stream) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -204,7 +204,12 @@ _Checkpoint: 2026-12-15 · κεφάλαιο 44 (top-k) · branch `main` · οι 
   `traceWrong`, `traceFrequent`, `traceAll`, `topK`, `topCosts`) πάνω στα `recorder`/`pushOne`/`siftDown` του `heap.ts`, με
   `relabel` που δίνει στις γραμμές των βοηθητικών τη γραμμή της κλήσης (π.χ. `tk-replace`). Το `HeapState` απέκτησε `stream`,
   `at`, `fate`, `result`, `left`· το `HeapScene` δέχεται `shelves` και `tagOf`. → `TopKScene` → `TopKWorkspace`.
-- **Επόμενο: Κεφάλαιο 45 — `median-of-a-stream`** (Median of a Stream), reference `#/median-of-a-stream/1…N`.
+- Κεφάλαιο 45 (`median-of-a-stream`) ολοκληρώθηκε (2026-12-16): `src/lib/algorithms/median-of-a-stream/median.ts`
+  (`MedianState` με δύο `HeapState`, `low` και `high`· `sideRec` κάνει κάθε μισό να μοιάζει με heap, ώστε να δουλεύουν τα
+  `pushOne`/`siftUp`/`siftDown` του `heap.ts`· `traceMedian`, `traceWrongLow`, `traceNoBalance`, `tracePercentile`, `fixLevels`,
+  `runningMedians`, `runningPercentile`, `inversions`, `medianCosts`) → `MedianScene` (κοινό `TreeScene`: η διάμεσος ως ρίζα,
+  το κάτω μισό στο αριστερό υποδέντρο, το πάνω στο δεξί, ράφια ροής και «σε σειρά») → `MedianWorkspace`.
+- **Επόμενο: Κεφάλαιο 46 — `heap-sort`** (Heap Sort), reference `#/heap-sort/1…N`. Είναι το τελευταίο της ενότητας Heaps.
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο
