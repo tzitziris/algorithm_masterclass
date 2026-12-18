@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-16 · κεφάλαιο 45 (median-of-a-stream) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-17 · κεφάλαιο 46 (heap-sort) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -209,7 +209,15 @@ _Checkpoint: 2026-12-16 · κεφάλαιο 45 (median-of-a-stream) · branch `m
   `pushOne`/`siftUp`/`siftDown` του `heap.ts`· `traceMedian`, `traceWrongLow`, `traceNoBalance`, `tracePercentile`, `fixLevels`,
   `runningMedians`, `runningPercentile`, `inversions`, `medianCosts`) → `MedianScene` (κοινό `TreeScene`: η διάμεσος ως ρίζα,
   το κάτω μισό στο αριστερό υποδέντρο, το πάνω στο δεξί, ράφια ροής και «σε σειρά») → `MedianWorkspace`.
-- **Επόμενο: Κεφάλαιο 46 — `heap-sort`** (Heap Sort), reference `#/heap-sort/1…N`. Είναι το τελευταίο της ενότητας Heaps.
+- Κεφάλαιο 46 (`heap-sort`) ολοκληρώθηκε (2026-12-17): `src/lib/algorithms/heap-sort/heapsort.ts` (`traceHeapSort` με
+  `kind`, `rounds` για τα k μεγαλύτερα, `noFence` για την παγίδα, `built`· γραμμές `hs-*`, `tk-*`, `nf-*` και τα `dn-*` του
+  κοινού `siftDown`, που απέκτησε προαιρετικό όριο `size`· `heapSort`, `mergeSortCompares`, `insertionCompares`, `staleOf`,
+  `keepsOrder`, `sortCosts`). Το `HeapState` απέκτησε `end`, `stale`, `round`. Το `Tray` του `TreeScene` απέκτησε `fence`
+  (τοίχος πριν από μια θέση). → `SortScene` (ταξινομημένα στο δέντρο ξεθωριασμένα με ✓ και κομμένο δείκτη· με `leaky` οι
+  δείκτες μένουν) → `SortWorkspace`. Τα βήματα 1–5 είναι φέτες μίας εκτέλεσης· ένα unit test ελέγχει ότι μαζί την καλύπτουν.
+- Η ενότητα **Heaps ολοκληρώθηκε**.
+- **Επόμενο: Κεφάλαιο 47 — `graph-representation`** (Graph Representation), reference `#/graph-representation/1…N`. Είναι το
+  πρώτο της ενότητας Graphs.
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

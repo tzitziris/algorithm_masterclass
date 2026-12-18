@@ -448,7 +448,21 @@ export const SECTIONS: SectionMeta[] = [
         ],
         "ready",
       ),
-      L("heap-sort", "Heap Sort", "Ταξινόμηση O(n log n) επί τόπου.", ["ταξινόμηση σωρού"]),
+      L(
+        "heap-sort",
+        "Heap Sort",
+        "Ταξινόμηση O(n log n) επί τόπου.",
+        [
+          "ταξινόμηση σωρού",
+          "heapsort",
+          "φράχτης",
+          "επί τόπου",
+          "σταθερή ταξινόμηση",
+          "stable",
+          "introsort",
+        ],
+        "ready",
+      ),
     ],
   },
   {

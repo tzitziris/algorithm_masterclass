@@ -26,6 +26,7 @@ import { heapSearchText } from "./binary-heaps";
 import { buildSearchText } from "./building-a-heap";
 import { pqSearchText } from "./priority-queues";
 import { medianSearchText } from "./median-of-a-stream";
+import { sortSearchText } from "./heap-sort";
 import { topkSearchText } from "./top-k";
 import { lcaSearchText } from "./lowest-common-ancestor";
 import { ttSearchText } from "./tree-traversals";
@@ -91,4 +92,5 @@ export const VISUAL_SEARCH: Record<string, () => { title: string; text: string }
   "priority-queues": pqSearchText,
   "top-k": topkSearchText,
   "median-of-a-stream": medianSearchText,
+  "heap-sort": sortSearchText,
 };

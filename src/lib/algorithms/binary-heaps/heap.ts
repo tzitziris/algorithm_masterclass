@@ -220,6 +220,12 @@ export interface HeapState {
   result?: number[];
   /** ids of items that were pushed out */
   left?: string[];
+  /** heap sort: the heap is places 0 … end − 1; from end on, the sorted part */
+  end?: number;
+  /** heap sort: places of the sorted part that hold a wrong value */
+  stale?: number[];
+  /** heap sort: the round (1 = first swap); 0 while the heap is built */
+  round?: number;
   answer?: boolean | number;
   say?: string;
 }
@@ -410,17 +416,25 @@ export function siftUp(r: Rec, i: number): number {
 
 /**
  * Go down from place i, swapping with the child that must stand higher (or,
- * with `wrong`, with the other one). Lines: dn-leaf, dn-pick, dn-swap, dn-stop.
+ * with `wrong`, with the other one). With `size`, places from `size` on are
+ * not part of the heap. Lines: dn-leaf, dn-pick, dn-swap, dn-stop.
  */
-export function siftDown(r: Rec, i: number, wrong = false): number {
-  const n = () => r.s.items.length;
+export function siftDown(r: Rec, i: number, wrong = false, size?: number): number {
+  const n = () => size ?? r.s.items.length;
   for (;;) {
     if (leftOf(i) >= n()) {
-      r.push("dn-leaf", `Το ${at(r, i)} δεν έχει παιδιά. Σταματάμε.`, {
-        current: i,
-        other: undefined,
-        say: "φύλλο",
-      });
+      const fenced = leftOf(i) < r.s.items.length;
+      r.push(
+        "dn-leaf",
+        fenced
+          ? `Τα παιδιά του ${at(r, i)} είναι πίσω από τον φράχτη: μέσα στον heap δεν έχει παιδιά. Σταματάμε.`
+          : `Το ${at(r, i)} δεν έχει παιδιά. Σταματάμε.`,
+        {
+          current: i,
+          other: undefined,
+          say: "φύλλο",
+        },
+      );
       return i;
     }
     let c = leftOf(i);

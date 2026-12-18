@@ -41,6 +41,13 @@ const toneOf = (role: NodeRole) =>
   role === "off" ? T_OFF : role === "black" ? T_BLACK : TONES[role];
 const inkOf = (role: NodeRole) =>
   role === "off" ? OFF_INK : role === "black" || DARK.includes(role) ? "#ffffff" : "#2b2416";
+/** the wall that sets part of a tray apart */
+const T_FENCE: IsoTone = {
+  top: "var(--accent)",
+  left: "var(--accent)",
+  right: "var(--accent-text)",
+  edge: "var(--accent-text)",
+};
 export interface NodeChip extends Omit<Chip, "p"> {
   /** node the chip points at */
   node: string;
@@ -55,6 +62,8 @@ export interface Tray {
   cells: number;
   /** put an item under its node's column instead of the next free place */
   aligned?: boolean;
+  /** a wall before this place: what lies behind it is set apart */
+  fence?: number;
 }
 
 /**
@@ -271,6 +280,25 @@ export function TreeScene({
               vectorEffect="non-scaling-stroke"
             />
           ))}
+        {!tray.aligned && tray.fence !== undefined && tray.fence > 0 && tray.fence < tray.cells && (
+          <g
+            style={{
+              ...MOVE,
+              transform: `translate(${R(row, (place(tray.fence - 1) + place(tray.fence)) / 2, 0).x}px, ${R(row, (place(tray.fence - 1) + place(tray.fence)) / 2, 0).y}px)`,
+            }}
+            data-testid={`fence-${tray.id}`}
+            data-at={tray.fence}
+          >
+            <Block
+              t0={-0.06}
+              t1={0.06}
+              d0={-CD / 2 - 0.14}
+              d1={CD / 2 + 0.14}
+              h={TH + 0.62}
+              tone={T_FENCE}
+            />
+          </g>
+        )}
         {tray.items.map((item, k) => {
           const p = R(row, x(k, item.id), 0);
           const f = P(0, CD / 2, TH / 2);

@@ -443,7 +443,8 @@ test("divide & conquer: shape, merge run, level costs and search stay in sync", 
   // the run may have moved on before the pause: step back to a frame that compares two heads
   await expect(async () => {
     const heads = tree.locator("[data-head]");
-    if (!(await heads.count())) await page.getByRole("button", { name: "Προηγούμενη πράξη" }).click();
+    if (!(await heads.count()))
+      await page.getByRole("button", { name: "Προηγούμενη πράξη" }).click();
     await expect(heads.first()).toBeAttached({ timeout: 300 });
   }).toPass({ timeout: 8000 });
   await expect(page.getByTestId("counters")).toContainText("Εγγραφές");
@@ -1482,7 +1483,9 @@ test("fast & slow: mobile stage without overflow @mobile", async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test("reversing a list: three cursors, one write per node, new head, the bug, recap", async ({ page }) => {
+test("reversing a list: three cursors, one write per node, new head, the bug, recap", async ({
+  page,
+}) => {
   const errors = watchErrors(page);
   await page.goto("/learn/reversing-a-list/#step-1");
   const scene = page.getByTestId("rev-scene");
@@ -1641,7 +1644,9 @@ test("merging sorted lists: mobile stage without overflow @mobile", async ({ pag
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test("lru cache: lookup in the map, unhook, to the front, evict, miss, update, recap", async ({ page }) => {
+test("lru cache: lookup in the map, unhook, to the front, evict, miss, update, recap", async ({
+  page,
+}) => {
   const errors = watchErrors(page);
   await page.goto("/learn/lru-cache/#step-1");
   const scene = page.getByTestId("lru-scene");
@@ -1693,7 +1698,9 @@ test("lru cache: lab script and validation, tabs", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/learn/lru-cache/playground/");
   const lab = page.getByTestId("lru-lab");
-  await expect(lab.getByTestId("lab-stats")).toContainText("τελικά: A, C · get: A→1, B→-1, A→1 · εκδιώξεις: 1");
+  await expect(lab.getByTestId("lab-stats")).toContainText(
+    "τελικά: A, C · get: A→1, B→-1, A→1 · εκδιώξεις: 1",
+  );
   await lab.getByLabel("Πράξεις", { exact: true }).fill("put A 1; put A 5; get A");
   await lab.getByTestId("lru-apply").click();
   await expect(lab.getByTestId("lab-stats")).toContainText("τελικά: A · get: A→5 · εκδιώξεις: 0");
@@ -1720,7 +1727,9 @@ test("lru cache: mobile stage without overflow @mobile", async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test("stacks: push, peek, pop in reverse order, empty error, array growth, call stack, recap", async ({ page }) => {
+test("stacks: push, peek, pop in reverse order, empty error, array growth, call stack, recap", async ({
+  page,
+}) => {
   const errors = watchErrors(page);
   await page.goto("/learn/stacks/#step-1");
   const scene = page.getByTestId("stack-scene");
@@ -1771,9 +1780,13 @@ test("stacks: lab script, growth and errors, validation, tabs", async ({ page })
   await expect(lab.getByTestId("lab-stats")).toContainText("τελικά: 4, 9 · βγήκαν: 2, 1, 6");
   await expect(lab.getByTestId("lab-stats")).toContainText("μεγαλώσεις: 1 · σφάλματα: 0");
   await lab.getByLabel("Αρχικό μέγεθος πίνακα", { exact: true }).fill("1");
-  await lab.getByLabel("Πράξεις", { exact: true }).fill("push 1; push 2; push 3; pop; pop; pop; pop");
+  await lab
+    .getByLabel("Πράξεις", { exact: true })
+    .fill("push 1; push 2; push 3; pop; pop; pop; pop");
   await lab.getByTestId("stack-apply").click();
-  await expect(lab.getByTestId("lab-stats")).toContainText("βγήκαν: 3, 2, 1 · μεγαλώσεις: 2 · σφάλματα: 1");
+  await expect(lab.getByTestId("lab-stats")).toContainText(
+    "βγήκαν: 3, 2, 1 · μεγαλώσεις: 2 · σφάλματα: 1",
+  );
   await lab.getByLabel("Πράξεις", { exact: true }).fill("shift");
   await lab.getByTestId("stack-apply").click();
   await expect(lab.getByRole("alert")).toBeVisible();
@@ -1793,7 +1806,9 @@ test("stacks: mobile stage without overflow @mobile", async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test("balanced-brackets: push, match, empty at the end, three failures, real code, recap", async ({ page }) => {
+test("balanced-brackets: push, match, empty at the end, three failures, real code, recap", async ({
+  page,
+}) => {
   const errors = watchErrors(page);
   await page.goto("/learn/balanced-brackets/#step-1");
   const scene = page.getByTestId("bb-scene");
@@ -1841,7 +1856,9 @@ test("balanced-brackets: lab text, presets, validation, tabs", async ({ page }) 
   const errors = watchErrors(page);
   await page.goto("/learn/balanced-brackets/playground/");
   const lab = page.getByTestId("bb-lab");
-  await expect(lab.getByTestId("lab-stats")).toContainText("αποτέλεσμα: false · διαβάστηκαν 6 από 8");
+  await expect(lab.getByTestId("lab-stats")).toContainText(
+    "αποτέλεσμα: false · διαβάστηκαν 6 από 8",
+  );
   await lab.getByLabel("Κείμενο", { exact: true }).fill("a[b(c)]");
   await lab.getByTestId("bb-apply").click();
   await expect(lab.getByTestId("lab-stats")).toContainText("αποτέλεσμα: true");
@@ -1866,7 +1883,9 @@ test("balanced-brackets: mobile stage without overflow @mobile", async ({ page }
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test("queues: enqueue, peek, dequeue in arrival order, empty error, array shifts, jobs, recap", async ({ page }) => {
+test("queues: enqueue, peek, dequeue in arrival order, empty error, array shifts, jobs, recap", async ({
+  page,
+}) => {
   const errors = watchErrors(page);
   await page.goto("/learn/queues/#step-1");
   const scene = page.getByTestId("queue-scene");
@@ -1939,7 +1958,9 @@ test("queues: mobile stage without overflow @mobile", async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test("circular buffer: write at tail, read at head, wrap, reuse, full vs empty, overwrite, recap", async ({ page }) => {
+test("circular buffer: write at tail, read at head, wrap, reuse, full vs empty, overwrite, recap", async ({
+  page,
+}) => {
   const errors = watchErrors(page);
   await page.goto("/learn/circular-buffer/#step-1");
   const scene = page.getByTestId("ring-scene");
@@ -2013,7 +2034,9 @@ test("circular buffer: mobile stage without overflow @mobile", async ({ page }) 
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test("deques: four operations, stack and queue, ring stepping back, palindromes, recap", async ({ page }) => {
+test("deques: four operations, stack and queue, ring stepping back, palindromes, recap", async ({
+  page,
+}) => {
   const errors = watchErrors(page);
   await page.goto("/learn/deques/#step-1");
   const scene = page.getByTestId("deque-scene");
@@ -2086,7 +2109,9 @@ test("deques: mobile stage without overflow @mobile", async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test("monotonic stack: scan, waiting, invariant, pops with answers, leftovers, days, variants", async ({ page }) => {
+test("monotonic stack: scan, waiting, invariant, pops with answers, leftovers, days, variants", async ({
+  page,
+}) => {
   const errors = watchErrors(page);
   await page.goto("/learn/monotonic-stack/#step-1");
   const scene = page.getByTestId("ms-scene");
@@ -2155,7 +2180,9 @@ test("monotonic stack: mobile stage without overflow @mobile", async ({ page }) 
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test("monotonic queue: scan, candidates, beaten from the back, expired at the front, min, recap", async ({ page }) => {
+test("monotonic queue: scan, candidates, beaten from the back, expired at the front, min, recap", async ({
+  page,
+}) => {
   const errors = watchErrors(page);
   await page.goto("/learn/monotonic-queue/#step-1");
   const scene = page.getByTestId("mq-scene");
@@ -2225,7 +2252,9 @@ test("monotonic queue: mobile stage without overflow @mobile", async ({ page }) 
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test("hash tables: list, hash, bucket, hit, miss, update, spread, clash, recap", async ({ page }) => {
+test("hash tables: list, hash, bucket, hit, miss, update, spread, clash, recap", async ({
+  page,
+}) => {
   const errors = watchErrors(page);
   await page.goto("/learn/hash-tables/#step-1");
   const scene = page.getByTestId("ht-scene");
@@ -2316,7 +2345,9 @@ test("hash tables: mobile stage without overflow @mobile", async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test("collision handling: chains, probing, wrap-around, wrong removal, tombstone, load", async ({ page }) => {
+test("collision handling: chains, probing, wrap-around, wrong removal, tombstone, load", async ({
+  page,
+}) => {
   const errors = watchErrors(page);
   await page.goto("/learn/collision-handling/#step-1");
   const scene = page.getByTestId("ch-scene");
@@ -2394,7 +2425,9 @@ test("collision handling: mobile stage without overflow @mobile", async ({ page 
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test("resizing: fill, fixed, limit, wrong copy, rehash, split, cost, slow growth", async ({ page }) => {
+test("resizing: fill, fixed, limit, wrong copy, rehash, split, cost, slow growth", async ({
+  page,
+}) => {
   const errors = watchErrors(page);
   await page.goto("/learn/resizing/#step-1");
   const scene = page.getByTestId("rs-scene");
@@ -2980,7 +3013,9 @@ test("binary search trees: labs, own values, broken rule, tabs", async ({ page }
   await expect(lab.getByTestId("lab-shape")).toContainText("Ύψος 6, το μικρότερο δυνατό 2");
   const rule = page.getByTestId("rule-lab");
   const tree = rule.getByTestId("lab-rule");
-  await expect(rule.getByTestId("rule-compare")).toContainText("Μόνο τα παιδιά: true. Με όρια: false");
+  await expect(rule.getByTestId("rule-compare")).toContainText(
+    "Μόνο τα παιδιά: true. Με όρια: false",
+  );
   const node = rule.getByRole("button", { name: "Επιλογή του 37 για ανταλλαγή" });
   await node.focus();
   await page.keyboard.press("Enter");
@@ -3705,7 +3740,9 @@ test("median-of-a-stream: labs, own stream, percentiles, big streams, tabs", asy
   const scene = lab.getByTestId("median-lab-scene");
   await expect(scene).toHaveAttribute("data-median", "6");
   await lab.getByRole("button", { name: "αύξουσα" }).click();
-  await expect(lab.getByTestId("median-verdict")).toContainText("Διάμεσος: 6,5. Με ταξινόμηση: 6,5 ✓");
+  await expect(lab.getByTestId("median-verdict")).toContainText(
+    "Διάμεσος: 6,5. Με ταξινόμηση: 6,5 ✓",
+  );
   await lab.getByRole("button", { name: "p90" }).click();
   await expect(scene).toHaveAttribute("data-median", "11");
   await lab.getByTestId("median-input").fill("1, x");
@@ -3725,6 +3762,78 @@ test("median-of-a-stream: labs, own stream, percentiles, big streams, tabs", asy
 test("median-of-a-stream: mobile stage without overflow @mobile", async ({ page }) => {
   await page.goto("/learn/median-of-a-stream/#step-7");
   await expect(page.getByTestId("median-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});
+
+test("heap-sort: every step on the stage, code and panel in step", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/heap-sort/#step-1");
+  const scene = page.getByTestId("sort-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  await expect(scene).toHaveAttribute("data-array", "9,8,7,4,2,1,5");
+  await expect(scene).toHaveAttribute("data-end", "7");
+  await go(2);
+  await expect(scene).toHaveAttribute("data-end", "6");
+  await expect(scene).toHaveAttribute("data-sorted", "9");
+  await expect(page.getByTestId("fence-array")).toHaveAttribute("data-at", "6");
+  await go(3);
+  await expect(scene).toHaveAttribute("data-array", "8,5,7,4,2,1,9");
+  await page.getByRole("button", { name: "Προηγούμενη πράξη" }).click();
+  await expect(page.locator(".code-block .line.is-active")).toBeVisible();
+  await go(5);
+  await expect(scene).toHaveAttribute("data-array", "1,2,4,5,7,8,9");
+  await expect(scene).toHaveAttribute("data-end", "0");
+  await expect(page.getByTestId("sort-compares")).toHaveText("20");
+  await go(7);
+  await expect(scene).toHaveAttribute("data-stale", "2,6");
+  await expect(scene).toHaveAttribute("data-answer", "false");
+  await go(8);
+  await expect(page.getByTestId("sort-sorted")).toContainText("5β 5α");
+  await go(10);
+  await expect(scene).toHaveAttribute("data-sorted", "13,14,15");
+  await expect(scene).toHaveAttribute("data-end", "12");
+  await go(11);
+  await expect(page.getByTestId("cost-scene")).toHaveAttribute("data-heap", /^20/);
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("heap-sort: labs, own array, falling order, top 3, big arrays, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/heap-sort/playground/");
+  const lab = page.getByTestId("sort-lab");
+  const scene = lab.getByTestId("sort-lab-scene");
+  await expect(scene).toHaveAttribute("data-array", "1,2,4,5,7,8,9");
+  await expect(lab.getByTestId("sort-verdict")).toContainText("ίδιο ✓");
+  await lab.getByRole("button", { name: "με ίσες" }).click();
+  await expect(lab.getByTestId("sort-verdict")).toContainText("άλλαξαν σειρά");
+  await lab.getByRole("button", { name: "φθίνουσα (min-heap)" }).click();
+  await expect(scene).toHaveAttribute("data-array", "7,7,5,3,3,3,1");
+  await lab.getByRole("button", { name: "μόνο τα 3 μεγαλύτερα" }).click();
+  await expect(scene).toHaveAttribute("data-sorted", "5,7,7");
+  await lab.getByTestId("sort-input").fill("1, x");
+  await expect(lab.getByTestId("sort-verdict")).toContainText("ακέραιοι");
+  const big = page.getByTestId("big-sort-lab");
+  await big.getByRole("button", { name: "1.000", exact: true }).click();
+  await big.getByRole("button", { name: "αύξουσα" }).click();
+  await expect(big.getByTestId("big-ok")).toContainText("✓");
+  await expect(big.getByTestId("big-log")).toHaveText("10,0");
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Ο φράχτης" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("heap-sort: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/heap-sort/#step-6");
+  await expect(page.getByTestId("sort-scene")).toBeInViewport();
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,
   );
