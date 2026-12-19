@@ -3839,3 +3839,85 @@ test("heap-sort: mobile stage without overflow @mobile", async ({ page }) => {
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("graph-representation: every step on the stage, code and panel in step", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/graph-representation/#step-1");
+  const scene = page.getByTestId("rep-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  await expect(scene).toHaveAttribute("data-nodes", "A,B,C,D,E,F");
+  await expect(scene).toHaveAttribute("data-entries", "0");
+  await go(2);
+  await expect(scene).toHaveAttribute("data-edges", "6");
+  await expect(scene).toHaveAttribute("data-entries", "12");
+  await expect(page.getByTestId("rep-store")).toContainText("18 κελιά");
+  await go(3);
+  await expect(scene).toHaveAttribute("data-at", "B");
+  await expect(scene).toHaveAttribute("data-found", "A,D,E");
+  await page.getByRole("button", { name: "Προηγούμενη πράξη" }).click();
+  await expect(page.locator(".code-block .line.is-active")).toBeVisible();
+  await go(5);
+  await expect(scene).toHaveAttribute("data-store", "matrix");
+  await expect(scene).toHaveAttribute("data-cell", "C:3");
+  await expect(scene).toHaveAttribute("data-answer", "false");
+  await expect(page.getByTestId("col-D")).toHaveAttribute("data-hot", "true");
+  await go(6);
+  await expect(page.getByTestId("rep-reads")).toHaveText("6");
+  await go(8);
+  await expect(scene).toHaveAttribute("data-missing", "6");
+  await expect(page.getByTestId("cell-D-0")).toHaveAttribute("data-missing", "true");
+  await go(9);
+  await expect(scene).toHaveAttribute("data-directed", "true");
+  await expect(scene).toHaveAttribute("data-found", "D,E");
+  await expect(page.getByTestId("arrow-A-B")).toBeVisible();
+  await go(10);
+  await expect(page.getByTestId("weight-A-B")).toContainText("4");
+  await expect(page.getByTestId("cell-B-2")).toHaveAttribute("data-role", "found");
+  await go(11);
+  await expect(page.getByTestId("cost-scene")).toHaveAttribute("data-matrix", "120");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("graph-representation: labs, own graph, matrix, weights, big graphs, tabs", async ({
+  page,
+}) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/graph-representation/playground/");
+  const lab = page.getByTestId("graph-lab");
+  const scene = lab.getByTestId("graph-lab-scene");
+  await expect(lab.getByTestId("graph-verdict")).toContainText("Λίστα: 18 κελιά");
+  await expect(scene).toHaveAttribute("data-found", "A,D,E");
+  await lab.getByRole("button", { name: "πίνακας γειτνίασης" }).click();
+  await expect(scene).toHaveAttribute("data-store", "matrix");
+  await lab.getByRole("button", { name: "υπάρχει u–v;" }).click();
+  await expect(scene).toHaveAttribute("data-answer", "false");
+  await lab.getByRole("button", { name: "με βάρη" }).click();
+  await lab.getByRole("button", { name: "φθηνότερη ακμή του u" }).click();
+  await expect(scene).toHaveAttribute("data-found", "E");
+  await lab.getByTestId("graph-input").fill("A-A");
+  await expect(lab.getByTestId("graph-verdict")).toContainText("εαυτό");
+  const big = page.getByTestId("big-graph-lab");
+  await big.getByRole("button", { name: "100", exact: true }).click();
+  await expect(big.getByTestId("big-source")).toContainText("2E ✓");
+  await big.getByRole("button", { name: "1.000.000" }).click();
+  await expect(big.getByTestId("big-source")).toContainText("τύπο");
+  await expect(big.getByTestId("big-cells")).toContainText("1.000.000.000.000");
+  await page.getByTestId("tab-theory").click();
+  await expect(page.getByRole("heading", { name: "Η λίστα γειτνίασης" })).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("graph-representation: mobile stage without overflow @mobile", async ({ page }) => {
+  await page.goto("/learn/graph-representation/#step-5");
+  await expect(page.getByTestId("rep-scene")).toBeInViewport();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});

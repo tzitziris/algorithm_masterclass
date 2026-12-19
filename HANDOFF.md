@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-17 · κεφάλαιο 46 (heap-sort) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-18 · κεφάλαιο 47 (graph-representation) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -216,8 +216,20 @@ _Checkpoint: 2026-12-17 · κεφάλαιο 46 (heap-sort) · branch `main` · �
   (τοίχος πριν από μια θέση). → `SortScene` (ταξινομημένα στο δέντρο ξεθωριασμένα με ✓ και κομμένο δείκτη· με `leaky` οι
   δείκτες μένουν) → `SortWorkspace`. Τα βήματα 1–5 είναι φέτες μίας εκτέλεσης· ένα unit test ελέγχει ότι μαζί την καλύπτουν.
 - Η ενότητα **Heaps ολοκληρώθηκε**.
-- **Επόμενο: Κεφάλαιο 47 — `graph-representation`** (Graph Representation), reference `#/graph-representation/1…N`. Είναι το
-  πρώτο της ενότητας Graphs.
+- Κεφάλαιο 47 (`graph-representation`) ολοκληρώθηκε (2026-12-18). **Κοινά για όλη την ενότητα Graphs**:
+  `src/lib/algorithms/graphs/graph.ts` (`Graph` = κόμβοι με όνομα, ακμές `{u, v, w?}`, `directed`· `edgeKey`/`keyOf` = ίδιο κλειδί
+  και για τις δύο φορές χωρίς κατεύθυνση, `listOf`, `matrixOf`, `neighboursOf`, `hasEdge`, `cellsOf`, `readsOf`, `GraphLayout` με
+  θέσεις `{t, d}` στο πάτωμα, `zigzagLayout` για γράφους που γράφει ο χρήστης, `randomGraph`, `seeded`, `parseGraph` για «A-B, A>B,
+  A-B:4») και `src/components/viz/graphs/GraphScene.tsx` (ο γράφος σε πλάκα πίσω· κόμβοι-κύβοι, ακμές στο πάτωμα, βέλη και βάρη
+  ζωγραφίζονται πάνω από τους κόμβους στο σημείο που η ακμή βγαίνει από το περίγραμμά τους· `edgeTone` hot/dim/bad· `fresh` = η
+  ακμή σχεδιάζεται· `table` = ράφια μπροστά, ένα ανά κόμβο, λίστα ή γραμμή πίνακα με κεφαλίδα στηλών· chips σε κόμβους ή κελιά).
+  Του μαθήματος: `src/lib/algorithms/graph-representation/represent.ts` (`RepState` με `op` build/read, `list` = τι κρατά η
+  αποθήκευση, `missing` για την παγίδα, `cell`/`seen`/`found`/`best`· `traceNodes`, `traceEdges` με `oneWay` ή directed,
+  `traceNeighbours`, `traceHasEdgeList`, `traceHasEdgeMatrix`, `traceRow`, `traceCheapest`, `chain`, `spaceCosts`, `scanCosts` με
+  typed arrays, `cellsFor`) → `RepScene` → `RepWorkspace`. **Προσοχή στη διάταξη**: σε γειτονικές σειρές d οι κύβοι επικαλύπτονται
+  αν η απόσταση είναι κάτω από ND + NH / KD· το `GY = 2.35` το αποφεύγει.
+- **Επόμενο: Κεφάλαιο 48 — `breadth-first-search`** (Breadth-First Search), reference `#/breadth-first-search/1…N`. Ξαναχρησιμοποίησε
+  τα `graph.ts` και `GraphScene` (ίσως με ράφι ουράς αντί για αποθήκευση).
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

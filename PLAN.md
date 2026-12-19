@@ -91,7 +91,7 @@
 
 ### Graphs (`graphs`)
 
-- [ ] `graph-representation` — Graph Representation
+- [x] `graph-representation` — Graph Representation — ✅ ο γράφος σε ισομετρικό πάτωμα και μπροστά του η αποθήκευση (ράφι ανά κόμβο: λίστα γειτνίασης, ή γραμμή του πίνακα 6 × 6 με υψωμένα τα 1), κόμβοι και ακμές μία μία, γείτονες, γείτονες σε λίστα (2 αναγνώσεις) και σε πίνακα (6), ερώτηση ακμής σε πίνακα (1) και σε λίστα (3), η παγίδα της ακμής που γράφτηκε μία φορά, κατεύθυνση με βέλη, βάρη, χώρος ανά κόμβο, GraphLab και BigGraphLab (2026-12-18)
 - [ ] `breadth-first-search` — Breadth-First Search
 - [ ] `depth-first-search` — Depth-First Search
 - [ ] `connected-components` — Connected Components

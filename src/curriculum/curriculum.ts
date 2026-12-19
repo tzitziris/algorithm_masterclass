@@ -470,11 +470,26 @@ export const SECTIONS: SectionMeta[] = [
     title: "Graphs",
     subtitle: "Κόμβοι, ακμές και διαδρομές",
     lessons: [
-      L("graph-representation", "Graph Representation", "Adjacency list και adjacency matrix.", [
-        "γράφος",
-        "γράφοι",
-        "λίστα γειτνίασης",
-      ]),
+      L(
+        "graph-representation",
+        "Graph Representation",
+        "Adjacency list και adjacency matrix.",
+        [
+          "γράφος",
+          "γράφοι",
+          "λίστα γειτνίασης",
+          "πίνακας γειτνίασης",
+          "adjacency list",
+          "adjacency matrix",
+          "κόμβοι",
+          "ακμές",
+          "γείτονες",
+          "βαθμός",
+          "κατευθυνόμενος",
+          "βάρη",
+        ],
+        "ready",
+      ),
       L("breadth-first-search", "Breadth-First Search", "Διάσχιση κατά επίπεδα με queue.", [
         "BFS",
         "κατά πλάτος",
