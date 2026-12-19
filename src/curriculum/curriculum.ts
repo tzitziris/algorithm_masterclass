@@ -490,10 +490,24 @@ export const SECTIONS: SectionMeta[] = [
         ],
         "ready",
       ),
-      L("breadth-first-search", "Breadth-First Search", "Διάσχιση κατά επίπεδα με queue.", [
-        "BFS",
-        "κατά πλάτος",
-      ]),
+      L(
+        "breadth-first-search",
+        "Breadth-First Search",
+        "Διάσχιση κατά επίπεδα με queue.",
+        [
+          "BFS",
+          "κατά πλάτος",
+          "αναζήτηση κατά πλάτος",
+          "ουρά",
+          "απόσταση",
+          "συντομότερη διαδρομή χωρίς βάρη",
+          "γονιός",
+          "πλέγμα",
+          "λαβύρινθος",
+          "multi-source BFS",
+        ],
+        "ready",
+      ),
       L("depth-first-search", "Depth-First Search", "Διάσχιση σε βάθος με stack ή αναδρομή.", [
         "DFS",
         "κατά βάθος",

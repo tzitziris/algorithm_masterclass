@@ -3921,3 +3921,105 @@ test("graph-representation: mobile stage without overflow @mobile", async ({ pag
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("breadth-first-search: rings, queue, path, traps, weights, grid, cost", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/breadth-first-search/#step-1");
+  const scene = page.getByTestId("bfs-scene");
+  const go = (n: number) => page.getByTestId(`timeline-node-${n}`).click();
+  await expect(scene).toHaveAttribute("data-dist", "0,1,1,2,2,2");
+  await expect(scene).toHaveAttribute("data-rings", "3");
+  await go(2);
+  await expect(scene).toHaveAttribute("data-queue", "B,C");
+  await go(3);
+  await expect(scene).toHaveAttribute("data-queue", "C,D,E");
+  await expect(scene).toHaveAttribute("data-at", "B");
+  await page.getByRole("button", { name: "Προηγούμενη πράξη" }).click();
+  await expect(scene).toHaveAttribute("data-queue", "C,D");
+  await expect(page.locator(".code-block .line.is-active")).toBeVisible();
+  await go(5);
+  await expect(scene).toHaveAttribute("data-queue", "");
+  await expect(scene).toHaveAttribute("data-order", "A,B,C,D,E,F");
+  await expect(page.getByTestId("edge-E-F")).toHaveAttribute("data-tone", "dim");
+  await go(6);
+  await expect(page.getByTestId("shelf-route")).toHaveAttribute("data-items", "A,C,F");
+  await go(7);
+  await expect(page.getByTestId("bfs-counts")).toContainText("7 είσοδοι");
+  await go(8);
+  await expect(scene).toHaveAttribute("data-wrong", "E");
+  await expect(page.getByTestId("badge-E")).toHaveText("3");
+  await go(9);
+  await expect(scene).toHaveAttribute("data-dist", "-1,0,-1,1,1,-1");
+  await go(10);
+  await expect(page.getByTestId("shelf-cost-0")).toHaveAttribute("data-items", "2,9,11");
+  await expect(page.getByTestId("shelf-cost-1")).toHaveAttribute("data-items", "4,3,1,8");
+  await go(11);
+  await expect(page.getByTestId("wave-grid")).toHaveAttribute("data-target", "15");
+  await go(12);
+  await expect(page.getByTestId("cost-scene")).toHaveAttribute("data-matrix", "40");
+  for (const id of ["stage", "step-panel", "timeline"]) {
+    const box = (await page.getByTestId(id).boundingBox())!;
+    expect(box.y + box.height, id).toBeLessThanOrEqual(901);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("breadth-first-search: labs, own graph, walls, big rings, tabs", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/learn/breadth-first-search/playground/");
+  const lab = page.getByTestId("bfs-lab");
+  const scene = lab.getByTestId("bfs-lab-scene");
+  await expect(scene).toHaveAttribute("data-dist", "0,1,1,2,2,2");
+  await lab.getByRole("button", { name: "στοίβα", exact: true }).click();
+  await expect(scene).toHaveAttribute("data-wrong", "E");
+  await lab.getByRole("button", { name: "αργό σημάδι" }).click();
+  await expect(lab.getByTestId("bfs-verdict")).toContainText("Είσοδοι στην ουρά: 7");
+  await lab.getByRole("button", { name: "ουρά (BFS)" }).click();
+  await lab.getByRole("button", { name: "δεύτερη αφετηρία F" }).click();
+  await expect(scene).toHaveAttribute("data-dist", "0,1,1,2,1,0");
+  await lab.getByRole("button", { name: "δύο κομμάτια" }).click();
+  await lab.getByRole("button", { name: "διαδρομή ως τον t" }).click();
+  await expect(lab.getByTestId("bfs-verdict")).toContainText("δεν βρίσκεται");
+  await lab.getByTestId("bfs-input").fill("A-A");
+  await expect(lab.getByTestId("bfs-verdict")).toContainText("εαυτό");
+
+  const grid = page.getByTestId("grid-lab");
+  const tiles = grid.getByTestId("grid-lab-scene");
+  await expect(tiles).toHaveAttribute("data-target", "15");
+  await grid.getByRole("button", { name: "ανοιχτό" }).click();
+  await expect(tiles).toHaveAttribute("data-target", "9");
+  await grid.getByTestId("tile-34").click();
+  await expect(tiles).toHaveAttribute("data-target", "11");
+  await grid.getByRole("button", { name: "κλειστός στόχος" }).click();
+  await expect(tiles).toHaveAttribute("data-target", "-1");
+  await expect(grid.getByTestId("grid-message")).toContainText("χωρίς να βρεθεί");
+
+  const rings = page.getByTestId("rings-lab");
+  await rings.getByRole("button", { name: "100.000", exact: true }).click();
+  await expect(rings.getByTestId("rings-list")).toContainText("απόσταση 3");
+  await rings.getByRole("button", { name: "1.000.000" }).click();
+  await rings.getByRole("button", { name: "50", exact: true }).click();
+  await expect(rings.getByTestId("rings-verdict")).toContainText("πολύ για τον browser");
+  await page.getByTestId("tab-theory").click();
+  await expect(
+    page.getByRole("heading", { name: "Γιατί βγαίνουν σωστές οι αποστάσεις" }),
+  ).toBeVisible();
+  await page.getByTestId("tab-practice").click();
+  await expect(page.getByRole("heading", { name: "Πρόβλεψη" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("breadth-first-search: mobile stage without overflow @mobile", async ({ page }) => {
+  for (const [step, id] of [
+    [3, "bfs-scene"],
+    [11, "wave-grid"],
+  ] as const) {
+    await page.goto("about:blank");
+    await page.goto(`/learn/breadth-first-search/#step-${step}`);
+    await expect(page.getByTestId(id)).toBeInViewport();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+  }
+});

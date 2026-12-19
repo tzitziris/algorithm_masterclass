@@ -20,6 +20,7 @@ import { PQVisual } from "./PQVisual";
 import { MedianVisual } from "./MedianVisual";
 import { SortVisual } from "./SortVisual";
 import { RepVisual } from "./RepVisual";
+import { BfsVisual } from "./BfsVisual";
 import { TopKVisual } from "./TopKVisual";
 import { LcaVisual } from "./LcaVisual";
 import { TraversalsVisual } from "./TraversalsVisual";
@@ -99,4 +100,5 @@ export const VISUALS: Record<string, ComponentType> = {
   "median-of-a-stream": MedianVisual,
   "heap-sort": SortVisual,
   "graph-representation": RepVisual,
+  "breadth-first-search": BfsVisual,
 };

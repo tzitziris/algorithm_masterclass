@@ -1,6 +1,6 @@
 # HANDOFF.md — Συνέχεια από το τελευταίο checkpoint
 
-_Checkpoint: 2026-12-18 · κεφάλαιο 47 (graph-representation) · branch `main` · οι commits γίνονται από τον χρήστη._
+_Checkpoint: 2026-12-19 · κεφάλαιο 48 (breadth-first-search) · branch `main` · οι commits γίνονται από τον χρήστη._
 
 ## Πού βρισκόμαστε
 - Foundation + **Lesson Workspace** (visual-first) ολοκληρωμένα και ελεγμένα.
@@ -228,8 +228,18 @@ _Checkpoint: 2026-12-18 · κεφάλαιο 47 (graph-representation) · branch 
   `traceNeighbours`, `traceHasEdgeList`, `traceHasEdgeMatrix`, `traceRow`, `traceCheapest`, `chain`, `spaceCosts`, `scanCosts` με
   typed arrays, `cellsFor`) → `RepScene` → `RepWorkspace`. **Προσοχή στη διάταξη**: σε γειτονικές σειρές d οι κύβοι επικαλύπτονται
   αν η απόσταση είναι κάτω από ND + NH / KD· το `GY = 2.35` το αποφεύγει.
-- **Επόμενο: Κεφάλαιο 48 — `breadth-first-search`** (Breadth-First Search), reference `#/breadth-first-search/1…N`. Ξαναχρησιμοποίησε
-  τα `graph.ts` και `GraphScene` (ίσως με ράφι ουράς αντί για αποθήκευση).
+- Κεφάλαιο 48 (`breadth-first-search`) ολοκληρώθηκε (2026-12-19). **Νέα κοινά για την ενότητα Graphs**: το `GraphScene` δέχεται
+  τώρα `shelves` αντί για `table` (ράφια `GraphShelf`: ουρά, στοίβα, ένας πίνακας με μία θέση ανά κόμβο· ίδιο `id` = ίδιος
+  κύβος που γλιστρά), `bands` (λωρίδες στο πάτωμα ανά απόσταση), `badgeOf` (αριθμός πάνω στον κόμβο· τότε τα chips κρέμονται
+  από την πίσω ακμή του), `edgeTone` "now"/"good", και chips με `slot: [ράφι, θέση]`. Με `table` η σκηνή μένει όπως ήταν.
+  `src/components/viz/graphs/GridScene.tsx` = πλέγμα από πλακάκια, προαιρετικά με κουμπιά (`onCell`).
+  Του μαθήματος: `src/lib/algorithms/breadth-first-search/bfs.ts` (`BfsState.mode` queue/stack/late/waves/path/weights·
+  `traceBfs(g, starts, mode)`, `traceWaves`, `tracePath`, `traceWeights`, `traceGrid`, `parseGrid`, `distances`, `ringsOf`,
+  `ringLayout` = στήλη ανά απόσταση για γράφους του χρήστη, `bandsOf`, `lateOnGrid`, `bfsCosts`, `ringSizes` με typed arrays)
+  → `BfsScene` / `WaveGrid` → `BfsWorkspace`. Τα βήματα 2–5 είναι φέτες μίας εκτέλεσης· ένα unit test το ελέγχει.
+- **Επόμενο: Κεφάλαιο 49 — `depth-first-search`** (Depth-First Search), reference `#/depth-first-search/1…N`. Ξαναχρησιμοποίησε
+  `GraphScene` με `shelves` (η στοίβα ή οι κλήσεις ως ράφι) και τον ίδιο γράφο A–F. Η στοίβα του βήματος 8 (σημάδι στην
+  είσοδο) **δεν** είναι η σειρά του αναδρομικού DFS· πες το ρητά εκεί.
 - Σημείωση: όταν ένα μάθημα γίνεται «ready», ο dev server μπορεί να δίνει 404 στις καρτέλες του μέχρι να γίνει
   επανεκκίνηση (cache των static params).
 - Σημείωση: στο dev (StrictMode) τα κουμπιά «Προηγούμενη/Επόμενη πράξη» μπορεί να φαίνονται να κάνουν διπλό βήμα· στο

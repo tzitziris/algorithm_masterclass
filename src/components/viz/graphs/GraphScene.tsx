@@ -5,6 +5,15 @@ import type { IsoTone } from "@/components/viz/iso/IsoBlock";
 import { Block, KT, ON_SLAB, P, SHEAR, TONES } from "@/components/viz/iso/oblique";
 import { Frame, OFF_INK, R, T_OFF, type Chip } from "@/components/viz/iso/shelf";
 import { DARK, pts, T_SLAB } from "@/components/viz/linked-lists/floor";
+import {
+  GraphShelf,
+  SHELF_CAPTION,
+  SHELF_FRONT,
+  SHELF_GAP,
+  SHELF_H,
+  SHELF_PITCH,
+  type ShelfRow,
+} from "./GraphShelf";
 import { edgeKey, type Edge, type GraphLayout } from "@/lib/algorithms/graphs/graph";
 import type { Pt } from "@/lib/iso/iso";
 
@@ -28,7 +37,7 @@ const HEAD_GAP = 1.38;
 const MONO = { fontFamily: "var(--font-mono)" };
 const MOVE = { transition: "transform 0.55s cubic-bezier(0.35, 0.7, 0.3, 1)" };
 
-export type EdgeTone = "plain" | "hot" | "dim" | "bad";
+export type EdgeTone = "plain" | "hot" | "dim" | "bad" | "now" | "good";
 const toneOf = (role: NodeRole): IsoTone =>
   role === "off" ? T_OFF : TONES[role as keyof typeof TONES];
 const inkOf = (role: NodeRole) =>
@@ -38,7 +47,10 @@ const EDGE_COLOR: Record<EdgeTone, string> = {
   hot: "var(--accent)",
   dim: "var(--muted)",
   bad: "var(--viz-swap)",
+  now: "var(--iso-hot-top)",
+  good: "var(--viz-done)",
 };
+const THICK: EdgeTone[] = ["hot", "bad", "now", "good"];
 
 export interface StoreCell {
   text: string;
@@ -69,6 +81,16 @@ export interface GraphChip extends Omit<Chip, "p"> {
   node?: string;
   /** a cell of the store: row node, column */
   cell?: [string, number];
+  /** a place on a shelf: shelf id, place */
+  slot?: [string, number];
+}
+/** a tinted strip of the floor, from layout position t0 to t1 */
+export interface Band {
+  id: string;
+  t0: number;
+  t1: number;
+  text: string;
+  on?: boolean;
 }
 
 /**
@@ -87,6 +109,9 @@ export function GraphScene({
   edgeTone = () => "plain",
   fresh,
   table,
+  shelves,
+  bands,
+  badgeOf,
   chips = [],
   label,
   data,
@@ -102,6 +127,12 @@ export function GraphScene({
   /** the edge just drawn: it grows from u to v */
   fresh?: string;
   table?: StoreTable;
+  /** instead of a store: rows of places in front (a queue, a value per node) */
+  shelves?: ShelfRow[];
+  /** strips of the floor, left to right */
+  bands?: Band[];
+  /** a short text on the top face of a node: its distance */
+  badgeOf?(node: string): string | undefined;
   chips?: GraphChip[];
   label: string;
   data?: Record<`data-${string}`, string>;
@@ -123,8 +154,16 @@ export function GraphScene({
   const tableW = HEAD_GAP + cols * SW;
   const head = mid - tableW / 2 + CWS / 2 + 0.35;
   const colT = (j: number) => head + HEAD_GAP + j * SW;
-  const pl0 = Math.min(-NW / 2 - 0.75, head - CWS / 2 - 1.75);
-  const pl1 = Math.max(width + NW / 2 + 0.75, colT(cols - 1) + CWS / 2 + 0.45);
+  const places = Math.max(0, ...(shelves ?? []).map((s) => s.places));
+  const place0 = mid - ((places - 1) * SHELF_PITCH) / 2;
+  const placeT = (j: number) => place0 + j * SHELF_PITCH;
+  const pl0 = table
+    ? Math.min(-NW / 2 - 0.75, head - CWS / 2 - 1.75)
+    : Math.min(-NW / 2 - 0.75, placeT(0) - SHELF_CAPTION - 0.7);
+  const pl1 = table
+    ? Math.max(width + NW / 2 + 0.75, colT(cols - 1) + CWS / 2 + 0.45)
+    : Math.max(width + NW / 2 + 0.75, placeT(places - 1) + 0.95);
+  const shelfRow = (k: number) => front + SHELF_FRONT + k * SHELF_GAP;
   const first = front + (table?.header ? 2.6 : 1.55);
   const rowAt = (k: number) => first + k * RS;
   const rows = table?.rows.length ?? 0;
@@ -189,7 +228,7 @@ export function GraphScene({
     return (
       <>
         <Block t0={pl0} t1={pl1} d0={back} d1={front} h={PLATE_H} z0={-PLATE_H} tone={T_SLAB} />
-        {!narrow && (
+        {!narrow && !bands && (
           <text
             x={c.x}
             y={c.y}
@@ -378,10 +417,16 @@ export function GraphScene({
     );
   };
 
-  const nodeChips: Chip[] = chips.flatMap(({ node, cell, ...c }) => {
+  const nodeChips: Chip[] = chips.flatMap(({ node, cell, slot, ...c }) => {
     if (node && layout[node]) {
       const { t, d } = at(node);
-      return [{ ...c, p: R(0, t, d, NH) }];
+      // with a number on the top face, the chip hangs from its back edge
+      return [{ ...c, p: R(0, t, badgeOf ? d - ND / 2 : d, NH) }];
+    }
+    if (slot && shelves) {
+      const k = shelves.findIndex((x) => x.id === slot[0]);
+      if (k < 0) return [];
+      return [{ ...c, p: R(shelfRow(k), placeT(slot[1]), 0, SHELF_H) }];
     }
     if (cell && table) {
       const k = table.rows.findIndex((r) => r.node === cell[0]);
@@ -398,10 +443,20 @@ export function GraphScene({
       label={label}
       chips={nodeChips}
       bounds={(narrow) => ({
-        minX: R(0, narrow ? Math.min(-NW / 2 - 0.75, head - CWS / 2 - 0.4) : pl0, front).x,
+        minX: R(
+          0,
+          narrow
+            ? Math.min(-NW / 2 - 0.75, shelves ? placeT(0) - 0.95 : head - CWS / 2 - 0.4)
+            : pl0,
+          front,
+        ).x,
         maxX: R(0, pl1, back).x,
         minY: R(0, 0, back, NH + 0.2).y,
-        maxY: rows ? R(rowAt(rows - 1), 0, SD / 2 + 0.16, -SLAB_H).y : R(0, 0, front, -PLATE_H).y,
+        maxY: rows
+          ? R(rowAt(rows - 1), 0, SD / 2 + 0.16, -SLAB_H).y
+          : shelves?.length
+            ? R(shelfRow(shelves.length - 1), 0, 0.6, -0.42).y
+            : R(0, 0, front, -PLATE_H).y,
       })}
     >
       {(narrow) => (
@@ -420,6 +475,42 @@ export function GraphScene({
             </marker>
           </defs>
           {plate(narrow)}
+          {bands?.map((b) => {
+            const [t0, t1] = [
+              Math.max((b.t0 - minT) * GX, pl0 + 0.12),
+              Math.min((b.t1 - minT) * GX, pl1 - 0.12),
+            ];
+            const cap = R(0, (t0 + t1) / 2, front, -PLATE_H / 2);
+            return (
+              <g key={b.id} data-testid={b.id} data-on={b.on ?? false} className="iso-enter">
+                <polygon
+                  points={pts([
+                    R(0, t0, back + 0.12),
+                    R(0, t1 - 0.12, back + 0.12),
+                    R(0, t1 - 0.12, front - 0.12),
+                    R(0, t0, front - 0.12),
+                  ])}
+                  fill={b.on ? "var(--iso-hot-top)" : "var(--viz-active)"}
+                  fillOpacity={b.on ? 0.26 : 0.14}
+                  stroke={b.on ? "var(--iso-hot-top)" : "var(--viz-active)"}
+                  strokeOpacity={0.75}
+                  strokeWidth={1.2}
+                  vectorEffect="non-scaling-stroke"
+                />
+                <text
+                  x={cap.x}
+                  y={cap.y}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fontSize={0.28}
+                  fontWeight={700}
+                  fill={b.on ? "#ffffff" : ON_SLAB}
+                >
+                  {b.text}
+                </text>
+              </g>
+            );
+          })}
           {segs.map(({ key, a, b, tone }) => (
             <line
               key={key}
@@ -433,7 +524,7 @@ export function GraphScene({
               className={key === fresh ? "draw-in" : undefined}
               stroke={EDGE_COLOR[tone]}
               strokeOpacity={tone === "dim" ? 0.45 : 1}
-              strokeWidth={tone === "hot" || tone === "bad" ? 3.6 : 2}
+              strokeWidth={THICK.includes(tone) ? 3.6 : 2}
               strokeDasharray={tone === "bad" ? "6 4" : undefined}
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"
@@ -444,6 +535,8 @@ export function GraphScene({
             const { t, d } = at(n);
             const p = R(0, t, d);
             const f = P(0, ND / 2, NH / 2);
+            const top = P(0, 0, NH);
+            const badge = badgeOf?.(n);
             return (
               <g
                 key={n}
@@ -473,6 +566,21 @@ export function GraphScene({
                   >
                     {n}
                   </text>
+                  {badge !== undefined && (
+                    <text
+                      data-testid={`badge-${n}`}
+                      x={top.x}
+                      y={top.y}
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                      fontSize={0.46}
+                      fontWeight={800}
+                      fill={inkOf(role)}
+                      style={MONO}
+                    >
+                      {badge}
+                    </text>
+                  )}
                 </g>
               </g>
             );
@@ -481,7 +589,7 @@ export function GraphScene({
             const color = EDGE_COLOR[tone];
             const len = Math.hypot(tip.x - tail.x, tip.y - tail.y) || 1;
             const u = { x: (tip.x - tail.x) / len, y: (tip.y - tail.y) / len };
-            const s = tone === "hot" || tone === "bad" ? 0.2 : 0.16;
+            const s = THICK.includes(tone) ? 0.2 : 0.16;
             const q = { x: tip.x - u.x * s * 1.7, y: tip.y - u.y * s * 1.7 };
             const m = { x: (tip.x + tail.x) / 2, y: (tip.y + tail.y) / 2 };
             const w = e.w === undefined ? "" : String(e.w);
@@ -503,8 +611,8 @@ export function GraphScene({
                       width={half * 2}
                       height={0.52}
                       rx={0.13}
-                      fill={tone === "hot" ? "var(--accent)" : "var(--surface)"}
-                      stroke={tone === "hot" ? "var(--accent)" : "var(--border)"}
+                      fill={tone === "hot" || tone === "good" ? color : "var(--surface)"}
+                      stroke={tone === "hot" || tone === "good" ? color : "var(--border)"}
                       strokeWidth={1.2}
                       vectorEffect="non-scaling-stroke"
                     />
@@ -515,7 +623,7 @@ export function GraphScene({
                       dominantBaseline="central"
                       fontSize={0.4}
                       fontWeight={800}
-                      fill={tone === "hot" ? "#ffffff" : "var(--text)"}
+                      fill={tone === "hot" || tone === "good" ? "#ffffff" : "var(--text)"}
                       style={MONO}
                     >
                       {w}
@@ -547,6 +655,9 @@ export function GraphScene({
             );
           })}
           {table?.rows.map((row, k) => drawRow(row, k, narrow))}
+          {shelves?.map((s, k) => (
+            <GraphShelf key={s.id} shelf={s} row={shelfRow(k)} placeT={placeT} narrow={narrow} />
+          ))}
         </>
       )}
     </Frame>

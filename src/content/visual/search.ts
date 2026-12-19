@@ -28,6 +28,7 @@ import { pqSearchText } from "./priority-queues";
 import { medianSearchText } from "./median-of-a-stream";
 import { sortSearchText } from "./heap-sort";
 import { repSearchText } from "./graph-representation";
+import { bfsSearchText } from "./breadth-first-search";
 import { topkSearchText } from "./top-k";
 import { lcaSearchText } from "./lowest-common-ancestor";
 import { ttSearchText } from "./tree-traversals";
@@ -95,4 +96,5 @@ export const VISUAL_SEARCH: Record<string, () => { title: string; text: string }
   "median-of-a-stream": medianSearchText,
   "heap-sort": sortSearchText,
   "graph-representation": repSearchText,
+  "breadth-first-search": bfsSearchText,
 };
